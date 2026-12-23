@@ -6,6 +6,8 @@
 !web/
 !web/index.html
 !web/styles.css
+!web/theme.css
+!web/theme.js
 !web/app.js
 !web/index-data.js
 !web/search.js

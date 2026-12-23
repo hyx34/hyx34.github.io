@@ -1,21 +1,12 @@
 /* PathFinder Wiki — the index is the home page. */
 :root {
- color-scheme:light;
- --paper:#fff; --side:#f7f9fc; --ink:#162338; --text:#304057; --muted:#69788d;
- --line:#e4e9f0; --strong:#d8e0ec; --accent:#245de3; --hover:#184ec7;
- --pale:#e8efff; --under:#f1f5fe; --focus:#9bb8fe; --faint:#acb8c9;
- --shade:rgba(25,53,97,.09); --bar:67px; --left:clamp(235px,19vw,277px);
+ --bar:67px; --left:clamp(235px,19vw,277px);
  --margin:clamp(35px,5.2vw,100px);
  --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
 }
-:root.dark {
- color-scheme:dark;--paper:#171a21;--side:#14171d;--ink:#f1f4fb;--text:#c8d0df;--muted:#93a1b8;
- --line:#2b323e;--strong:#36404f;--accent:#8bb2ff;--hover:#adcaff;
- --pale:#212f4d;--under:#202839;--focus:#809fe3;--faint:#59657a;--shade:rgba(0,0,0,.14)
-}
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--bar) + 17px)}
-body{margin:0;min-width:300px;font-family:var(--font);font-size:15px;line-height:1.6;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+body{margin:0;min-width:300px;font-family:var(--font);font-size:15px;line-height:1.6;color:var(--text);background:var(--paper) var(--wash);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 a{text-decoration:none;color:inherit}
 button{border:0;padding:0;cursor:pointer;background:none}
@@ -106,8 +97,8 @@ main{min-width:0;padding:0 var(--margin);outline:none}
 #q::-webkit-search-cancel-button{display:none}
 #q::placeholder{color:var(--muted);opacity:.9}
 #clear{color:var(--muted)}
-.primary{min-width:82px;height:40px;color:#fff;font-weight:550;background:#245de3;border-radius:7px}
-.primary:hover{color:#fff;background:#174ecb}
+.primary{min-width:82px;height:40px;color:var(--on-key);font-weight:550;background:var(--key);border-radius:7px}
+.primary:hover{color:var(--on-key);background:var(--hover)}
 #quick{display:flex;align-items:baseline;gap:20px;font-size:13.5px;margin:14px 0 32px;flex-wrap:wrap}
 #quick span{color:var(--muted)}
 #quick a{color:var(--text)}
@@ -197,7 +188,7 @@ footer span{font-weight:550}
 footer button{display:flex;align-items:center;gap:5px;margin-left:auto}
 footer .ico{width:15px}
 #help{max-width:calc(100% - 30px);width:400px;padding:19px 24px;border:1px solid var(--line);border-radius:14px;color:var(--text);background:var(--paper);box-shadow:0 14px 55px var(--shade)}
-#help::backdrop,#shade{background:#0c172b56}
+#help::backdrop,#shade{background:var(--veil)}
 .dialog-head{justify-content:space-between}
 dl{margin:12px 0 0}dl div{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-size:14px}dl div+div{border-top:1px solid var(--line)}
 #notification{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);z-index:50;border-radius:8px;padding:9px 19px;box-shadow:0 8px 25px var(--shade);font-size:14px}

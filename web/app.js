@@ -20,8 +20,6 @@ const paths={
  panel:'M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1zM9 4v16',
  menu:'M3 5h18M3 12h18M3 19h18',
  search:'M3 10a7.4 7.4 0 1 0 14.8 0 7.4 7.4 0 1 0-14.8 0M16 16l5 5',
- moon:'M21 13.1A9 9 0 0 1 11 3a9 9 0 1 0 10 10.1Z',
- sun:'M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20m0-16-1.5 1.5m-13 13L4 20',
  up:'M6 12l6-6 6 6M12 6v14',
  next:'m9 6 6 6-6 6',
  arrow:'M4 12h16m-6-6 6 6-6 6',
@@ -54,14 +52,6 @@ const termOf=raw=>raw.trim().slice(0,110).replace(/[\uD800-\uDFFF]/gu,'\uFFFD')
 const ext=(url,txt)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(txt)+icon('outside')+'</a>'
 const itemLink=r=>'<a href="'+link(r.id)+'">'+esc(r.name)+'</a>'
 const label=id=>byId.get(id)?.name||''
-function switchTheme(dark){
-  document.documentElement.classList.toggle('dark',dark)
-  const str=dark?'切换浅色模式':'切换深色模式'
-  $('#theme').innerHTML=icon(dark?'sun':'moon')
-  $('#theme').title=str;$('#theme').setAttribute('aria-label',str)
-  $('meta[name=theme-color]').content=dark?'#171a21':'#ffffff'
-}
-switchTheme(get('dark',false)===true)
 function readList(k){
  const a=get(k,[])
  return Array.isArray(a)?[...new Set(a)].filter(id=>byId.has(id)):[]
@@ -367,10 +357,6 @@ document.addEventListener('click',async e=>{
   case 'clear':clearSearch();break
   case 'find':focusSearch();break
   case 'up':window.scrollTo(0,0);break
-  case 'theme':{
-    const dark=!document.documentElement.classList.contains('dark')
-    set('dark',dark);switchTheme(dark);break
-  }
   case 'share':
     try{await navigator.clipboard.writeText(location.href);notify('已复制页面链接')}
     catch{window.prompt('复制此页面地址',location.href)}
@@ -423,7 +409,6 @@ window.addEventListener('hashchange',()=>{if(started)route()})
 window.addEventListener('storage',e=>{
  if(e.key===key+'saved'){saved=readList('saved');refreshSaved()}
  if(e.key===key+'recent'){recent=readList('recent');if(current==='history')personalPage()}
- if(e.key===key+'dark')switchTheme(get('dark',false)===true)
 })
 async function boot(){
  let library=[]

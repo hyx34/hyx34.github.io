@@ -4,7 +4,7 @@ import {topics,portals,destinations} from '../web/index-data.js'
 import {groups,leaves,byId,buildSearch,validateLibrary,initial,crossLinks} from '../web/search.js'
 
 const files = readdirSync('web',{withFileTypes:true})
-assert.deepEqual(files.map(f=>f.name).sort(),['app.js','index-data.js','index.html','library.json','search.js','styles.css'])
+assert.deepEqual(files.map(f=>f.name).sort(),['app.js','index-data.js','index.html','library.json','search.js','styles.css','theme.css','theme.js'])
 for(const f of files){
   assert(f.isFile(), 'Only public site files are allowed')
   const content=readFileSync('web/'+f.name,'utf8')

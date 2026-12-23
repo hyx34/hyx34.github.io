@@ -1,0 +1,66 @@
+/* Shared by PathFinder Wiki and RC Archive. Keep each site self-contained. */
+:root {
+  color-scheme:light;
+  --paper:#fff6fa; --side:#ffe5f0; --ink:#48152d; --text:#693049; --muted:#83465f;
+  --line:#efcbdc; --strong:#e8adc7; --soft:#f6dce8; --accent:#b11154; --hover:#8e083e;
+  --pale:#ffcee3; --under:#ffdfec; --faint:#a36581;
+  --key:#c31660; --on-key:#fff6fa; --tone:128,18,68;
+  --veil:rgba(62,9,34,.36);
+  --wash:linear-gradient(116deg,#ffe7f1 0%,#ffeff5 48%,#fff8f0 100%);
+}
+:root[data-theme="red"] {
+  color-scheme:dark;
+  --paper:#2b0e16; --side:#3b121e; --ink:#fff1f4; --text:#ffd8e1; --muted:#e5adba;
+  --line:#5e2737; --strong:#87384f; --soft:#4c1d2a; --accent:#ff98b1; --hover:#ffcada;
+  --pale:#641d35; --under:#4c1829; --faint:#ca8296;
+  --key:var(--accent); --on-key:#46091c; --tone:25,1,8;
+  --veil:rgba(18,2,8,.6);
+  --wash:linear-gradient(116deg,#37101f,#2c0e17 52%,#240c10);
+}
+:root[data-theme="white"] {
+  color-scheme:light;
+  --paper:#fff; --side:#f6f6f6; --ink:#171717; --text:#343434; --muted:#5e5e5e;
+  --line:#e4e4e4; --strong:#c9c9c9; --soft:#ededed; --accent:#1c1c1c; --hover:#000;
+  --pale:#e3e3e3; --under:#efefef; --faint:#757575;
+  --key:#222; --on-key:#fff; --tone:0,0,0; --veil:rgba(0,0,0,.36);
+}
+:root[data-theme="black"] {
+  color-scheme:dark;
+  --paper:#111; --side:#191919; --ink:#fafafa; --text:#dadada; --muted:#b4b4b4;
+  --line:#333; --strong:#505050; --soft:#2a2a2a; --accent:#f7f7f7; --hover:#fff;
+  --pale:#383838; --under:#292929; --faint:#969696;
+  --key:#efefef; --on-key:#121212; --tone:0,0,0; --veil:rgba(0,0,0,.64);
+}
+:root[data-theme="white"],:root[data-theme="black"] {--wash:none}
+html{accent-color:var(--accent);caret-color:var(--accent);--shade:rgba(var(--tone),.1)}
+:root.switching-theme *{transition:none!important}
+::selection{background:var(--accent);color:var(--paper)}
+
+.pf-themes{position:relative;flex:none;font-size:14px;line-height:1.4}
+#theme,#pf-choices button{display:flex;align-items:center;gap:9px;white-space:nowrap;font:inherit;cursor:pointer;color:var(--text);border:0;border-radius:7px}
+#theme{height:36px;padding:0 9px;justify-content:center;font-weight:550}
+#theme::after{content:"";width:5px;height:5px;margin:-3px 2px 0 2px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#theme[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:3px}
+#theme:hover,#theme[aria-expanded="true"],#pf-choices button:hover{color:var(--accent);background:var(--under)}
+#pf-choices{position:absolute;z-index:30;right:0;top:calc(100% + 9px);padding:6px;width:216px;max-width:90vw;max-height:calc(100dvh - 74px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(var(--tone),.16),0 2px 6px rgba(var(--tone),.06)}
+#pf-choices button{justify-content:flex-start;min-height:42px;width:100%;padding:8px 11px;gap:11px}
+#pf-choices button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#pf-choices button[aria-checked=true]{background:var(--pale);color:var(--accent);font-weight:650}
+#pf-choices button[aria-checked=true]::after{content:"";width:6px;height:11px;margin:-3px 3px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#pf-choices small{font-size:12px;color:var(--muted);font-weight:400;margin-left:-5px}
+#pf-choices button:last-child{position:relative;margin-top:8px}
+#pf-choices button:last-child::before{content:"";position:absolute;inset:-5px 6px auto;height:1px;background:var(--line)}
+.pf-swatch{width:17px;height:17px;flex:none;border-radius:50%;display:block;border:1px solid rgba(var(--tone),.18);background:linear-gradient(130deg,var(--a,var(--pale)) 49%,var(--b,var(--key)) 51%)}
+[data-mode=pink]{--a:#ffcee3;--b:#c31660}
+[data-mode=red]{--a:#ff98b1;--b:#641d35}
+[data-mode=white]{--a:#fff;--b:#ddd}
+[data-mode=black]{--a:#505050;--b:#111}
+[data-mode=auto]{--a:#eee;--b:#222}
+@media(max-width:900px){
+  #theme{gap:6px;padding:0 6px}
+  #theme::after{display:none}
+}
+@media(max-width:379px), (min-width:761px) and (max-width:815px){
+  #theme{width:32px;padding:0}
+  #theme .pf-label{display:none}
+}
