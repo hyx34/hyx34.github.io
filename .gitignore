@@ -1,0 +1,15 @@
+*
+!.gitignore
+!.github/
+!.github/workflows/
+!.github/workflows/pages.yml
+!web/
+!web/index.html
+!web/styles.css
+!web/app.js
+!web/index-data.js
+!web/search.js
+!web/library.json
+!scripts/
+!scripts/check.mjs
+!package.json

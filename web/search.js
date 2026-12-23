@@ -1,0 +1,86 @@
+import {sections,pages,topics} from './index-data.js'
+export const byId=new Map()
+export const groups=[],leaves=[],extra=[]
+function create(id,name,icon,keywords,parent='',kind='directory',details={}){
+  if(!/^[a-z][a-z0-9-]*$/.test(id)||byId.has(id)||['saved','history','search'].includes(id))throw Error('Bad ID '+id)
+  const row={id,name,icon,keywords,parent,kind,...details}
+  if(parent&&!byId.has(parent))throw Error('Missing parent')
+  byId.set(id,row)
+  return row
+}
+for(const [id,title,icon,words,sub] of sections){
+  const g=create(id,title,icon,words)
+  groups.push(g)
+  g.children=sub.map(([key,name,k])=>create(key,name,icon,k,id))
+  leaves.push(...g.children)
+}
+for(const p of pages)extra.push(create(...p))
+export const order=new Intl.Collator('zh-CN-u-co-pinyin',{numeric:true})
+const initials='ABCDEFGHJKLMNOPQRSTWXYZ'
+const starts=[...'阿八嚓哒妸发旮哈击喀垃妈拿哦啪期然撒塌挖昔压匝']
+export function initial(name){
+  const first=name[0]?.toUpperCase()
+  if(/^[A-Z]$/.test(first))return first
+  if(!/[\u3400-\u9fff]/.test(first))return '#'
+  for(let i=starts.length-1;i>=0;i--)if(order.compare(first,starts[i])>=0)return initials[i]
+  return '#'
+}
+export const normalized=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·_\-./]+/g,'')
+const terms=s=>[...new Set(s.trim().split(/\s+/).map(normalized).filter(Boolean))]
+export function buildSearch(library=[]){
+  const index=[]
+  for(const row of library)create(row.id,row.title,'file',row.tags.join(' '),row.directory,'entry',{url:row.url})
+  for(const row of byId.values()){
+    const parent=byId.get(row.parent)
+    const title=normalized(row.name)
+    const tags=row.keywords.split(' ').map(normalized)
+    const theme=topics.filter(t=>t[2].includes(row.id)).map(t=>normalized(t[1]))
+    const context=parent?[normalized(parent.name),...parent.keywords.split(' ').map(normalized)]:[]
+    index.push({row,title,tags,context,theme})
+  }
+  return (q,category='')=>{
+    const parts=terms(q)
+    if(!parts.length)return []
+    const results=[]
+    for(const {row,title,tags,context,theme} of index){
+      if(category && row.id!==category && row.parent!==category && byId.get(row.parent)?.parent!==category)continue
+      let score=0
+      for(const w of parts){
+        const part=title===w?100:title.startsWith(w)?70:title.includes(w)?59:
+          tags.includes(w)?53:tags.some(x=>x.startsWith(w))?40:
+          tags.some(x=>x.includes(w))?30:context.some(x=>x.includes(w))?10:theme.includes(w)?6:0
+        if(!part){score=0;break}
+        score+=part
+      }
+      if(score)results.push({row,score})
+    }
+    return results.sort((a,b)=>b.score-a.score).map(r=>r.row)
+  }
+}
+export function crossLinks(id){
+ const ranked=new Map()
+ for(const [,name,route] of topics){
+   const i=route.indexOf(id)
+   if(i<0)continue
+   route.forEach((key,j)=>{
+     const distance=Math.abs(i-j)
+     if(key===id||ranked.get(key)?.distance<=distance)return
+     ranked.set(key,{key,distance,name})
+   })
+ }
+ return [...ranked.values()].sort((a,b)=>a.distance-b.distance).map(r=>byId.get(r.key))
+}
+export function validateLibrary(rows){
+ if(!Array.isArray(rows))throw Error('Library must be an array')
+ const ids=new Set(byId.keys())
+ for(const r of rows){
+   if(!r||Object.keys(r).sort().join(',')!=='directory,id,public,tags,title,url'||r.public!==true||
+      typeof r.id!=='string'||!/^item-[a-z0-9-]{1,65}$/.test(r.id)||ids.has(r.id)||
+      !leaves.some(x=>x.id===r.directory)||typeof r.title!=='string'||!r.title.trim()||
+      !Array.isArray(r.tags)||r.tags.some(t=>typeof t!=='string')||typeof r.url!=='string')throw Error('Invalid public record')
+   const u=new URL(r.url)
+   if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.'))throw Error('Invalid public link')
+   ids.add(r.id)
+ }
+ return rows
+}

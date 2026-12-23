@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="PathFinder Wiki 机械与机器人知识库，按学习路线、机械设计、机器人竞赛、选型与工具导航。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <title>PathFinder Wiki · 机械与机器人知识库</title>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <div class="bar-inner">
+    <div class="branding">
+      <button id="toggle" class="icon" title="切换侧栏" aria-label="切换侧栏" aria-expanded="true" aria-controls="sidebar"><i data-icon="panel"></i></button>
+      <a href="#/" class="brand" aria-label="PathFinder Wiki 首页">PathFinder<span>Wiki</span></a>
+    </div>
+    <nav class="topnav" aria-label="主导航">
+      <a href="#/" data-nav="home">知识库</a>
+      <a href="#/race" data-nav="race">竞赛开源</a>
+      <a href="#/parts" data-nav="parts">选型库</a>
+      <a href="#/tools" data-nav="tools">设计工具</a>
+      <a href="#/work" data-nav="work">作品集</a>
+    </nav>
+    <div class="utilities">
+      <button class="icon" id="find" title="搜索 (Ctrl K)" aria-label="搜索"><i data-icon="search"></i></button>
+      <a href="https://github.com/hyx34" target="_blank" rel="noopener noreferrer" class="github" aria-label="PathFinder 的 GitHub 主页" title="GitHub 主页"><i data-icon="github"></i><span>GitHub</span><i data-icon="outside"></i></a>
+      <button class="icon" id="theme" aria-label="切换明暗主题" title="切换明暗主题"><i data-icon="moon"></i></button>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <button id="shade" aria-label="关闭目录" tabindex="-1" hidden></button>
+  <aside id="sidebar" aria-label="侧栏">
+    <div class="side-scroll">
+      <nav aria-label="个人导航" id="pinned"></nav>
+      <div class="side-title">知识目录<button id="expand" class="icon" aria-label="展开全部目录" title="展开全部目录"><i data-icon="expand"></i></button></div>
+      <nav aria-label="知识目录" id="tree"></nav>
+      <nav aria-label="站点信息" id="info"></nav>
+    </div>
+    <div class="side-bottom"><button id="keys"><i data-icon="keyboard"></i>快捷键<kbd>?</kbd></button></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div id="page">
+      <div id="trail"></div>
+      <div id="title"></div>
+      <div id="search-area">
+        <form id="search" role="search" autocomplete="off">
+          <i data-icon="search"></i>
+          <label class="sr" for="q">搜索全站</label>
+          <input id="q" type="search" placeholder="搜索知识点、机构、型号或赛事" maxlength="110" spellcheck="false" enterkeyhint="search" aria-controls="content">
+          <button type="button" id="clear" class="icon" title="清空搜索" aria-label="清空搜索" hidden><i data-icon="x"></i></button>
+          <kbd id="shortcut">/</kbd>
+          <button class="primary" type="submit">搜索</button>
+        </form>
+        <div id="quick"></div>
+      </div>
+      <div id="content"><noscript>请启用 JavaScript 使用知识目录与搜索。</noscript></div>
+      <footer><span>PathFinder Wiki</span><a href="#/about">关于</a><a href="#/thanks">致谢</a><button id="up">回到顶部<i data-icon="up"></i></button></footer>
+    </div>
+  </main>
+</div>
+<div class="sr" id="spoken" aria-live="polite"></div>
+<div id="notification" role="status" hidden></div>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="dialog-head"><h2 id="help-title">键盘快捷键</h2><button class="icon" aria-label="关闭" id="close-help"><i data-icon="x"></i></button></div>
+  <dl>
+    <div><dt>全站搜索</dt><dd><kbd>/</kbd> 或 <kbd>Ctrl K</kbd></dd></div>
+    <div><dt>选择搜索结果</dt><dd><kbd>↑</kbd> <kbd>↓</kbd></dd></div>
+    <div><dt>打开选中项</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>切换侧栏</dt><dd><kbd>[</kbd></dd></div>
+    <div><dt>退出搜索或关闭面板</dt><dd><kbd>Esc</kbd></dd></div>
+    <div><dt>查看快捷键</dt><dd><kbd>?</kbd></dd></div>
+  </dl>
+</dialog>
+</body>
+</html>
