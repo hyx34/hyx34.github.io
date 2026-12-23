@@ -58,17 +58,9 @@ export function buildSearch(library=[]){
   }
 }
 export function crossLinks(id){
- const ranked=new Map()
- for(const [,name,route] of topics){
-   const i=route.indexOf(id)
-   if(i<0)continue
-   route.forEach((key,j)=>{
-     const distance=Math.abs(i-j)
-     if(key===id||ranked.get(key)?.distance<=distance)return
-     ranked.set(key,{key,distance,name})
-   })
- }
- return [...ranked.values()].sort((a,b)=>a.distance-b.distance).map(r=>byId.get(r.key))
+ return topics.filter(([, ,route])=>route.includes(id))
+   .sort((a,b)=>a[2].indexOf(id)-b[2].indexOf(id))
+   .map(([,name,route])=>({name,items:route.filter(key=>key!==id).map(key=>byId.get(key))}))
 }
 export function validateLibrary(rows){
  if(!Array.isArray(rows))throw Error('Library must be an array')

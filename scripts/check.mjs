@@ -20,9 +20,10 @@ for(const [id,name,route] of topics){
 }
 for(const x of leaves){
   assert.notEqual(initial(x.name),'#',x.name)
-  const links=crossLinks(x.id)
-  assert(links.every(y=>y&&y!==x&&ids.has(y.id)))
-  assert.equal(new Set(links).size,links.length)
+  for(const {name,items} of crossLinks(x.id)){
+    assert(name&&items.every(y=>y&&y!==x&&ids.has(y.id)))
+    assert.equal(new Set(items).size,items.length)
+  }
 }
 const domains=new Set(['hyx34.github.io','github.com','search.scutbot.cn','bbs.robomaster.com'])
 function checkUrl(s){
@@ -49,7 +50,7 @@ assert.deepEqual(search('   '),[])
 assert(search('舵轮').some(x=>x.id==='chassis'))
 assert(search('舵轮','tools').some(x=>x.id==='wheel'))
 assert(search('舵轮','tools').every(x=>x.parent==='tools'||x.id==='tools'))
-assert(crossLinks('motor').some(x=>x.id==='motortool'))
+assert(crossLinks('motor').some(x=>x.items.some(y=>y.id==='motortool')))
 const library=validateLibrary(JSON.parse(readFileSync('web/library.json','utf8')))
 const live=buildSearch(library)
 for(const item of library)assert(live(item.title).some(x=>x.id===item.id))

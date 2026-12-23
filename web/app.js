@@ -49,6 +49,8 @@ let search=()=>[],alertTimer,warning='',selected=-1,current='',param='',scope=''
 let saved=[],recent=[],expanded=new Set(['learn'])
 let notify=s=>{const b=$('#notification');b.textContent=s;b.hidden=false;clearTimeout(alertTimer);alertTimer=setTimeout(()=>b.hidden=true,2300)}
 const link=(id,argument='')=>'#/'+id+(argument?'/'+encodeURIComponent(argument):'')
+const searchLink=()=>link('search',param)+(scope?'?in='+scope:'')
+const termOf=raw=>raw.trim().slice(0,110).replace(/[\uD800-\uDFFF]/gu,'\uFFFD')
 const ext=(url,txt)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(txt)+icon('outside')+'</a>'
 const itemLink=r=>'<a href="'+link(r.id)+'">'+esc(r.name)+'</a>'
 const label=id=>byId.get(id)?.name||''
@@ -120,7 +122,7 @@ function drawTree(){
     '</div><div class="sub" id="sub-'+g.id+'" '+(open?'':'hidden')+'>'+
     g.children.map(r=>'<a href="'+link(r.id)+'"'+on(r.id)+'>'+esc(r.name)+'</a>').join('')+'</div></div>'
  }).join('')
- const all=expanded.size===groups.length
+ const all=groups.every(g=>expanded.has(g.id))
  $('#expand').innerHTML=icon(all?'fold':'expand')
  $('#expand').title=all?'收起全部目录':'展开全部目录'
  $('#expand').setAttribute('aria-label',$('#expand').title)
@@ -166,7 +168,12 @@ function entryList(rows,context=true){
  }).join('')+'</div>'
 }
 const sectionTitle=(name,extra='')=>'<div class="section-title"><h2>'+name+'</h2>'+extra+'</div>'
-const block=(name,items)=>items.length?sectionTitle(name)+'<div class="related">'+items.map(itemLink).join('')+'</div>':''
+function related(id){
+ const sets=crossLinks(id)
+ if(!sets.length)return ''
+ return sectionTitle('关联目录','<a class="see-topics" href="#/topics">全部主题'+icon('next')+'</a>')+
+  '<div class="paths">'+sets.map(({name,items})=>'<section><h3>'+esc(name)+'</h3><div>'+items.map(itemLink).join('')+'</div></section>').join('')+'</div>'
+}
 function detail(row){
  const entries=[...byId.values()].filter(r=>r.kind==='entry'&&r.parent===row.id)
  const sources=row.url?[[row.name,row.url]]:(Object.hasOwn(portals,row.id)?portals[row.id]:[])
@@ -175,12 +182,11 @@ function detail(row){
    html=sectionTitle('子目录','<span>'+row.children.length+' 项</span>')+entryList(row.children,false)
  }else if(row.id==='about'){
    html=sectionTitle('站点导航')+'<div class="related">'+groups.map(itemLink).join('')+'</div>'
- }else if(row.kind!=='entry'){
+ }else if(row.kind!=='entry'&&(entries.length||!sources.length)){
    html=entries.length?sectionTitle('已收录')+entryList(entries,false):'<p class="placeholder">'+(row.id==='thanks'?'致谢名单暂未发布。':'此目录暂未收录资料。')+'</p>'
  }
  if(sources.length)html+=sectionTitle(row.url?'打开资料':'站外入口')+'<div class="outlinks">'+sources.map(([name,url])=>ext(url,name)).join('')+'</div>'
- const cross=crossLinks(row.id).slice(0,6)
- html+=block('关联目录',cross)
+ html+=related(row.kind==='entry'?row.parent:row.id)
  const parent=byId.get(row.parent)
  if(parent?.children){
   const i=parent.children.indexOf(row)
@@ -244,7 +250,7 @@ function render(typing=false){
    if(row){
      remember(row.id)
      const p=row.kind==='entry'?byId.get(row.parent):row
-     expanded.add(p.parent||p.id)
+     if(p.parent||p.children)expanded.add(p.parent||p.id)
    }
    q.value=current==='search'?param:''
  }
@@ -259,13 +265,20 @@ function render(typing=false){
 }
 function route(){
  const previous=current
- const parts=location.hash.slice(1).replace(/^\//,'').split('/')
- if(parts[0]==='main'){main.focus();return}
+ const [path,query]=location.hash.slice(1).split('?')
+ const parts=path.replace(/^\//,'').split('/')
+ if(parts[0]==='main'){
+  if(!$('#title h1'))render()
+  main.focus()
+  return
+ }
  current=parts[0]
  if(![...viewModes,'saved','history','search'].includes(current)&&!byId.has(current))current=''
  param='';scope=''
  if(current==='search'){
-  try{param=decodeURIComponent(parts.slice(1).join('/')).trim().slice(0,110)}catch{}
+  try{param=termOf(decodeURIComponent(parts.slice(1).join('/')))}catch{}
+  const requested=new URLSearchParams(query).get('in')
+  if(groups.some(g=>g.id===requested))scope=requested
   if(!param)current=''
  }
  if(previous!=='search')origin=previous
@@ -277,7 +290,7 @@ function route(){
 }
 function doSearch(raw){
  if(!started)return
- const term=raw.trim()
+ const term=termOf(raw)
  if(!term){
   if(current==='search'){
    current=origin||''
@@ -287,12 +300,12 @@ function doSearch(raw){
   syncField()
   return
  }
- if(current!=='search'){
-  origin=current;current='search';scope=''
-  history.pushState(null,'',link('search',term))
- }else history.replaceState(null,'',link('search',term))
- if(param!==term)scope=''
+ const entering=current!=='search'
+ if(entering){origin=current;current='search'}
+ if(entering||param!==term)scope=''
  param=term
+ if(entering)history.pushState(null,'',searchLink())
+ else history.replaceState(null,'',searchLink())
  top()
  drawTree();syncField();paintSearch()
 }
@@ -324,6 +337,9 @@ function letterGo(c){
 function shortcutHelp(){$('#help').showModal()}
 document.addEventListener('click',async e=>{
  const a=e.target.closest('a')
+ if(a?.matches('.skip')){
+   e.preventDefault();sideState();main.focus();return
+ }
  if(a&&a.hash&&a.origin===location.origin&&a.pathname===location.pathname){
   sideState()
   if(a.hash===location.hash){window.scrollTo(0,0);if(mobile.matches)main.focus({preventScroll:true})}
@@ -345,7 +361,7 @@ document.addEventListener('click',async e=>{
   case 'toggle':toggleSide();break
   case 'shade':sideState();$('#toggle').focus();break
   case 'expand':
-    expanded=expanded.size===groups.length?new Set():new Set(groups.map(g=>g.id));drawTree();break
+    expanded=groups.every(g=>expanded.has(g.id))?new Set():new Set(groups.map(g=>g.id));drawTree();break
   case 'keys':shortcutHelp();break
   case 'close-help':$('#help').close();break
   case 'clear':clearSearch();break
@@ -368,7 +384,8 @@ document.addEventListener('click',async e=>{
 })
 document.addEventListener('change',e=>{
  if(e.target.id==='filter'){
-  scope=e.target.value;paintSearch();$('#filter')?.focus({preventScroll:true})
+  scope=e.target.value;paintSearch();history.replaceState(null,'',searchLink())
+  $('#filter')?.focus({preventScroll:true})
  }
 })
 $('#search').addEventListener('submit',e=>{
