@@ -1,4 +1,4 @@
-import {sections,pages,topics} from './index-data.js'
+import {sections,pages,topics} from './index-data.js?v=20261224b'
 export const byId=new Map()
 export const groups=[],leaves=[],extra=[]
 function create(id,name,icon,keywords,parent='',kind='directory',details={}){
@@ -29,11 +29,15 @@ export const normalized=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·_\-./
 const terms=s=>[...new Set(s.trim().split(/\s+/).map(normalized).filter(Boolean))]
 export function buildSearch(library=[]){
   const index=[]
-  for(const row of library)create(row.id,row.title,'file',row.tags.join(' '),row.directory,'entry',{url:row.url})
+  for(const data of library){
+    const fields=[...data.tags,data.author,data.group,data.summary,...(data.notes||[]).flat(),...(data.images||[]).map(pair=>pair[1])]
+    for(const e of data.episodes||[])fields.push(e.name,e.url.split('/')[4])
+    create(data.id,data.title,'file',fields.join(' '),data.directory,'entry',{data})
+  }
   for(const row of byId.values()){
     const parent=byId.get(row.parent)
     const title=normalized(row.name)
-    const tags=row.keywords.split(' ').map(normalized)
+    const tags=[...row.keywords.split(' '),...(row.data?[row.data.author,row.data.title,row.data.group,row.data.summary,...(row.data.episodes||[]).map(e=>e.name)]:[])].map(normalized)
     const theme=topics.filter(t=>t[2].includes(row.id)).map(t=>normalized(t[1]))
     const context=parent?[normalized(parent.name),...parent.keywords.split(' ').map(normalized)]:[]
     index.push({row,title,tags,context,theme})
@@ -64,15 +68,38 @@ export function crossLinks(id){
 }
 export function validateLibrary(rows){
  if(!Array.isArray(rows))throw Error('Library must be an array')
- const ids=new Set(byId.keys())
+ const ids=new Set(),urls=new Set()
+ const fields='id directory title author summary group tags url public images episodes notes related notice shortcut'.split(' ')
+ const text=x=>typeof x==='string'&&x.trim()!==''
+ const pair=x=>Array.isArray(x)&&x.length===2&&x.every(text)
+ function validUrl(value){
+   if(!text(value)||/\s|[\\<>"']|(?:vd_source|share_source|jlc_vid|from_copylink|spm)=?/i.test(value))return false
+   const u=new URL(value)
+   return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')
+ }
+ function chapter(e){
+   return e&&Object.keys(e).every(key=>['name','url','seconds','other'].includes(key))&&
+     text(e.name)&&/^https:\/\/www\.bilibili\.com\/video\/BV[a-zA-Z0-9]{10}\/(?:\?p=[1-9][0-9]*)?$/.test(e.url)&&
+     Number.isSafeInteger(e.seconds)&&e.seconds>0&&(!('other' in e)||e.other===true)
+ }
  for(const r of rows){
-   if(!r||Object.keys(r).sort().join(',')!=='directory,id,public,tags,title,url'||r.public!==true||
-      typeof r.id!=='string'||!/^item-[a-z0-9-]{1,65}$/.test(r.id)||ids.has(r.id)||
-      !leaves.some(x=>x.id===r.directory)||typeof r.title!=='string'||!r.title.trim()||
-      !Array.isArray(r.tags)||r.tags.some(t=>typeof t!=='string')||typeof r.url!=='string')throw Error('Invalid public record')
-   const u=new URL(r.url)
-   if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.'))throw Error('Invalid public link')
-   ids.add(r.id)
+   if(!r||!Object.keys(r).every(k=>fields.includes(k))||r.public!==true||
+      !text(r.id)||!/^item-[a-z0-9-]{1,65}$/.test(r.id)||byId.has(r.id)||ids.has(r.id)||
+      !leaves.some(x=>x.id===r.directory)||![r.title,r.author,r.group,r.summary].every(text)||
+      !Array.isArray(r.tags)||!r.tags.every(text)||!validUrl(r.url)||urls.has(r.url)||
+      ('notice' in r&&!text(r.notice))||
+      ('notes' in r&&(!Array.isArray(r.notes)||!r.notes.every(pair)))||
+      ('images' in r&&(!Array.isArray(r.images)||!r.images.length||
+       !r.images.every(x=>pair(x)&&/^[a-z0-9-]+\.png$/.test(x[0]))))||
+      ('shortcut' in r&&(!pair(r.shortcut)||!validUrl(r.shortcut[1])))||
+      ('episodes' in r&&(!Array.isArray(r.episodes)||r.directory!=='courses'||!r.episodes.every(chapter)||
+       r.episodes[0]?.url!==r.url||r.episodes[0]?.other||new Set(r.episodes.map(e=>e.url)).size!==r.episodes.length)))
+      throw Error('Invalid public record '+r?.id)
+   ids.add(r.id);urls.add(r.url)
+ }
+ for(const r of rows){
+   if('related' in r&&(!Array.isArray(r.related)||new Set(r.related).size!==r.related.length||
+     !r.related.every(id=>ids.has(id)&&id!==r.id)))throw Error('Broken related links for '+r.id)
  }
  return rows
 }

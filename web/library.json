@@ -1,1 +1,1549 @@
-[]
+[
+  {
+    "id": "item-hust",
+    "title": "26 赛季机械组培训",
+    "directory": "courses",
+    "group": "机械组公开课",
+    "url": "https://www.bilibili.com/video/BV1DgnHzmEXK/",
+    "author": "华中科技大学 · HUSTROBOCON 机器人队",
+    "summary": "从整车方案入手，跟着做零件、装配和机架。讲底盘时会遇到轮组与轴系，讲手爪时又要把气缸、轴承和连杆放在一起考虑。",
+    "tags": [
+      "华科",
+      "华中科技大学",
+      "HUST",
+      "RC",
+      "ROBOCON",
+      "2026",
+      "机械组26赛季培训",
+      "气动",
+      "传动",
+      "SW",
+      "机械",
+      "培训",
+      "课程",
+      "B站",
+      "视频",
+      "bilibili"
+    ],
+    "public": true,
+    "related": [
+      "item-transmission",
+      "item-project",
+      "item-drive",
+      "item-bearing"
+    ],
+    "notes": [
+      [
+        "原站目录",
+        "七次常规课之间穿插了三次进阶课。这里沿用合集位置，按视频介绍补出各讲主题。"
+      ]
+    ],
+    "images": [
+      [
+        "hust.png",
+        "首段视频 00:01 · 原课画面"
+      ]
+    ],
+    "episodes": [
+      {
+        "name": "第一讲 · 整体方案、设计流程与学习方法",
+        "url": "https://www.bilibili.com/video/BV1DgnHzmEXK/",
+        "seconds": 2990
+      },
+      {
+        "name": "第二讲 · 零件设计、插件与装配入门",
+        "url": "https://www.bilibili.com/video/BV1dS4kzAEXj/",
+        "seconds": 3508
+      },
+      {
+        "name": "进阶 · 气缸、轴承与连杆手爪",
+        "url": "https://www.bilibili.com/video/BV1JC4kzME3c/",
+        "seconds": 4270
+      },
+      {
+        "name": "第三讲 · 面向加工的设计、电机与底盘",
+        "url": "https://www.bilibili.com/video/BV14uk9BNELf/",
+        "seconds": 3774
+      },
+      {
+        "name": "第四讲 · 机架、焊件与机构自由度",
+        "url": "https://www.bilibili.com/video/BV1niBxBMEo8/",
+        "seconds": 2704
+      },
+      {
+        "name": "进阶 · 齿轮、齿轮组与轴系",
+        "url": "https://www.bilibili.com/video/BV1mHBxBmE6P/",
+        "seconds": 5717
+      },
+      {
+        "name": "进阶 · 摩擦轮与摩擦带",
+        "url": "https://www.bilibili.com/video/BV1FEDqBYE8C/",
+        "seconds": 4327
+      },
+      {
+        "name": "第五讲 · 电机分类、编码器与安装",
+        "url": "https://www.bilibili.com/video/BV1AGDqBqEuW/",
+        "seconds": 2784
+      },
+      {
+        "name": "第六讲 · 全向轮、舵轮与 SolidWorks 轴系设计",
+        "url": "https://www.bilibili.com/video/BV1cwooBBEC2/",
+        "seconds": 5184
+      },
+      {
+        "name": "第七讲 · 安装与选型纠错、减速机构与齿轮",
+        "url": "https://www.bilibili.com/video/BV1MNjC62EuD/",
+        "seconds": 3763
+      }
+    ]
+  },
+  {
+    "id": "item-hit",
+    "title": "2027 竞技培训营 · 机械组",
+    "directory": "courses",
+    "group": "机械组公开课",
+    "url": "https://www.bilibili.com/video/BV1zM3V6eExP/",
+    "author": "哈尔滨工业大学 · RoboParty 机器人队",
+    "summary": "从 SolidWorks 设置和绘图规范开始，接着讲板材排版、3D 打印、电机参数、传动与夹爪。末尾还有自顶向下设计和静力仿真的实操。",
+    "tags": [
+      "哈工大",
+      "HIT",
+      "竞培营",
+      "机械组导论",
+      "机械设计",
+      "2027竞技培训营",
+      "SW",
+      "仿真",
+      "机械",
+      "培训",
+      "课程",
+      "B站",
+      "视频",
+      "bilibili"
+    ],
+    "public": true,
+    "related": [
+      "item-design-logic",
+      "item-lightweight",
+      "item-shaft",
+      "item-bearing"
+    ],
+    "notes": [
+      [
+        "原站目录",
+        "公开合集有 7 个视频，展开分 P 后共 19 节。原目录从第二讲跳到第四讲，保留作者的讲次与分 P 编号。"
+      ]
+    ],
+    "images": [
+      [
+        "hit.png",
+        "首段视频 00:01 · 原课画面"
+      ]
+    ],
+    "episodes": [
+      {
+        "name": "【2027机械组竞培营】第一讲 机械组导论",
+        "url": "https://www.bilibili.com/video/BV1zM3V6eExP/",
+        "seconds": 710
+      },
+      {
+        "name": "第二讲 P1 SolidWorks软件插件功能简介",
+        "url": "https://www.bilibili.com/video/BV1AK3K6XEhQ/",
+        "seconds": 798
+      },
+      {
+        "name": "第二讲 P2 SolidWorks基础功能设置遍历",
+        "url": "https://www.bilibili.com/video/BV1AK3K6XEhQ/?p=2",
+        "seconds": 5972
+      },
+      {
+        "name": "第二讲 P3 SolidWorks绘图规范和常见问题",
+        "url": "https://www.bilibili.com/video/BV1AK3K6XEhQ/?p=3",
+        "seconds": 1540
+      },
+      {
+        "name": "第二讲 P4 SolidWorks进阶功能和思想",
+        "url": "https://www.bilibili.com/video/BV1AK3K6XEhQ/?p=4",
+        "seconds": 2344
+      },
+      {
+        "name": "第四讲 P1 机架设计与板材管材",
+        "url": "https://www.bilibili.com/video/BV1ahuN6fEBo/",
+        "seconds": 2692
+      },
+      {
+        "name": "第四讲 P2 专用零件设计及加工原理",
+        "url": "https://www.bilibili.com/video/BV1ahuN6fEBo/?p=2",
+        "seconds": 4813
+      },
+      {
+        "name": "第四讲 P3 板材导出加工与自动手动排版",
+        "url": "https://www.bilibili.com/video/BV1ahuN6fEBo/?p=3",
+        "seconds": 1211
+      },
+      {
+        "name": "第四讲 P4 3D打印参数功能与切片教学",
+        "url": "https://www.bilibili.com/video/BV1ahuN6fEBo/?p=4",
+        "seconds": 2429
+      },
+      {
+        "name": "第五讲 P1 动力元件介绍",
+        "url": "https://www.bilibili.com/video/BV1f4ua6jEnP/",
+        "seconds": 1340
+      },
+      {
+        "name": "第五讲 P2 电机参数及其计算",
+        "url": "https://www.bilibili.com/video/BV1f4ua6jEnP/?p=2",
+        "seconds": 2915
+      },
+      {
+        "name": "第六讲 P1 齿轮传动与带、链传动",
+        "url": "https://www.bilibili.com/video/BV1bsgN6oEEZ/",
+        "seconds": 2705
+      },
+      {
+        "name": "第六讲 P2 线传动和摩擦传动",
+        "url": "https://www.bilibili.com/video/BV1bsgN6oEEZ/?p=2",
+        "seconds": 801
+      },
+      {
+        "name": "第六讲 P3 连杆基础知识与夹爪设计",
+        "url": "https://www.bilibili.com/video/BV1bsgN6oEEZ/?p=3",
+        "seconds": 975
+      },
+      {
+        "name": "第六讲 P4 联轴器与轴承",
+        "url": "https://www.bilibili.com/video/BV1bsgN6oEEZ/?p=4",
+        "seconds": 1782
+      },
+      {
+        "name": "第七讲 P1 轴系介绍设计与直线导向系统",
+        "url": "https://www.bilibili.com/video/BV15bb662Ejq/",
+        "seconds": 2763
+      },
+      {
+        "name": "第七讲 P2 从0到1的机器人自顶向下设计",
+        "url": "https://www.bilibili.com/video/BV15bb662Ejq/?p=2",
+        "seconds": 2264
+      },
+      {
+        "name": "第八讲 P1 SW simulation的使用",
+        "url": "https://www.bilibili.com/video/BV1o78g6iE7o/",
+        "seconds": 2334
+      },
+      {
+        "name": "第八讲 P2 ANSYS静力仿真启蒙",
+        "url": "https://www.bilibili.com/video/BV1o78g6iE7o/?p=2",
+        "seconds": 1500
+      }
+    ]
+  },
+  {
+    "id": "item-heu",
+    "title": "2027 赛季创梦之翼培训 · 机械组",
+    "directory": "courses",
+    "group": "机械组公开课",
+    "url": "https://www.bilibili.com/video/BV1uXh466Es5/",
+    "author": "哈尔滨工程大学 · 创梦之翼战队",
+    "summary": "用 SolidWorks 基础操作起步，再补力学、机械基础、标准件与电机，最后把零件组合成轴系。适合边看边画一套小装配。",
+    "tags": [
+      "哈工程",
+      "HEU",
+      "2027赛季创梦之翼培训视频",
+      "SW",
+      "建模",
+      "力学",
+      "机械",
+      "培训",
+      "课程",
+      "B站",
+      "视频",
+      "bilibili"
+    ],
+    "public": true,
+    "related": [
+      "item-tools",
+      "item-drive",
+      "item-shaft",
+      "item-bearing"
+    ],
+    "notes": [
+      [
+        "原站目录",
+        "这是一套跨组培训。机械课位于原合集第 1、8、9、10 项，其余 19 项可切换查看，作为原目录保留，不单列为本站推荐。"
+      ]
+    ],
+    "images": [
+      [
+        "heu.png",
+        "首段视频 00:01 · 原课画面"
+      ]
+    ],
+    "episodes": [
+      {
+        "name": "成为机械之神 の第一步——Solidworks基础操作",
+        "url": "https://www.bilibili.com/video/BV1uXh466Es5/",
+        "seconds": 10320
+      },
+      {
+        "name": "成为视觉之神の第一步",
+        "url": "https://www.bilibili.com/video/BV1trh861EN2/",
+        "seconds": 4375,
+        "other": true
+      },
+      {
+        "name": "电控第一节课",
+        "url": "https://www.bilibili.com/video/BV12rh86yEZj/",
+        "seconds": 4884,
+        "other": true
+      },
+      {
+        "name": "硬件组第一次培训（剪辑）",
+        "url": "https://www.bilibili.com/video/BV1tLhb6CEQ1/",
+        "seconds": 5239,
+        "other": true
+      },
+      {
+        "name": "成为视觉之神の第二步——C++语言基础",
+        "url": "https://www.bilibili.com/video/BV1BJpd6jE5z/",
+        "seconds": 10186,
+        "other": true
+      },
+      {
+        "name": "成为硬件之神の第二步——硬件部分初识（2）",
+        "url": "https://www.bilibili.com/video/BV1V1pn6kEvg/",
+        "seconds": 5026,
+        "other": true
+      },
+      {
+        "name": "成为电控の神的第二步——CMake和MSYS环境配置以及C语言基本语法介绍",
+        "url": "https://www.bilibili.com/video/BV1ugpE6ZENX/",
+        "seconds": 5959,
+        "other": true
+      },
+      {
+        "name": "成为机械の神的第二步——力学和机械基础",
+        "url": "https://www.bilibili.com/video/BV1Mdpu6KEDH/",
+        "seconds": 6552
+      },
+      {
+        "name": "机械组第三次培训——标准件和电机",
+        "url": "https://www.bilibili.com/video/BV1SSJC64E4d/",
+        "seconds": 7083
+      },
+      {
+        "name": "哈工程创梦之翼战队机械组第四次培训——轴系设计",
+        "url": "https://www.bilibili.com/video/BV14GJR6HEd4/",
+        "seconds": 8655
+      },
+      {
+        "name": "哈工程创梦之翼战队视觉组第三次培训——C++的类、继承和多态",
+        "url": "https://www.bilibili.com/video/BV1UgJR6XE5x/",
+        "seconds": 7593,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队电控组第三次培训",
+        "url": "https://www.bilibili.com/video/BV15inB6REda/",
+        "seconds": 4936,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队视觉组第四次培训——Git和CMake的使用",
+        "url": "https://www.bilibili.com/video/BV1VYno6zEmt/",
+        "seconds": 6672,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼电控组第四次培训：中断，定时器和PWM",
+        "url": "https://www.bilibili.com/video/BV1h6xG69E3h/",
+        "seconds": 3313,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队电控组第四次培训补充视频——舵机代码讲解",
+        "url": "https://www.bilibili.com/video/BV1Bfso64E7S/",
+        "seconds": 118,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队视觉组第五次培训——OpenCV培训",
+        "url": "https://www.bilibili.com/video/BV1udx86qEwR/",
+        "seconds": 4782,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队电控组第五次培训",
+        "url": "https://www.bilibili.com/video/BV1XC436dEu3/",
+        "seconds": 6221,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队电控组第六次培训——自动控制原理和PID",
+        "url": "https://www.bilibili.com/video/BV1j1WJ62EtX/",
+        "seconds": 9797,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼视觉组第六次培训——ROS2介绍",
+        "url": "https://www.bilibili.com/video/BV1LUWJ6yEAp/",
+        "seconds": 3832,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队电控第七次培训",
+        "url": "https://www.bilibili.com/video/BV1J8yizeEyS/",
+        "seconds": 11116,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼硬件组第三次培训（补充)——信号采集和软件调制入门：校内赛嵌入式机制讲解",
+        "url": "https://www.bilibili.com/video/BV14n1yziEn1/",
+        "seconds": 4267,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队第八次培训——BMI088、 SPI、I2C讲解",
+        "url": "https://www.bilibili.com/video/BV14n1yziErK/",
+        "seconds": 4402,
+        "other": true
+      },
+      {
+        "name": "哈工程创梦之翼战队视觉第七次培训——ROS2教程",
+        "url": "https://www.bilibili.com/video/BV1Ye1izREF6/",
+        "seconds": 4980,
+        "other": true
+      }
+    ]
+  },
+  {
+    "id": "item-sues",
+    "title": "RoboMaster 机械组基础培训",
+    "directory": "courses",
+    "group": "机械组公开课",
+    "url": "https://www.bilibili.com/video/BV1N7411m75S/",
+    "author": "上海工程技术大学 · SUES 木鸢机甲工作室",
+    "summary": "先厘清 CAD、CAE 和 CAM 各管哪一步，再按底盘、云台、发射和拨弹机构拆读整车。最后一节回到 SolidWorks 使用规范和作业。",
+    "tags": [
+      "上工程",
+      "SUES",
+      "RM",
+      "木鸢",
+      "机甲大师",
+      "solidworks",
+      "SW",
+      "机械",
+      "培训",
+      "课程",
+      "B站",
+      "视频",
+      "bilibili"
+    ],
+    "public": true,
+    "related": [
+      "item-project",
+      "item-transmission",
+      "item-design-logic"
+    ],
+    "notes": [
+      [
+        "原站目录",
+        "这是一条视频下的 6 个分 P，P1 的原题就是第二课。保留原题，点击每一行分别进入对应分 P。"
+      ]
+    ],
+    "images": [
+      [
+        "sues.png",
+        "首段视频 00:01 · 仅截取课件区域"
+      ]
+    ],
+    "episodes": [
+      {
+        "name": "机械组培训第二课 —— CAD&CAE&CAM总览",
+        "url": "https://www.bilibili.com/video/BV1N7411m75S/",
+        "seconds": 4364
+      },
+      {
+        "name": "机械组培训第三课 —— 机器人总览&RM机器人底盘",
+        "url": "https://www.bilibili.com/video/BV1N7411m75S/?p=2",
+        "seconds": 6769
+      },
+      {
+        "name": "机械组培训第四节课——RM机器人云台",
+        "url": "https://www.bilibili.com/video/BV1N7411m75S/?p=3",
+        "seconds": 6194
+      },
+      {
+        "name": "机械组培训第五节课——RM机器人发射机构及原理",
+        "url": "https://www.bilibili.com/video/BV1N7411m75S/?p=4",
+        "seconds": 4935
+      },
+      {
+        "name": "机械组培训第六节课——RM机器人拨弹机构及原理",
+        "url": "https://www.bilibili.com/video/BV1N7411m75S/?p=5",
+        "seconds": 2816
+      },
+      {
+        "name": "机械组培训第七节课——SolidWorks使用规范与大作业布置",
+        "url": "https://www.bilibili.com/video/BV1N7411m75S/?p=6",
+        "seconds": 6024
+      }
+    ]
+  },
+  {
+    "id": "item-transmission",
+    "title": "传动机构简述",
+    "directory": "articles",
+    "group": "摸鱼斯基全集 · 设计方法与传动",
+    "url": "https://robowiki.github.io/learn/resource/mechanical-transmission-pdf.html",
+    "author": "摸鱼斯基 · 哈工大竞技机器人队",
+    "summary": "从电机到末端，动力中间经过哪些零件？把齿轮、带、链、丝杠等传动形式放在一起比较，再看联轴器、润滑和紧固如何影响实际装配。",
+    "tags": [
+      "斯基全集",
+      "齿轮传动",
+      "齿轮",
+      "模数",
+      "根切",
+      "同步带",
+      "链轮",
+      "丝杠",
+      "蜗杆",
+      "螺旋",
+      "联轴器",
+      "机械",
+      "PDF"
+    ],
+    "public": true,
+    "related": [
+      "item-design-logic",
+      "item-lightweight",
+      "item-shaft",
+      "item-hust"
+    ],
+    "notes": [
+      [
+        "带着问题读",
+        "如果两根轴的距离、夹角或安装空间变了，原先的传动方案还合适吗？可以对着自己的装配图，把每一级的输入、输出和支承标出来。"
+      ],
+      [
+        "翻页定位",
+        "第 1 页开始讲齿轮，第 9 页可查蜗轮蜗杆，第 20 页进入螺旋传动，第 33 页有十字滑块联轴器。"
+      ]
+    ],
+    "images": [
+      [
+        "transmission.png",
+        "RoboWiki 收录 · 2020 年 · 40 页 · 第 1 页缩略图"
+      ]
+    ]
+  },
+  {
+    "id": "item-design-logic",
+    "title": "结构设计的思维逻辑",
+    "directory": "articles",
+    "group": "摸鱼斯基全集 · 设计方法与传动",
+    "url": "https://robowiki.github.io/learn/resource/structural-design-logic-pdf.html",
+    "author": "摸鱼斯基 · 哈工大竞技机器人队",
+    "summary": "一张零件图背后要回答什么问题？从任务目标出发，沿力和能量的传递过程检查结构，辨别哪些性能值得追、哪些复杂度可以省。",
+    "tags": [
+      "斯基全集",
+      "需求",
+      "设计思路",
+      "方法论",
+      "受力",
+      "结构设计",
+      "机械",
+      "PDF"
+    ],
+    "public": true,
+    "related": [
+      "item-lightweight",
+      "item-transmission",
+      "item-project",
+      "item-engineer"
+    ],
+    "notes": [
+      [
+        "翻页定位",
+        "第 2–3 页谈需求和取舍，第 4–5 页看力与能量如何传递，第 6 页讨论做到什么程度才够用，第 7 页起回到具体结构。"
+      ],
+      [
+        "试着复盘",
+        "挑一个自己做过的机构，写下它最重要的一个目标，再解释一处看似多余的零件究竟解决了什么问题。"
+      ]
+    ],
+    "images": [
+      [
+        "design-logic.png",
+        "RoboWiki 收录 · 2021 年 · 9 页 · 第 1 页缩略图"
+      ]
+    ]
+  },
+  {
+    "id": "item-lightweight",
+    "title": "轻量化设计指南",
+    "directory": "articles",
+    "group": "摸鱼斯基全集 · 设计方法与传动",
+    "url": "https://robowiki.github.io/learn/resource/lightweight-design-pdf.html",
+    "author": "摸鱼斯基 · 哈工大竞技机器人队",
+    "summary": "整车超重时从哪里下手？文章从减重对象和板材厚度讲起，比较不同减重孔的布局，讨论留边、安装孔、仿真和立体零件。",
+    "tags": [
+      "斯基全集",
+      "减重",
+      "轻量化",
+      "板件",
+      "3D打印",
+      "有限元",
+      "机械",
+      "PDF"
+    ],
+    "public": true,
+    "related": [
+      "item-design-logic",
+      "item-transmission",
+      "item-project",
+      "item-hit"
+    ],
+    "notes": [
+      [
+        "翻页定位",
+        "第 2 页讨论优先减哪里，第 3–10 页看板材与孔位，第 11 页谈有限元，第 13–14 页转向立体零件和打印件。"
+      ],
+      [
+        "对照模型",
+        "先找安装基准、受力位置与薄弱截面，再对照文中的板件案例判断可去除区域。"
+      ]
+    ],
+    "images": [
+      [
+        "lightweight.png",
+        "RoboWiki 收录 · 2022 年 · 14 页 · 第 1 页缩略图"
+      ]
+    ]
+  },
+  {
+    "id": "item-ski-posts",
+    "title": "摸鱼斯基的知乎文章列表",
+    "directory": "articles",
+    "group": "摸鱼斯基全集 · 设计方法与传动",
+    "url": "https://www.zhihu.com/people/jin-zi-xu-66/posts",
+    "author": "摸鱼斯基 · 知乎",
+    "summary": "作者文章的集合入口。三篇设计与传动资料在本站各有独立导读，可直接跳到 RoboWiki 的 PDF 阅读页。",
+    "tags": [
+      "作者主页",
+      "斯基全集",
+      "知乎"
+    ],
+    "public": true,
+    "related": [
+      "item-transmission",
+      "item-design-logic",
+      "item-lightweight",
+      "item-ski-column"
+    ],
+    "notice": "2026-12-24 核验 · 访问知乎返回 403，未能核对原页正文。可尝试用自己的浏览器打开。"
+  },
+  {
+    "id": "item-ski-column",
+    "title": "知乎专栏链接 · 466181447",
+    "directory": "articles",
+    "group": "摸鱼斯基全集 · 设计方法与传动",
+    "url": "https://zhuanlan.zhihu.com/p/466181447",
+    "author": "摸鱼斯基专题 · 补充链接",
+    "summary": "随专题收录的单篇链接。暂时保留原地址，题名和内容待核。",
+    "tags": [
+      "知乎",
+      "专栏",
+      "斯基全集"
+    ],
+    "public": true,
+    "related": [
+      "item-ski-posts",
+      "item-transmission",
+      "item-design-logic",
+      "item-lightweight"
+    ],
+    "notice": "2026-12-24 核验 · 访问知乎返回 403，未能核对原页正文。可尝试用自己的浏览器打开。"
+  },
+  {
+    "id": "item-nottingham",
+    "title": "梯队入队必读指南",
+    "directory": "articles",
+    "group": "诺丁汉大学联队 · 机械组入门教程",
+    "url": "https://bbs.robomaster.com/article/1946178",
+    "author": "诺丁汉大学联队 · RoboMaster 社区",
+    "summary": "刚入队还不清楚不同组怎么配合，可以从这篇总览开始。机械、电控、硬件、算法和运营管理各有入口，文末汇集了延伸阅读。",
+    "tags": [
+      "诺丁汉",
+      "宁诺",
+      "机械组入门教程",
+      "RM",
+      "电控最应该看的课程",
+      "索引",
+      "总览",
+      "入门",
+      "团队"
+    ],
+    "public": true,
+    "related": [
+      "item-urdf",
+      "item-resonance",
+      "item-tools",
+      "item-drive",
+      "item-shaft",
+      "item-bearing"
+    ],
+    "notes": [
+      [
+        "怎么用这份目录",
+        "下面六篇按原系列编号排列。总览参考文献第 4 项指向第 01 讲。想做仿真可以直接打开那一篇。"
+      ]
+    ]
+  },
+  {
+    "id": "item-urdf",
+    "title": "01　如何导出 URDF（维护 TF 树）",
+    "directory": "articles",
+    "group": "诺丁汉大学联队 · 机械组入门教程",
+    "url": "https://bbs.robomaster.com/article/810105",
+    "author": "诺丁汉大学联队 · RoboMaster 社区",
+    "summary": "实车还没装好，电控能否先搭仿真？从机械装配的预处理、导入 Onshape 到整理配合、导出模型，理解机械组如何交付可用的机器人描述。",
+    "tags": [
+      "诺丁汉",
+      "宁诺",
+      "机械组入门教程",
+      "RM",
+      "电控最应该看的课程",
+      "URDF",
+      "TF树",
+      "Onshape",
+      "装配",
+      "仿真",
+      "ROS"
+    ],
+    "public": true,
+    "related": [
+      "item-resonance",
+      "item-nottingham",
+      "item-project"
+    ],
+    "notes": [
+      [
+        "阅读重点",
+        "对照各级部件的父子关系和运动轴，检查原装配的配合在导出后代表什么运动。"
+      ]
+    ]
+  },
+  {
+    "id": "item-resonance",
+    "title": "02　电控“反玄学”指南",
+    "directory": "articles",
+    "group": "诺丁汉大学联队 · 机械组入门教程",
+    "url": "https://bbs.robomaster.com/article/1944677",
+    "author": "诺丁汉大学联队 · RoboMaster 社区",
+    "summary": "控制一调就抖时，机械也有排查任务。文章把机械共振和控制响应联系起来，适合结构与电控一起看。",
+    "tags": [
+      "诺丁汉",
+      "宁诺",
+      "机械组入门教程",
+      "RM",
+      "电控最应该看的课程",
+      "共振",
+      "PID",
+      "LQR",
+      "控制",
+      "反玄学",
+      "振动"
+    ],
+    "public": true,
+    "related": [
+      "item-tools",
+      "item-urdf",
+      "item-design-logic"
+    ],
+    "notes": [
+      [
+        "阅读重点",
+        "记录振动发生的姿态、速度和负载，带着这些现象再读文中的控制方法与结构反馈。"
+      ]
+    ]
+  },
+  {
+    "id": "item-tools",
+    "title": "03　高频零件与工具手册",
+    "directory": "articles",
+    "group": "诺丁汉大学联队 · 机械组入门教程",
+    "url": "https://bbs.robomaster.com/article/1945317",
+    "author": "诺丁汉大学联队 · RoboMaster 社区",
+    "summary": "对照装车场景认识高频零件、扳手、量具和螺纹胶。第一次跟队装车时，可以按要完成的操作查工具。",
+    "tags": [
+      "诺丁汉",
+      "宁诺",
+      "机械组入门教程",
+      "RM",
+      "电控最应该看的课程",
+      "标准件",
+      "紧固",
+      "螺纹胶",
+      "工具",
+      "量具",
+      "装配"
+    ],
+    "public": true,
+    "related": [
+      "item-drive",
+      "item-shaft",
+      "item-resonance"
+    ],
+    "notes": [
+      [
+        "阅读重点",
+        "画图时也想一遍装配顺序，尤其要看螺钉旁边有没有给工具留下操作空间。"
+      ]
+    ]
+  },
+  {
+    "id": "item-drive",
+    "title": "03 续　标准件之原动机",
+    "directory": "articles",
+    "group": "诺丁汉大学联队 · 机械组入门教程",
+    "url": "https://bbs.robomaster.com/article/1970259",
+    "author": "诺丁汉大学联队 · RoboMaster 社区",
+    "summary": "从气缸和气动回路讲到电机型号及 KV 等参数。适合在夹爪、升降等机构确定动作后，比较动力来源与配套件。",
+    "tags": [
+      "诺丁汉",
+      "宁诺",
+      "机械组入门教程",
+      "RM",
+      "电控最应该看的课程",
+      "气动",
+      "气缸",
+      "原动机",
+      "电机",
+      "KV",
+      "气路"
+    ],
+    "public": true,
+    "related": [
+      "item-shaft",
+      "item-tools",
+      "item-robowiki",
+      "item-hust"
+    ],
+    "notes": [
+      [
+        "阅读重点",
+        "把机构行程、速度和可用空间写在一起，再去查动力元件。气动方案还要留出阀、接头与管路的位置。"
+      ]
+    ]
+  },
+  {
+    "id": "item-shaft",
+    "title": "04　轴、键、花键与联轴器",
+    "directory": "articles",
+    "group": "诺丁汉大学联队 · 机械组入门教程",
+    "url": "https://bbs.robomaster.com/article/1971847",
+    "author": "诺丁汉大学联队 · RoboMaster 社区",
+    "summary": "从轴的用途、台阶和支撑位置讲起，接着分析键与花键的工作面，以及两段轴之间如何传递转矩。",
+    "tags": [
+      "诺丁汉",
+      "宁诺",
+      "机械组入门教程",
+      "RM",
+      "电控最应该看的课程",
+      "转轴",
+      "心轴",
+      "支撑",
+      "平键",
+      "转矩",
+      "轴系",
+      "对中"
+    ],
+    "public": true,
+    "related": [
+      "item-bearing",
+      "item-drive",
+      "item-transmission"
+    ],
+    "notes": [
+      [
+        "阅读重点",
+        "拿一根真实传动轴，分别指出哪处传扭、哪处定位、哪处支承，再看它需要哪类连接。"
+      ]
+    ]
+  },
+  {
+    "id": "item-bearing",
+    "title": "05　轴承与轴系",
+    "directory": "articles",
+    "group": "诺丁汉大学联队 · 机械组入门教程",
+    "url": "https://bbs.robomaster.com/article/1983525",
+    "author": "诺丁汉大学联队 · RoboMaster 社区",
+    "summary": "把径向力、轴向力和倾覆力矩分清，再讨论轴承配置、轴向定位与预紧。适合拿着轴系的剖视图逐项读。",
+    "tags": [
+      "诺丁汉",
+      "宁诺",
+      "机械组入门教程",
+      "RM",
+      "电控最应该看的课程",
+      "轴承",
+      "定位",
+      "预紧",
+      "角接触",
+      "载荷",
+      "支承"
+    ],
+    "public": true,
+    "related": [
+      "item-shaft",
+      "item-transmission",
+      "item-heu",
+      "item-nottingham"
+    ],
+    "notes": [
+      [
+        "阅读重点",
+        "从齿轮或带轮处开始沿着受力方向追到机架，找出哪一只轴承在承受哪个方向的力。"
+      ]
+    ]
+  },
+  {
+    "id": "item-project",
+    "title": "机器人项目设计流程",
+    "directory": "articles",
+    "group": "华南虎战队 · 项目方法",
+    "url": "https://bbs.robomaster.com/article/816172",
+    "author": "华南理工大学 · 华南虎战队 · 陈翀",
+    "summary": "从需求、调研和方案取舍，到详细设计、仿真校核、测试和迭代。推荐给第一次负责完整机构或整车的人，把它当成设计评审前的检查清单。",
+    "tags": [
+      "机器人",
+      "机械",
+      "工程师",
+      "华工",
+      "华南虎",
+      "SCUT",
+      "RM",
+      "AWARD",
+      "2025",
+      "DFx",
+      "DFM",
+      "设计方法论",
+      "自上而下",
+      "自下而上",
+      "测试",
+      "验证"
+    ],
+    "public": true,
+    "related": [
+      "item-design-logic",
+      "item-lightweight",
+      "item-urdf",
+      "item-engineer"
+    ],
+    "notes": [
+      [
+        "如何开始",
+        "对照自上而下与自下而上两种思路，检查任务、模块与零件之间的约束能否互相解释。"
+      ],
+      [
+        "设计时看什么",
+        "读到 DFx 时，把制造、装配和后期维护也放进方案比较，再看详细结构和仿真怎样服务于设计决策。"
+      ],
+      [
+        "如何验证",
+        "把最初的需求改写成可以测试的指标。对照文章的测试与记录部分，追踪问题如何进入下一轮设计。"
+      ]
+    ]
+  },
+  {
+    "id": "item-engineer",
+    "title": "如何将自己塑造成工程师",
+    "directory": "thinking",
+    "group": "工程师的思维方式",
+    "url": "https://lumivers.feishu.cn/wiki/GuqmwcJwnisYfqkx4V0cpkNxnBc",
+    "author": "lumi（lumivers）· RC：工程与思维",
+    "summary": "队里交给你一件没有标准答案的事，第一步怎么走？lumi 从等待明确指示、害怕犯错和单打独斗谈起，讨论怎样主动推进工程任务。",
+    "tags": [
+      "思维",
+      "成长",
+      "工程师",
+      "新生",
+      "中北大学",
+      "Epoch",
+      "飞书",
+      "学生思维",
+      "自顶向下"
+    ],
+    "public": true,
+    "related": [
+      "item-lumi",
+      "item-project",
+      "item-lain-plan"
+    ],
+    "notes": [
+      [
+        "第一节",
+        "对照自己最近一次卡住的任务，想想是缺资料、缺验证，还是一直在等别人给出确定答案。"
+      ],
+      [
+        "第二节",
+        "作者谈到先把流程跑通、再自顶向下学习。机械组也可以拿一次从画图到装车的经历对照着读。"
+      ]
+    ]
+  },
+  {
+    "id": "item-lain-plan",
+    "title": "机器人工程师学习计划（试读版）",
+    "directory": "thinking",
+    "group": "学习路线与职业选择",
+    "url": "https://lain-database.feishu.cn/wiki/PgYswrFOZixDJEkilrPcSJ1cnRD",
+    "author": "Lain · LocoWiki",
+    "summary": "作者把竞赛、嵌入式、Linux 应用开发、运动控制和实习经验串成一份路线图。先看行业与分工，再选主攻方向，最后考虑如何用项目和作品集展示能力。",
+    "tags": [
+      "学习规划",
+      "飞书",
+      "工程师",
+      "学习计划",
+      "职业方向",
+      "运控",
+      "考研",
+      "就业",
+      "作品集"
+    ],
+    "public": true,
+    "related": [
+      "item-loco",
+      "item-yy-plan",
+      "item-rcs-mechanical",
+      "item-engineer"
+    ],
+    "notes": [
+      [
+        "按问题选读",
+        "零基础可以从第二部分了解行业，已经入队可看第三部分选方向。第四、五部分分别谈学习路径和作品集，第六部分有升学与就业的讨论。"
+      ],
+      [
+        "两篇同名文章",
+        "这篇是 Lain 的试读版，引言还给出了 YY硕 2016 年原文入口。两篇分开收录。"
+      ]
+    ]
+  },
+  {
+    "id": "item-rcs-mechanical",
+    "title": "结构/机械就业指导",
+    "directory": "thinking",
+    "group": "学习路线与职业选择",
+    "url": "https://wolumonde.feishu.cn/wiki/BGIOwUGy1iq5E8kQd14c0sPrnvf",
+    "author": "厦门大学 RCS 新生思训课 · 老队员篇 · 胡一杨",
+    "summary": "从机械岗位需要的长期积累往前看，串起机械学习路线、竞赛项目与求职准备。作者把学生阶段能练到的结构能力和工作后才会接触的产线、成本问题分开讨论。",
+    "tags": [
+      "机械学习路线",
+      "结构工程师",
+      "职业规划",
+      "就业",
+      "思训课",
+      "飞书",
+      "华中科技大学",
+      "厦大",
+      "RCS"
+    ],
+    "public": true,
+    "related": [
+      "item-rcs",
+      "item-project",
+      "item-design-logic",
+      "item-lain-plan"
+    ],
+    "notes": [
+      [
+        "从比赛回看能力",
+        "选一个做过的机构，试着讲清理论依据、加工与装配中遇到的问题、验证过程和改动结果。再对照文中的成长经历，安排下一阶段的学习。"
+      ],
+      [
+        "阅读提醒",
+        "文中的求职结果与待遇属于作者当时的个人经历，读路线时要结合自己的年级、方向和目标岗位。"
+      ]
+    ]
+  },
+  {
+    "id": "item-yy-plan",
+    "title": "机器人工程师学习计划（2016）",
+    "directory": "thinking",
+    "group": "学习路线与职业选择",
+    "url": "https://zhuanlan.zhihu.com/p/22266788",
+    "author": "YY硕 · 知乎",
+    "summary": "Lain 在试读版开头回顾的早期文章。这一条保留 2016 年原文入口，便于对照两个时期的工程师学习路线。",
+    "tags": [
+      "杨硕",
+      "YY硕",
+      "规划",
+      "机器人",
+      "全栈",
+      "知乎"
+    ],
+    "public": true,
+    "related": [
+      "item-lain-plan",
+      "item-loco"
+    ],
+    "notice": "2026-12-24 核验 · 原文访问返回 403。题名、年份与原文链接据 LocoWiki 试读版引言核对，未核读知乎正文。"
+  },
+  {
+    "id": "item-lumi",
+    "title": "RC：工程与思维",
+    "directory": "wikis",
+    "group": "飞书知识库",
+    "url": "https://lumivers.feishu.cn/wiki/EGrxwhP7Ki1RoykkMmxcINbfnSc",
+    "author": "lumi（lumivers）· 中北大学",
+    "summary": "这份知识库把零散的 RC 上位机开发经验按学习阶段整理起来。分享链接落在《RC上位机：从入门到入土（基础篇）》，另有独立的工程思维文章。",
+    "tags": [
+      "飞书",
+      "软件",
+      "RC",
+      "选型指南",
+      "感知",
+      "视觉",
+      "上位机",
+      "Git",
+      "Linux",
+      "Ubuntu",
+      "工程师",
+      "Epoch"
+    ],
+    "public": true,
+    "related": [
+      "item-engineer",
+      "item-urdf"
+    ],
+    "notes": [
+      [
+        "从哪里开始",
+        "基础篇先讲 Git 版本控制和协作规范，再进入 Ubuntu 与 VS Code 远程开发。"
+      ],
+      [
+        "目录里还有什么",
+        "可从原站侧栏找进阶篇、上位机选型指南、感知与视觉方向的面试题。机械队员可先读下方的工程师思维专题。"
+      ]
+    ]
+  },
+  {
+    "id": "item-loco",
+    "title": "LocoWiki · 足式机器人运控入门",
+    "directory": "wikis",
+    "group": "飞书知识库",
+    "url": "https://lain-database.feishu.cn/wiki/HwyJwB70niKbW7khmwlcbCH2nXb",
+    "author": "Lain · LocoWiki",
+    "summary": "面向机器人爱好者、竞赛队员和初入科研的同学。知识库从基础认知讲到实际开发与强化学习，主题集中在足式机器人运动控制。",
+    "tags": [
+      "飞书",
+      "运动控制",
+      "Lain",
+      "机器人",
+      "四足",
+      "狗赛",
+      "RL",
+      "强化学习",
+      "运控"
+    ],
+    "public": true,
+    "related": [
+      "item-lain-plan",
+      "item-yy-plan",
+      "item-robowiki"
+    ],
+    "notes": [
+      [
+        "进入方式",
+        "链接打开《【必读】LocoWiki介绍》。还在选择方向时，可以单独看作者的《机器人工程师学习计划（试读版）》。"
+      ],
+      [
+        "支持原作者",
+        "如果这份整理帮到了你，欢迎到原文点赞，或把原作者的链接分享给队友。"
+      ]
+    ]
+  },
+  {
+    "id": "item-rcs",
+    "title": "RCS 新生思训课",
+    "directory": "wikis",
+    "group": "飞书知识库",
+    "url": "https://wolumonde.feishu.cn/wiki/Uk7vwi1pxiR7HWkdN43cCkoYnab",
+    "author": "厦门大学 RCS 机器人队 · Rico（wolumonde）",
+    "summary": "从厦大 RCS 的新生培训出发，记录比赛之外的判断、协作和传承。公开版也留出空间，收集不同学校老队员的就业经验与参赛回忆。",
+    "tags": [
+      "飞书",
+      "厦大",
+      "张哲瑞",
+      "GDKWRCR",
+      "传承",
+      "RC",
+      "ROBOCON",
+      "新生",
+      "思想",
+      "思训",
+      "就业",
+      "学习路线"
+    ],
+    "public": true,
+    "related": [
+      "item-rcs-mechanical",
+      "item-engineer",
+      "item-lain-plan"
+    ],
+    "notes": [
+      [
+        "打开之后",
+        "链接指向序章，电脑端从左边的目录进入课程，手机端可点左上角菜单。机械方向的就业指导已单独列出。"
+      ],
+      [
+        "为什么收录",
+        "毕业后仍有人能沿着前人的记录继续学习，这正是我想在这里保留这份思训课的原因。"
+      ]
+    ]
+  },
+  {
+    "id": "item-robowiki",
+    "title": "RoboWiki 选型台",
+    "directory": "sites",
+    "group": "选型与开源索引",
+    "url": "https://robowiki.github.io/selector.html",
+    "author": "RoboWiki · 机器人工程知识库",
+    "summary": "从四足、人形、机械臂等构型出发，按机型与功能需求查执行器、电源和其他部件。原站还有教程库、部件库与整机方案。",
+    "tags": [
+      "机器人",
+      "电机选型",
+      "选型库",
+      "参数库",
+      "BOM",
+      "MJCF",
+      "关节电机",
+      "方案",
+      "执行器",
+      "四足",
+      "人形"
+    ],
+    "public": true,
+    "related": [
+      "item-drive",
+      "item-loco",
+      "item-transmission",
+      "item-design-logic",
+      "item-lightweight"
+    ],
+    "notes": [
+      [
+        "使用建议",
+        "可以先挑相近的参考机型，再逐项检查扭矩、电压、质量和通信接口。实际选型仍需按自己的工况核对厂商数据。"
+      ]
+    ]
+  },
+  {
+    "id": "item-rc-index",
+    "title": "Robocon 开源档案",
+    "directory": "sites",
+    "group": "选型与开源索引",
+    "url": "https://uwvwko-zzz.github.io/robocon-opensource/",
+    "author": "uwvwko-zzz · 个人整理",
+    "summary": "按赛季和学校编目的非官方索引，能找到高校分享的代码、硬件设计、仿真和学习文档。适合知道学校名、还不知道项目仓库时使用。",
+    "tags": [
+      "RC",
+      "主赛",
+      "专项赛",
+      "机器人",
+      "开源",
+      "汇总",
+      "高校",
+      "学校",
+      "GitHub",
+      "图纸",
+      "赛季"
+    ],
+    "public": true,
+    "related": [
+      "item-roma",
+      "item-rm-forum",
+      "item-hust"
+    ]
+  },
+  {
+    "id": "item-rm-forum",
+    "title": "RoboMaster 论坛",
+    "directory": "forums",
+    "group": "赛事社区",
+    "url": "https://bbs.robomaster.com/article",
+    "author": "RoboMaster 社区 · 大疆",
+    "summary": "新队员做 ROBOCON 也可以来这里。工程机器人、底盘和机构项目的分享把设计取舍、踩过的坑和迭代记录放在一起，常能查到一套方案为什么这样做。",
+    "tags": [
+      "RM",
+      "RC",
+      "机甲大师",
+      "全国大学生机器人大赛",
+      "工程车",
+      "开源",
+      "机械",
+      "战队",
+      "大疆论坛"
+    ],
+    "public": true,
+    "related": [
+      "item-roma",
+      "item-project",
+      "item-nottingham",
+      "item-bearing"
+    ],
+    "notes": [
+      [
+        "如何查",
+        "试着用机构名、战队名或工艺名搜索。本站单列了诺丁汉联队的机械教程和华南虎的设计流程，方便直接回到原文。"
+      ]
+    ]
+  },
+  {
+    "id": "item-roma",
+    "title": "Roma Club · 萝马车圈",
+    "directory": "forums",
+    "group": "赛事社区",
+    "url": "https://rcbbs.top/",
+    "author": "Roma Club · ROBOCON 社区",
+    "summary": "找历年模型可以从「ROBOCON 资料站」分类开始。我推荐回看 2023–2025 赛季的模型，分类里能找到华科颗粒归仓、飞身上篮的图纸帖和重邮模型库。",
+    "tags": [
+      "RC",
+      "论坛",
+      "开源",
+      "图纸",
+      "模型库",
+      "2023",
+      "2024",
+      "2025",
+      "华科",
+      "重邮",
+      "主赛"
+    ],
+    "public": true,
+    "related": [
+      "item-rc-index",
+      "item-rm-forum",
+      "item-hust"
+    ],
+    "notes": [
+      [
+        "查看资料",
+        "先核对赛季和车型，再看原帖里的版本、附件说明与使用条件。"
+      ]
+    ],
+    "shortcut": [
+      "直达 ROBOCON 资料站",
+      "https://rcbbs.top/c/6-category/6"
+    ]
+  },
+  {
+    "id": "item-jlc",
+    "title": "嘉立创 CNC",
+    "directory": "making",
+    "group": "加工平台 · 新生打样参考",
+    "url": "https://www.jlc-cnc.com/cncOrder/#/salesPromotion",
+    "author": "嘉立创集团 · 机械制造",
+    "summary": "非标机加工件从嘉立创 CNC 入口询价。集团还提供 PCB、3D 打印、钣金和纸盒包装等服务，按零件与工艺去对应的业务入口。",
+    "tags": [
+      "嘉立创",
+      "嘉立创CNC",
+      "加工",
+      "打样",
+      "纸盒",
+      "PCB",
+      "钣金",
+      "3D打印",
+      "JLC"
+    ],
+    "public": true,
+    "related": [
+      "item-gy",
+      "item-gy-manual"
+    ],
+    "notes": [
+      [
+        "打样经验",
+        "我在 2026 年 12 月整理时，纸盒、PCB 和 CNC 等业务都有过免费或低价打样机会。资格、数量、材料、运费和活动周期各不相同，请以对应业务当期规则与结算页为准。"
+      ],
+      [
+        "入口区别",
+        "本页链接打开 CNC 活动页。集团业务截图用于辨认其他服务，不能据此推断 CNC 活动适用范围。"
+      ]
+    ],
+    "images": [
+      [
+        "jlc-logo.png",
+        "嘉立创 CNC · 品牌标识"
+      ],
+      [
+        "jlc-services.png",
+        "嘉立创集团 · 业务导航截图"
+      ]
+    ],
+    "notice": "2026-12-24 核验 · 已连通报价平台，活动页面由脚本加载，未核验实时优惠或下单流程。"
+  },
+  {
+    "id": "item-gy",
+    "title": "铨洲智造",
+    "directory": "making",
+    "group": "加工平台 · 新生打样参考",
+    "url": "https://gy2025.com/#/home/proofing",
+    "author": "铨洲智造平台 · GY2025",
+    "summary": "铝合金件可先看智能制造，多轴加工、钢料或特殊材料可对照精密加工入口。平台也提供车削服务。画板件前先核对厚度、内角、侧孔和攻牙规则，避免出图后返工。",
+    "tags": [
+      "铨洲",
+      "铨州",
+      "GY2025",
+      "CNC",
+      "加工",
+      "打样",
+      "DFM",
+      "螺纹孔",
+      "识别规则",
+      "底孔",
+      "M2",
+      "M2.5",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M8",
+      "M10",
+      "M12",
+      "M14",
+      "M16",
+      "M18",
+      "M20",
+      "M22",
+      "M24",
+      "M27",
+      "UNC",
+      "SolidWorks"
+    ],
+    "public": true,
+    "related": [
+      "item-gy-manual",
+      "item-gy-archive",
+      "item-jlc"
+    ],
+    "notes": [
+      [
+        "报价怎么理解",
+        "截图中的 6.8 元起为活动标价。我在 2026 年 12 月整理时，常见的打样支出约为每件 20–30 元。材料、结构和活动条件都会影响实际报价。"
+      ],
+      [
+        "螺纹孔识别",
+        "图示用 M4 × 0.7 举例，模型画直径 3.3 mm 的底孔，使用装饰螺纹，避免实体牙。上传后检查系统 DFM 是否识别并已选中攻牙，不能仅凭模型里的螺纹标记判断。"
+      ],
+      [
+        "孔深规则分版本看",
+        "截图举例要求 M4 底孔深度大于 6.6 mm。厂商 12.18 版第 1 页分别说明通孔牙深与盲孔攻牙，口径和截图有差别。请按所选工艺的现行手册与 DFM 确认，不要把截图中的倍数套到所有订单。"
+      ]
+    ],
+    "images": [
+      [
+        "gy-logo.png",
+        "铨洲智造平台 · 品牌标识"
+      ],
+      [
+        "gy-services.png",
+        "铨洲智造 · 加工能力与活动入口截图"
+      ],
+      [
+        "gy-thread.png",
+        "铨洲智造 · 螺纹孔识别规则截图，版本日期未标明"
+      ]
+    ],
+    "notice": "2026-12-24 核验 · 已连通平台首页，活动页面由脚本加载，未核验实时价格或下单流程。"
+  },
+  {
+    "id": "item-gy-manual",
+    "title": "铨洲智造设计建议 · CNC 智能制造打样",
+    "directory": "making",
+    "group": "面向铨洲的设计 · 两份手册",
+    "url": "https://publicbucket.gy2025.com/MasterFile/202510/10/202510101976599012472918017.pdf",
+    "author": "铨洲智造 · 厂商 PDF",
+    "summary": "厂商直链本次返回 2026 年 12 月 18 日版本，共 15 页。螺纹孔、侧孔、沉头孔、盲孔和内尖角都有对应说明，适合下单前逐项核图。",
+    "tags": [
+      "铨洲",
+      "CNC",
+      "打样",
+      "手册",
+      "DFM",
+      "底孔",
+      "螺纹孔",
+      "M3",
+      "M4",
+      "盲孔",
+      "车铣",
+      "侧孔",
+      "沉头孔",
+      "设计建议",
+      "PDF"
+    ],
+    "public": true,
+    "related": [
+      "item-gy",
+      "item-gy-archive"
+    ],
+    "notes": [
+      [
+        "翻页定位",
+        "第 1 页看底孔与攻牙，第 4 页看侧孔，第 6 页看沉头孔，第 8 页看盲孔，第 9 页看内尖角，第 15 页看车铣。"
+      ],
+      [
+        "核对版次",
+        "本次读取的封面标为第一版，发布版本 12.18。厂商可能沿用相同地址更新文件，打开后先看首页日期。"
+      ]
+    ],
+    "images": [
+      [
+        "gy-manual.png",
+        "铨洲智造 · 2026 年 12 月 · 15 页 · 第 1 页缩略图"
+      ]
+    ]
+  },
+  {
+    "id": "item-gy-archive",
+    "title": "铨洲智造设计建议 · CNC 活动打样",
+    "directory": "making",
+    "group": "面向铨洲的设计 · 两份手册",
+    "url": "https://robowiki.github.io/learn/resource/machining-guide-pdf.html",
+    "author": "铨洲智造 · RoboWiki 收录",
+    "summary": "RoboWiki 收录的是 2025 年 12 月第一版，共 9 页，面向当时的活动打样。可对照了解铝合金件的特征限制，实际下单前另核厂商版本。",
+    "tags": [
+      "铨洲",
+      "CNC",
+      "加工",
+      "打样",
+      "手册",
+      "6061",
+      "设计建议",
+      "螺纹孔",
+      "侧孔",
+      "内角",
+      "PDF"
+    ],
+    "public": true,
+    "related": [
+      "item-gy-manual",
+      "item-gy"
+    ],
+    "notes": [
+      [
+        "翻页定位",
+        "第 1 页看材料与螺纹孔，第 3 页看侧孔，第 6 页看盲孔，第 7 页看内尖角，第 9 页看车铣。"
+      ],
+      [
+        "版本差异",
+        "这份文件与厂商直链的材料、尺寸说明和篇幅都有区别。只将其作为旧版参考。"
+      ]
+    ],
+    "images": [
+      [
+        "gy-archive.png",
+        "RoboWiki 收录 · 2025 年 12 月 · 9 页 · 第 1 页缩略图"
+      ]
+    ]
+  }
+]

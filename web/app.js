@@ -1,5 +1,6 @@
-import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js'
-import {personal,topics,portals,destinations} from './index-data.js'
+import {reader} from './reading.js?v=20261224b'
+import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261224b'
+import {personal,topics,portals,destinations} from './index-data.js?v=20261224b'
 const $=s=>document.querySelector(s)
 const $$=s=>Array.from(document.querySelectorAll(s))
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
@@ -98,7 +99,7 @@ function toggleSide(){
 }
 const viewModes=['','az','topics']
 function drawTree(){
- const on=id=>id===current||(!id&&viewModes.includes(current))?' aria-current="page"':''
+ const on=id=>id===current||(byId.get(current)?.kind==='entry'&&byId.get(current)?.parent===id)||(!id&&viewModes.includes(current))?' aria-current="page"':''
  const navLink=(id,name,i)=>'<a href="'+link(id)+'"'+on(id)+'>'+icon(i)+esc(name)+(id==='saved'&&saved.length?'<small>'+saved.length+'</small>':'')+'</a>'
  $('#pinned').innerHTML=personal.map(a=>navLink(...a)).join('')
  $('#info').innerHTML=extra.map(r=>navLink(r.id,r.name,r.icon)).join('')
@@ -153,11 +154,13 @@ function entryList(rows,context=true){
  return '<div class="entry-list">'+rows.map((r,i)=>{
   const p=byId.get(r.parent)
   const where=context?(p?p.name:r.children?'栏目':'站点信息'):''
-  return '<article class="entry"><a data-result="'+i+'" href="'+link(r.id)+'">'+icon(r.icon)+'<span class="result-name">'+esc(r.name)+'</span>'+
-  (where?'<small>'+esc(where)+'</small>':'')+icon('next')+'</a>'+saveButton(r)+'</article>'
+  const matched=current==='search'?read.matches(r,param):''
+  return '<article class="entry'+(matched?' matched':'')+'"><a data-result="'+i+'" href="'+link(r.id)+'">'+icon(r.icon)+'<span class="result-name">'+esc(r.name)+(r.data?'<span class="byline">'+esc(r.data.author)+'</span>':'')+'</span>'+
+  (where?'<small>'+esc(where)+'</small>':'')+icon('next')+'</a>'+saveButton(r)+matched+'</article>'
  }).join('')+'</div>'
 }
 const sectionTitle=(name,extra='')=>'<div class="section-title"><h2>'+name+'</h2>'+extra+'</div>'
+const read=reader({esc,icon,link,ext,itemLink,saveButton,sectionTitle,entryList})
 function related(id){
  const sets=crossLinks(id)
  if(!sets.length)return ''
@@ -166,17 +169,25 @@ function related(id){
 }
 function detail(row){
  const entries=[...byId.values()].filter(r=>r.kind==='entry'&&r.parent===row.id)
- const sources=row.url?[[row.name,row.url]]:(Object.hasOwn(portals,row.id)?portals[row.id]:[])
+ if(row.kind==='entry'){
+   content.innerHTML=read.article(row)
+   return
+ }
+ const sources=Object.hasOwn(portals,row.id)?portals[row.id]:[]
+ const more=read.relevant(row.id)
  let html=''
  if(row.children){
-   html=sectionTitle('子目录','<span>'+row.children.length+' 项</span>')+entryList(row.children,false)
+   if(row.id==='learn')html='<div class="lanes"><a href="#/thinking"><strong>工程思维与成长</strong><span>入队、协作、职业选择与学习计划</span></a><a href="#/courses"><strong>机械教学</strong><span>跟着高校战队建模、选型和设计机构</span></a></div>'
+   html+=sectionTitle('子目录','<span>'+row.children.length+' 项</span>')+entryList(row.children,false)
  }else if(row.id==='about'){
-   html=sectionTitle('站点导航')+'<div class="related">'+groups.map(itemLink).join('')+'</div>'
- }else if(row.kind!=='entry'&&(entries.length||!sources.length)){
-   html=entries.length?sectionTitle('已收录')+entryList(entries,false):'<p class="placeholder">'+(row.id==='thanks'?'致谢名单暂未发布。':'此目录暂未收录资料。')+'</p>'
+   html='<p class="reading-note">这里主要面向机器人机械队员与结构工程师。课程、文章与知识库按主题整理，推荐不分先后，原作请从对应链接访问。</p>'+sectionTitle('站点导航')+'<div class="related">'+groups.map(itemLink).join('')+'</div>'
+ }else if(entries.length){
+   html=read.list(row.id,entries)
+ }else if(!sources.length&&!more){
+   html='<p class="placeholder">'+(row.id==='thanks'?'致谢名单暂未发布。':'此目录暂未收录资料。')+'</p>'
  }
- if(sources.length)html+=sectionTitle(row.url?'打开资料':'站外入口')+'<div class="outlinks">'+sources.map(([name,url])=>ext(url,name)).join('')+'</div>'
- html+=related(row.kind==='entry'?row.parent:row.id)
+ if(sources.length)html+=sectionTitle('站外入口')+'<div class="outlinks">'+sources.map(([name,url])=>ext(url,name)).join('')+'</div>'
+ html+=more+related(row.id)
  const parent=byId.get(row.parent)
  if(parent?.children){
   const i=parent.children.indexOf(row)
@@ -224,8 +235,9 @@ function top(row){
  $('#trail').hidden=home
  $('#trail').innerHTML=home?'':'<nav class="crumbs" aria-label="当前位置">'+['<a href="#/">知识索引</a>',...hierarchy,'<span>'+esc(name)+'</span>'].join(icon('next'))+'</nav>'
  $('#title').innerHTML='<h1>'+esc(name)+'</h1>'+(home?'':(row?saveButton(row):'')+button('icon','复制页面链接','id="share"',icon('link')))
+ $('#mission').hidden=!home
  $('#quick').hidden=!home
- $('#quick').innerHTML=home?'<span>快速访问</span>'+['robocon','motor','belt','chassis'].map(id=>itemLink(byId.get(id))).join(''):''
+ $('#quick').innerHTML=home?'<span>快速访问</span>'+['courses','articles','thinking','robocon','motor','making'].map(id=>itemLink(byId.get(id))).join(''):''
  $('#page').classList.toggle('hub',home)
  $('#page').classList.toggle('searching',isFind)
  $('#page').classList.toggle('inside',!home&&!isFind)
@@ -337,6 +349,11 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button')
  if(!b)return
  const d=b.dataset
+ if(d.jump!==undefined){
+   const shelf=$('#shelf-'+d.jump)
+   if(shelf){shelf.focus({preventScroll:true});shelf.scrollIntoView({block:'start'})}
+   return
+ }
  if(d.save){updateSaved(d.save);return}
  if(d.layout){
    layout=d.layout;set('layout',layout);hub();$('[data-layout="'+layout+'"]').focus({preventScroll:true});return
@@ -369,6 +386,9 @@ document.addEventListener('click',async e=>{
  }
 })
 document.addEventListener('change',e=>{
+ if(e.target.id==='other-lessons'){
+   $('.chapters').classList.toggle('all',e.target.checked)
+ }
  if(e.target.id==='filter'){
   scope=e.target.value;paintSearch();history.replaceState(null,'',searchLink())
   $('#filter')?.focus({preventScroll:true})
@@ -413,7 +433,7 @@ window.addEventListener('storage',e=>{
 async function boot(){
  let library=[]
  try{
-  const r=await fetch('./library.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+  const r=await fetch('./library.json?v=20261224b',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
   if(!r.ok)throw Error('Failed to load')
   library=validateLibrary(await r.json())
  }catch{warning='资料列表暂时无法加载，目录仍可使用。'}

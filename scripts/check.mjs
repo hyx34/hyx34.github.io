@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
-import {topics,portals,destinations} from '../web/index-data.js'
+import {reader} from '../web/reading.js'
+assert.equal(typeof reader,'function')
+import {topics,portals,destinations,reading} from '../web/index-data.js'
 import {groups,leaves,byId,buildSearch,validateLibrary,initial,crossLinks} from '../web/search.js'
 
 const files = readdirSync('web',{withFileTypes:true})
-assert.deepEqual(files.map(f=>f.name).sort(),['app.js','index-data.js','index.html','library.json','search.js','styles.css','theme.css','theme.js'])
+assert.deepEqual(files.map(f=>f.name).sort(),['app.js','index-data.js','index.html','library.json','media','reading.js','search.js','styles.css','theme.css','theme.js'])
 for(const f of files){
+  if(f.name==='media'){assert(f.isDirectory());continue}
   assert(f.isFile(), 'Only public site files are allowed')
   const content=readFileSync('web/'+f.name,'utf8')
   assert(!/(?:\b[A-Z]:[\\/]|file:\/\/|localhost:|127\.0\.0\.1|github_pat_|gh[pousr]_[a-z0-9]{16})/i.test(content),'Check for non-public text in '+f.name)
@@ -36,8 +39,9 @@ for(const [id,links] of Object.entries(portals)){
 }
 for(const [,label,url,key] of destinations){assert(label&&key);checkUrl(url)}
 
-const row={id:'item-test',directory:'motor',title:'test',url:'https://example.org/',tags:[],public:true}
-for(const bad of [{public:false},{directory:'parts'},{id:'motor'},{url:'javascript:void(0)'},{note:''}]){
+const row={id:'item-test',directory:'motor',title:'test',url:'https://example.org/',tags:[],public:true,author:'test',group:'test',summary:'test'}
+assert.equal(validateLibrary([row]).length,1)
+for(const bad of [{public:false},{directory:'parts'},{id:'motor'},{url:'javascript:void(0)'},{note:''},{images:[['../draft.png','x']]},{related:['item-unknown']},{episodes:[]},{url:'https://example.org/?vd_source=x'}]){
   assert.throws(()=>validateLibrary([{...row,...bad}]))
 }
 assert.throws(()=>validateLibrary([row,row]))
@@ -52,6 +56,29 @@ assert(search('舵轮','tools').some(x=>x.id==='wheel'))
 assert(search('舵轮','tools').every(x=>x.parent==='tools'||x.id==='tools'))
 assert(crossLinks('motor').some(x=>x.items.some(y=>y.id==='motortool')))
 const library=validateLibrary(JSON.parse(readFileSync('web/library.json','utf8')))
+const referenced=library.flatMap(x=>(x.images||[]).map(([name])=>name))
+const media=readdirSync('web/media',{withFileTypes:true})
+assert.deepEqual(media.map(x=>x.name).sort(),[...new Set(referenced)].sort())
+for(const f of media){
+ assert(f.isFile()&&!f.isSymbolicLink())
+ const buf=readFileSync('web/media/'+f.name)
+ assert.equal(buf.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
+ assert(buf.length<900000)
+}
+for(const r of library){
+ if(r.directory==='courses')assert(r.episodes?.length&&r.images?.length)
+ if(r.public!==true||/vd_source|from_copylink|jlc_vid|share_source|@qq\.com|@163\.com/i.test(JSON.stringify(r)))throw Error(r.id)
+}
 const live=buildSearch(library)
+for(const [topic,keys] of Object.entries(reading)){
+ assert(ids.has(topic))
+ for(const k of keys)assert(byId.get('item-'+k)?.kind==='entry',k)
+}
+for(const [term,id] of [['华科 舵轮','hust'],['M4 底孔','gy'],['斯基 轻量化','lightweight'],['诺丁汉 TF树','urdf'],['YY硕','yy-plan'],['木鸢 CAM','sues']]){
+ assert(live(term).some(r=>r.id==='item-'+id),term)
+}
+for(const x of library)for(const e of x.episodes||[]){
+ assert(live(e.name).some(r=>r.id===x.id),e.name)
+}
 for(const item of library)assert(live(item.title).some(x=>x.id===item.id))
 console.log('Checked %d sections, %d directories, %d topics and %d public entries.',groups.length,leaves.length,topics.length,library.length)

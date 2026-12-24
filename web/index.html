@@ -9,11 +9,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self'">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=20261224">
+  <link rel="stylesheet" href="./styles.css?v=20261224b">
   <link rel="stylesheet" href="./theme.css">
   <script src="./theme.js"></script>
   <title>PathFinder Wiki · 机械与机器人知识库</title>
-  <script type="module" src="./app.js?v=20261224"></script>
+  <script type="module" src="./app.js?v=20261224b"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -63,11 +63,12 @@
     <div id="page">
       <div id="trail"></div>
       <div id="title"></div>
+      <p id="mission" hidden>写给机器人机械队员和结构工程师。这里以机械设计为主，分享我走过的学习路径。</p>
       <div id="search-area">
         <form id="search" role="search" autocomplete="off">
           <i data-icon="search"></i>
           <label class="sr" for="q">搜索全站</label>
-          <input id="q" type="search" placeholder="搜索知识点、机构、型号或赛事" maxlength="110" spellcheck="false" enterkeyhint="search" aria-controls="content">
+          <input id="q" type="search" placeholder="搜索课程、作者、机构或型号" maxlength="110" spellcheck="false" enterkeyhint="search" aria-controls="content">
           <button type="button" id="clear" class="icon" title="清空搜索" aria-label="清空搜索" hidden><i data-icon="x"></i></button>
           <kbd id="shortcut">/</kbd>
           <button class="primary" type="submit">搜索</button>

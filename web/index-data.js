@@ -2,7 +2,8 @@
 export const sections=[
   ['learn','学习路线','book','入门 自学 推荐 课程 学习路径',[
     ['courses','推荐课程','视频 网课 公开课 B站 bilibili'],
-    ['articles','精选文章','教程 博客 技术文章'],
+    ['articles','推荐文章','精选文章 教程 博客 技术文章 机械教学'],
+    ['thinking','工程思维与成长','思想 工程师 思维 学习计划 职业 就业 指导'],
     ['forums','论坛与社区','讨论 问答 交流'],
     ['wikis','开放知识库','飞书 wiki 个人知识库 文档'],
     ['journey','我的学习路径','个人经历 成长 时间线 笔记']
@@ -41,6 +42,7 @@ export const sections=[
   ]],
   ['resources','资源导航','folder','资源中心 下载',[
     ['models','模型库','三维模型 cad solidworks sw sldasm sldprt stp step 装配体 百度网盘 图纸'],
+    ['making','加工与打样','加工厂 商家 CNC 报价 打样 螺纹孔'],
     ['manuals','技术手册','说明书 pdf 数据表 datasheet 厂商'],
     ['software','软件与插件','插件 工具 软件 cad'],
     ['sites','实用网站','网址 链接 导航']
@@ -60,10 +62,11 @@ export const topics=[
   ['belt','同步带传动',['transmission','belt','belttool','shaft']],
   ['rack','齿轮与齿条',['transmission','rack','materials','geartool']],
   ['arm','抓取与升降',['mechanisms','fluid','air','shaft','motor']],
-  ['cad','建模与制造',['models','software','materials','fabrication']],
+  ['cad','建模与制造',['models','software','materials','fabrication','making']],
   ['rc','ROBOCON',['robocon','special','global','teams']],
   ['rm','RoboMaster',['robomaster','teams','forums']],
-  ['study','学习资源',['courses','articles','forums','wikis','journey']]
+  ['discovery','开源与选型',['sites','forums','wikis','motor','robocon']],
+  ['study','学习资源',['courses','articles','thinking','forums','wikis','journey']]
 ]
 // Only explicit clicks send the search term to a third party.
 export const destinations=[
@@ -79,4 +82,22 @@ export const portals={
   robomaster:[['华南虎 RM Search','https://search.scutbot.cn/'],['RoboMaster 论坛','https://bbs.robomaster.com/article']],
   work:[['GitHub 主页','https://github.com/hyx34']],
   about:[['PathFinder · GitHub','https://github.com/hyx34'],['网站源码','https://github.com/hyx34/hyx34.github.io']]
+}
+
+// A source lives in one catalogue only. Link back to it from relevant topics.
+export const reading={
+ basics:['hust','hit','heu','sues','design-logic'],
+ transmission:['transmission','shaft','hit'],
+ shaft:['shaft','bearing','transmission','heu'],
+ chassis:['hust','sues','project'],
+ mechanisms:['hust','hit','drive'],fluid:['drive','hust'],
+ fabrication:['tools','gy-manual','gy-archive','gy','jlc','hit'],
+ robocon:['rc-index','roma','hust'],special:['rc-index','loco','robowiki'],
+ robomaster:['project','nottingham','sues'],
+ teams:['hust','hit','heu','sues','nottingham','project'],
+ motor:['drive','hit','robowiki','hust'],gearbox:['transmission','hust'],
+ rack:['transmission','hit'],belt:['transmission','hit'],
+ bearing:['bearing','shaft','hust'],air:['drive','hust'],
+ materials:['lightweight','gy-manual'],manuals:['gy-manual','gy-archive'],
+ models:['roma','rc-index'],software:['hit','heu','urdf']
 }
