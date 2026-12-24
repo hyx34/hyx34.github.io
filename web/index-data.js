@@ -54,7 +54,9 @@ export const sections=[
     ['experience','参赛经历','个人比赛经历 赛季']
   ]]
 ]
-export const pages=[['about','关于本站','info','关于我 pathfinder wiki'],['thanks','致谢','heart','贡献者 传承 开源 鸣谢 致谢']]
+export const pages=[['about','关于本站','info','关于我 pathfinder wiki 补充 意见 建议 联系 邮箱 QQ 反馈 纠错 隐私 投稿 署名'],
+ ['thanks','致谢','heart','贡献者 传承 开源 鸣谢 致谢 吃百家饭'],
+ ['updates','更新记录','clock','更新日志 改动 版本 历史 更新记录 changelog 收藏夹 分组 备份']]
 export const personal=[['','知识索引','home'],['saved','我的收藏','bookmark'],['history','最近浏览','clock']]
 export const topics=[
   ['motor','电机与驱动',['basics','motor','gearbox','motortool','manuals']],

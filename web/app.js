@@ -1,6 +1,8 @@
-import {reader} from './reading.js?v=20261224b'
-import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261224b'
-import {personal,topics,portals,destinations} from './index-data.js?v=20261224b'
+import {community,mailbox} from './community.js?v=20261224c'
+import {createBookmarks,episodeKey} from './bookmarks.js?v=20261224c'
+import {reader} from './reading.js?v=20261224c'
+import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261224c'
+import {personal,topics,portals,destinations} from './index-data.js?v=20261224c'
 const $=s=>document.querySelector(s)
 const $$=s=>Array.from(document.querySelectorAll(s))
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
@@ -45,8 +47,20 @@ const body=document.body, q=$('#q'), main=$('#main'), side=$('#sidebar'), conten
 const mobile=matchMedia('(max-width: 800px)')
 let layout=get('layout','rows')==='grid'?'grid':'rows', collapsed=get('collapsed',false)===true
 let search=()=>[],alertTimer,warning='',selected=-1,current='',param='',scope='',origin='',started=false
-let saved=[],recent=[],expanded=new Set(['learn'])
-let notify=s=>{const b=$('#notification');b.textContent=s;b.hidden=false;clearTimeout(alertTimer);alertTimer=setTimeout(()=>b.hidden=true,2300)}
+let recent=[],expanded=new Set(['learn'])
+function notify(message,action){
+ const bar=$('#notification')
+ clearTimeout(alertTimer)
+ bar.textContent=message
+ bar.hidden=false
+ if(action){
+   const button=document.createElement('button')
+   button.textContent=action.label
+   button.onclick=()=>{bar.hidden=true;action.run()}
+   bar.append(button)
+ }
+ alertTimer=setTimeout(()=>{bar.hidden=true},action?6400:3200)
+}
 const link=(id,argument='')=>'#/'+id+(argument?'/'+encodeURIComponent(argument):'')
 const searchLink=()=>link('search',param)+(scope?'?in='+scope:'')
 const termOf=raw=>raw.trim().slice(0,110).replace(/[\uD800-\uDFFF]/gu,'\uFFFD')
@@ -61,24 +75,25 @@ function button(cls,name,attrs,inner){
  return '<button class="'+cls+'" '+attrs+' title="'+esc(name)+'" aria-label="'+esc(name)+'">'+inner+'</button>'
 }
 function saveButton(r){
- const active=saved.includes(r.id),txt=(active?'取消收藏':'收藏')+' · '+r.name
+ const active=bookmarks.has(r.id),txt=(active?'取消收藏':'收藏')+' · '+r.name
  return button('icon save',txt,'data-save="'+r.id+'" aria-pressed="'+active+'"',icon('bookmark',active))
 }
 function remember(id){
  recent=[id,...recent.filter(a=>a!==id)].slice(0,36)
  set('recent',recent)
 }
-function updateSaved(id){
- if(!byId.has(id))return
- const added=!saved.includes(id)
- saved=added?[id,...saved]:saved.filter(r=>r!==id)
- const stored=set('saved',saved)
- notify((added?'已加入收藏':'已取消收藏')+(stored?'':'，仅本页有效'))
- refreshSaved()
-}
+const bookmarks=createBookmarks({byId,esc,icon,saveButton,notify,onChange:refreshSaved,content,isView:()=>current==='saved'})
+const info=community({esc,icon,ext,byId})
 function refreshSaved(){
- if(current==='saved')personalPage()
- else for(const el of $$('[data-save]'))el.outerHTML=saveButton(byId.get(el.dataset.save))
+ if(current==='saved')bookmarks.page()
+ else for(const el of $$('[data-save]')){
+   const checked=bookmarks.has(el.dataset.save)
+   const title=el.title.replace(/^(取消)?收藏/,checked?'取消收藏':'收藏')
+   el.title=title
+   el.setAttribute('aria-label',title)
+   el.setAttribute('aria-pressed',String(checked))
+   el.innerHTML=icon('bookmark',checked)
+ }
  drawTree()
 }
 function sideState(open=false){
@@ -100,7 +115,7 @@ function toggleSide(){
 const viewModes=['','az','topics']
 function drawTree(){
  const on=id=>id===current||(byId.get(current)?.kind==='entry'&&byId.get(current)?.parent===id)||(!id&&viewModes.includes(current))?' aria-current="page"':''
- const navLink=(id,name,i)=>'<a href="'+link(id)+'"'+on(id)+'>'+icon(i)+esc(name)+(id==='saved'&&saved.length?'<small>'+saved.length+'</small>':'')+'</a>'
+ const navLink=(id,name,i)=>'<a href="'+link(id)+'"'+on(id)+'>'+icon(i)+esc(name)+(id==='saved'&&bookmarks.count?'<small>'+bookmarks.count+'</small>':'')+'</a>'
  $('#pinned').innerHTML=personal.map(a=>navLink(...a)).join('')
  $('#info').innerHTML=extra.map(r=>navLink(r.id,r.name,r.icon)).join('')
  const active=byId.get(current)
@@ -148,7 +163,7 @@ function hub(){
   html='<div class="letters" aria-label="按拼音或英文首字母定位">'+[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>letters.has(c)?'<button data-letter="'+c+'">'+c+'</button>':'<span>'+c+'</span>').join('')+'</div>'+
    az.map(c=>'<section class="letter" id="letter-'+c+'"><h2>'+c+'</h2><div class="links">'+letters.get(c).map(itemLink).join('')+'</div></section>').join('')
  }
- content.innerHTML=bar+html
+ content.innerHTML=(!current?info.latest():'')+bar+html
 }
 function entryList(rows,context=true){
  return '<div class="entry-list">'+rows.map((r,i)=>{
@@ -160,7 +175,7 @@ function entryList(rows,context=true){
  }).join('')+'</div>'
 }
 const sectionTitle=(name,extra='')=>'<div class="section-title"><h2>'+name+'</h2>'+extra+'</div>'
-const read=reader({esc,icon,link,ext,itemLink,saveButton,sectionTitle,entryList})
+const read=reader({esc,icon,link,ext,itemLink,saveButton,episodeKey,sectionTitle,entryList})
 function related(id){
  const sets=crossLinks(id)
  if(!sets.length)return ''
@@ -180,11 +195,15 @@ function detail(row){
    if(row.id==='learn')html='<div class="lanes"><a href="#/thinking"><strong>工程思维与成长</strong><span>入队、协作、职业选择与学习计划</span></a><a href="#/courses"><strong>机械教学</strong><span>跟着高校战队建模、选型和设计机构</span></a></div>'
    html+=sectionTitle('子目录','<span>'+row.children.length+' 项</span>')+entryList(row.children,false)
  }else if(row.id==='about'){
-   html='<p class="reading-note">这里主要面向机器人机械队员与结构工程师。课程、文章与知识库按主题整理，推荐不分先后，原作请从对应链接访问。</p>'+sectionTitle('站点导航')+'<div class="related">'+groups.map(itemLink).join('')+'</div>'
+   html=info.about()
+ }else if(row.id==='thanks'){
+   html=info.thanks()
+ }else if(row.id==='updates'){
+   html=info.updates(param)
  }else if(entries.length){
    html=read.list(row.id,entries)
  }else if(!sources.length&&!more){
-   html='<p class="placeholder">'+(row.id==='thanks'?'致谢名单暂未发布。':'此目录暂未收录资料。')+'</p>'
+   html='<p class="placeholder">此目录暂未收录资料。</p>'
  }
  if(sources.length)html+=sectionTitle('站外入口')+'<div class="outlinks">'+sources.map(([name,url])=>ext(url,name)).join('')+'</div>'
  html+=more+related(row.id)
@@ -194,14 +213,12 @@ function detail(row){
   const neighbors=[parent.children[i-1],parent.children[i+1]]
   html+='<nav class="siblings" aria-label="相邻目录">'+neighbors.map((r,i)=>r?'<a href="'+link(r.id)+'"><small>'+(i?'下一项':'上一项')+'</small>'+esc(r.name)+'</a>':'<span></span>').join('')+'</nav>'
  }
- if(row.id==='thanks')html+='<a class="back-index" href="#/">返回知识索引</a>'
  content.innerHTML=html
 }
 function personalPage(){
- const list=current==='saved'?saved:recent
- const isSaved=current==='saved'
- content.innerHTML=sectionTitle((isSaved?'收藏':'浏览记录')+' · '+list.length,list.length&&!isSaved?'<button class="text-button" id="delete-history">清空记录</button>':'')+
-  (list.length?entryList(list.map(k=>byId.get(k))):'<div class="empty"><h2>'+(isSaved?'还没有收藏':'还没有浏览记录')+'</h2><p>'+(isSaved?'在目录标题旁点书签，即可保存在当前浏览器。':'打开一个目录后，你可以从这里继续浏览。')+'</p><a href="#/">浏览知识索引'+icon('arrow')+'</a></div>')
+ if(current==='saved'){bookmarks.page();return}
+ content.innerHTML=sectionTitle('浏览记录 · '+recent.length,recent.length?'<button class="text-button" id="delete-history">清空记录</button>':'')+
+  (recent.length?entryList(recent.map(k=>byId.get(k))):'<div class="empty"><h2>还没有浏览记录</h2><p>打开一个目录后，你可以从这里继续浏览。</p><a href="#/">浏览知识索引'+icon('arrow')+'</a></div>')
 }
 
 function outbound(text){
@@ -234,7 +251,10 @@ function top(row){
  for(let p=byId.get(row?.parent);p;p=byId.get(p.parent))hierarchy.unshift(itemLink(p))
  $('#trail').hidden=home
  $('#trail').innerHTML=home?'':'<nav class="crumbs" aria-label="当前位置">'+['<a href="#/">知识索引</a>',...hierarchy,'<span>'+esc(name)+'</span>'].join(icon('next'))+'</nav>'
- $('#title').innerHTML='<h1>'+esc(name)+'</h1>'+(home?'':(row?saveButton(row):'')+button('icon','复制页面链接','id="share"',icon('link')))
+ const personalTools='<div class="backup-tools"><button class="quiet-button" data-organize="import" title="导入收藏夹备份">导入</button><button class="quiet-button" data-organize="export" title="导出收藏夹备份">导出备份</button></div>'
+ const navActions=(row?saveButton(row):'')+button('icon','复制页面链接','id="share"',icon('link'))
+ $('#title').innerHTML='<h1>'+esc(name)+'</h1>'+(home?'':current==='saved'?personalTools:navActions)
+ $('#search-area').hidden=current==='saved'
  $('#mission').hidden=!home
  $('#quick').hidden=!home
  $('#quick').innerHTML=home?'<span>快速访问</span>'+['courses','articles','thinking','robocon','motor','making'].map(id=>itemLink(byId.get(id))).join(''):''
@@ -277,6 +297,8 @@ function route(){
  current=parts[0]
  if(![...viewModes,'saved','history','search'].includes(current)&&!byId.has(current))current=''
  param='';scope=''
+ if(current==='about'&&parts[1]==='contact')param='contact'
+ if(current==='updates'&&/^[a-z0-9-]+$/.test(parts[1]||''))param=parts[1]
  if(current==='search'){
   try{param=termOf(decodeURIComponent(parts.slice(1).join('/')))}catch{}
   const requested=new URLSearchParams(query).get('in')
@@ -285,9 +307,13 @@ function route(){
  }
  if(previous!=='search')origin=previous
  if(current!=='search')origin=current
+ if($('#organize').open)$('#organize').close()
+ if(!$('#notification button'))$('#notification').hidden=true
  render()
  sideState()
- window.scrollTo(0,0)
+ if(current==='updates'&&param&&$('#release-'+param))$('#release-'+param).scrollIntoView({block:'start'})
+ else if(current==='about'&&param==='contact')$('.contact-block').scrollIntoView({block:'center'})
+ else window.scrollTo(0,0)
  if(document.activeElement===q)q.blur()
 }
 function doSearch(raw){
@@ -313,6 +339,7 @@ function doSearch(raw){
 }
 function focusSearch(){
  sideState()
+ $('#search-area').hidden=false
  window.scrollTo(0,0)
  q.focus({preventScroll:true});q.select()
 }
@@ -344,7 +371,14 @@ document.addEventListener('click',async e=>{
  }
  if(a&&a.hash&&a.origin===location.origin&&a.pathname===location.pathname){
   sideState()
-  if(a.hash===location.hash){window.scrollTo(0,0);if(mobile.matches)main.focus({preventScroll:true})}
+  if(a.hash===location.hash){
+   if(current==='about'&&param==='contact')$('.contact-block').scrollIntoView({block:'center'})
+   else if(current==='updates'&&param&&$('#release-'+param)){
+    $('#release-'+param).open=true
+    $('#release-'+param).scrollIntoView({block:'start'})
+   }else window.scrollTo(0,0)
+   if(mobile.matches)main.focus({preventScroll:true})
+  }
  }
  const b=e.target.closest('button')
  if(!b)return
@@ -354,7 +388,8 @@ document.addEventListener('click',async e=>{
    if(shelf){shelf.focus({preventScroll:true});shelf.scrollIntoView({block:'start'})}
    return
  }
- if(d.save){updateSaved(d.save);return}
+ if(d.save){bookmarks.toggle(d.save);return}
+ if(current==='saved'&&(d.edit||d.folderIndex!==undefined||d.organize)){bookmarks.handle(b);return}
  if(d.layout){
    layout=d.layout;set('layout',layout);hub();$('[data-layout="'+layout+'"]').focus({preventScroll:true});return
  }
@@ -374,6 +409,10 @@ document.addEventListener('click',async e=>{
   case 'clear':clearSearch();break
   case 'find':focusSearch();break
   case 'up':window.scrollTo(0,0);break
+  case 'copy-mail':
+    try{await navigator.clipboard.writeText(mailbox);notify('已复制 QQ 邮箱')}
+    catch{window.prompt('复制 QQ 邮箱',mailbox)}
+    break
   case 'share':
     try{await navigator.clipboard.writeText(location.href);notify('已复制页面链接')}
     catch{window.prompt('复制此页面地址',location.href)}
@@ -413,7 +452,7 @@ q.addEventListener('keydown',e=>{
  }
 })
 document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||e.isComposing||$('#help').open||e.altKey)return
+ if(e.defaultPrevented||e.isComposing||$('#help').open||$('#organize').open||e.altKey)return
  if(e.key==='Escape'&&body.classList.contains('drawer')){sideState();$('#toggle').focus();return}
  const edit=e.target.matches('input,select,textarea')
  if(((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')||(!edit&&e.key==='/')){
@@ -427,18 +466,18 @@ document.addEventListener('keydown',e=>{
 mobile.addEventListener('change',()=>sideState())
 window.addEventListener('hashchange',()=>{if(started)route()})
 window.addEventListener('storage',e=>{
- if(e.key===key+'saved'){saved=readList('saved');refreshSaved()}
  if(e.key===key+'recent'){recent=readList('recent');if(current==='history')personalPage()}
 })
 async function boot(){
  let library=[]
  try{
-  const r=await fetch('./library.json?v=20261224b',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+  const r=await fetch('./library.json?v=20261224c',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
   if(!r.ok)throw Error('Failed to load')
   library=validateLibrary(await r.json())
  }catch{warning='资料列表暂时无法加载，目录仍可使用。'}
  search=buildSearch(library)
- saved=readList('saved');recent=readList('recent')
+ bookmarks.init()
+ recent=readList('recent')
  const typed=q.value
  started=true;route()
  if(typed){q.value=typed;doSearch(typed);q.focus()}

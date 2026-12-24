@@ -9,11 +9,12 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self'">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css?v=20261224b">
+  <link rel="stylesheet" href="./styles.css?v=20261224c">
   <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./community.css?v=20261224c">
   <script src="./theme.js"></script>
   <title>PathFinder Wiki · 机械与机器人知识库</title>
-  <script type="module" src="./app.js?v=20261224b"></script>
+  <script type="module" src="./app.js?v=20261224c"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -63,7 +64,7 @@
     <div id="page">
       <div id="trail"></div>
       <div id="title"></div>
-      <p id="mission" hidden>写给机器人机械队员和结构工程师。这里以机械设计为主，分享我走过的学习路径。</p>
+      <p id="mission" hidden>我是 <a href="#/about">PathFinder</a>，某不知名大学的大二 ROBOCON 队员。这里分享机械设计的学习资料，<a href="#/about/contact">欢迎补充和提意见。</a></p>
       <div id="search-area">
         <form id="search" role="search" autocomplete="off">
           <i data-icon="search"></i>
@@ -76,12 +77,13 @@
         <div id="quick"></div>
       </div>
       <div id="content"><noscript>请启用 JavaScript 使用知识目录与搜索。</noscript></div>
-      <footer><span>PathFinder Wiki</span><a href="#/about">关于</a><a href="#/thanks">致谢</a><button id="up">回到顶部<i data-icon="up"></i></button></footer>
+      <footer><span>PathFinder Wiki</span><a href="#/about">关于</a><a href="#/thanks">致谢</a><a href="#/updates">更新记录</a><a href="#/about/contact">补充与反馈</a><button id="up">回到顶部<i data-icon="up"></i></button></footer>
     </div>
   </main>
 </div>
 <div class="sr" id="spoken" aria-live="polite"></div>
 <div id="notification" role="status" hidden></div>
+<dialog id="organize" aria-labelledby="organize-title"></dialog>
 <dialog id="help" aria-labelledby="help-title">
   <div class="dialog-head"><h2 id="help-title">键盘快捷键</h2><button class="icon" aria-label="关闭" id="close-help"><i data-icon="x"></i></button></div>
   <dl>

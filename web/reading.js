@@ -1,7 +1,7 @@
-import {reading} from './index-data.js?v=20261224b'
-import {byId,normalized} from './search.js?v=20261224b'
+import {reading} from './index-data.js?v=20261224c'
+import {byId,normalized} from './search.js?v=20261224c'
 
-export function reader({esc,icon,link,ext,itemLink,saveButton,sectionTitle,entryList}){
+export function reader({esc,icon,link,ext,itemLink,saveButton,episodeKey,sectionTitle,entryList}){
  const notice='<p class="reading-note">这些课程和文章都是我的个人推荐，不分先后。同一系列沿用原作者的目录顺序。</p>'
  const noticeFor=id=>id==='making'
    ?'<p class="reading-note">加工渠道供新生查找，不分先后。商标与截图归各自权利人所有，活动条件以厂商当期页面为准。</p>'
@@ -42,7 +42,7 @@ export function reader({esc,icon,link,ext,itemLink,saveButton,sectionTitle,entry
    return '<section class="lessons">'+sectionTitle('分集目录 <span>'+n+' 节机械课</span>',toggle)+
      '<ol class="chapters">'+parts.map((e,i)=>'<li'+(e.other?' class="other"':'')+'>'+
        '<a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer"><span class="num">'+String(i+1).padStart(2,'0')+'</span>'+
-       '<span>'+esc(e.name)+(e.other?'<small>其他方向</small>':'')+'</span><time datetime="PT'+e.seconds+'S">'+duration(e.seconds)+'</time>'+icon('outside')+'</a></li>').join('')+'</ol></section>'
+       '<span>'+esc(e.name)+(e.other?'<small>其他方向</small>':'')+'</span><time datetime="PT'+e.seconds+'S">'+duration(e.seconds)+'</time>'+icon('outside')+'</a>'+saveButton({id:episodeKey(e.url),name:e.name})+'</li>').join('')+'</ol></section>'
  }
  function preview(d){
    return '<div class="plates">'+d.images.slice(1).map(([file,caption])=>'<figure><a href="./media/'+file+'" target="_blank" rel="noopener noreferrer"><img src="./media/'+file+'" alt="'+esc(caption)+'" loading="lazy"></a><figcaption>'+esc(caption)+' · 点击查看原图</figcaption></figure>').join('')+'</div>'

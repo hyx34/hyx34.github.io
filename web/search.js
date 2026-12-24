@@ -1,4 +1,4 @@
-import {sections,pages,topics} from './index-data.js?v=20261224b'
+import {sections,pages,topics} from './index-data.js?v=20261224c'
 export const byId=new Map()
 export const groups=[],leaves=[],extra=[]
 function create(id,name,icon,keywords,parent='',kind='directory',details={}){
@@ -90,7 +90,7 @@ export function validateLibrary(rows){
       ('notice' in r&&!text(r.notice))||
       ('notes' in r&&(!Array.isArray(r.notes)||!r.notes.every(pair)))||
       ('images' in r&&(!Array.isArray(r.images)||!r.images.length||
-       !r.images.every(x=>pair(x)&&/^[a-z0-9-]+\.png$/.test(x[0]))))||
+       !r.images.every(x=>pair(x)&&/^[a-z0-9-]+\.(?:png|jpg)$/.test(x[0]))))||
       ('shortcut' in r&&(!pair(r.shortcut)||!validUrl(r.shortcut[1])))||
       ('episodes' in r&&(!Array.isArray(r.episodes)||r.directory!=='courses'||!r.episodes.every(chapter)||
        r.episodes[0]?.url!==r.url||r.episodes[0]?.other||new Set(r.episodes.map(e=>e.url)).size!==r.episodes.length)))

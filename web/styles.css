@@ -418,7 +418,7 @@ figcaption{margin-top:6px;line-height:1.55;text-align:center;font-size:12px}
 }
 @media(max-width:400px){
  .inside h1{font-size:21px}
- .inside #title button{width:31px;height:31px}
+ .inside #title .icon{width:31px;height:31px}
  .story h3{font-size:16px}
  .shelf .section-title h2{font-size:15px}
  #quick{display:grid;grid-template-columns:repeat(3,max-content);gap:8px 20px;justify-content:start}

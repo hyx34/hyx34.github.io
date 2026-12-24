@@ -1,0 +1,158 @@
+/* About, credits, release notes and the device-local library */
+#mission a,.site-letter a,.credit-line a,.release a,.bookmark-actions a,.edit-mark{color:var(--accent)}
+#mission{text-wrap:balance}
+#mission a{font-weight:650;white-space:nowrap}
+#mission a:hover,.site-letter a:hover,.credit-line a:hover,.release a:hover,.bookmark-actions a:hover,.edit-mark:hover{text-decoration:underline;text-underline-offset:4px}
+#quick{margin-bottom:19px}
+.latest{display:flex;align-items:center;gap:14px;border-block:1px solid var(--line);padding:12px 1px;margin:0 0 16px;font-size:14px;line-height:1.5}
+.latest span,.latest strong,.latest time{min-width:0}
+.latest span{color:var(--accent);display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.latest .clock{width:16px}
+.latest time,.release time{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.latest strong{font-weight:500}
+.latest .next{margin-left:auto;color:var(--accent);width:16px}
+.latest:hover strong{color:var(--accent)}
+.sample.video img[src$="sues-cover.jpg"]{background:#000}
+.site-letter,.credit-list{max-width:760px;line-height:2;font-size:16px}
+.site-letter{margin:30px 0 0}
+.site-letter p{margin:0 0 16px;text-wrap:pretty}
+.site-letter .opening{color:var(--ink);font-size:21px;font-weight:650;line-height:1.6;margin-bottom:16px;letter-spacing:-.2px}
+.site-letter a{margin-inline:3px}
+.signature-name{text-align:right;color:var(--accent);font-weight:650}
+.contact-block,.credit-list{border-top:1px solid var(--line);padding:24px 0 4px;margin:26px 0 0}
+.contact-block h2,.credit-list h2{font-size:19px;margin-bottom:8px}
+.contact-block h3{font-size:16px;margin:20px 0 5px;color:var(--ink)}
+.contact-block p,.credit-list p{font-size:15px}
+.contact-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:13px 16px;border:1px solid var(--line);background:var(--paper);border-radius:9px}
+.contact-line span{font-size:14px;color:var(--muted)}
+.contact-line a{font-weight:600;overflow-wrap:anywhere}
+.contact-line button{margin-left:auto}
+.credit-list p{margin-bottom:12px}
+.credit-line{display:grid;grid-template-columns:139px 1fr;align-items:baseline;gap:12px;font-size:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.credit-line h3{margin:0;font-size:14px;color:var(--ink)}
+.credit-line div{display:flex;gap:6px 20px;flex-wrap:wrap}
+.credit-line a{display:inline-flex;align-items:center;gap:3px}
+.credit-list+.outlinks .back-index{margin:0}
+.updates>p,.privacy-info{font-size:14px;color:var(--muted)}
+.updates>p{margin:20px 0}
+.release{border-top:1px solid var(--line)}
+.release:last-child{border-bottom:1px solid var(--line)}
+.release summary{display:flex;gap:17px;align-items:center;cursor:pointer;padding:21px 0;list-style:none}
+.release summary::-webkit-details-marker{display:none}
+.release summary .next{width:17px;color:var(--accent)}
+.release[open] summary .next{transform:rotate(90deg)}
+.release summary strong{flex:1;line-height:1.5;font-size:17px;color:var(--ink)}
+.release summary:hover strong,.release[open] summary strong{color:var(--accent)}
+.release summary span{font-size:13px;color:var(--muted)}
+.release ul{list-style:none;margin:0;padding:0 0 0 20px;border-left:2px solid var(--strong)}
+.release li{display:grid;align-items:baseline;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;line-height:1.9;font-size:15px}
+.release li strong{font-weight:600;font-size:14px;color:var(--ink)}
+.release li a,.release-link{display:inline-flex;align-items:center;gap:5px}
+.release .arrow,.release .link{width:15px}
+.release-link{margin:18px 0 21px 21px;font-size:13px}
+footer{flex-wrap:wrap;row-gap:12px}
+#notification{display:flex;gap:16px;align-items:center;max-width:min(520px,90vw);width:max-content;bottom:24px}
+#notification button{color:var(--paper);flex:none;font-weight:650;text-decoration:underline;text-underline-offset:4px;padding:3px 0}
+/* Keep play links and bookmarks as distinct keyboard and touch targets. */
+.chapters li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.chapters li a{border:0;min-width:0;flex:1}
+.chapters .save{height:38px}
+.backup-tools,.bookmark-actions,.bookmark-meta,.privacy-info,.bookmark-heading,.folder-choices,.mark-search,.form-actions,.pin-field{display:flex;align-items:center}
+.backup-tools{margin-left:auto;gap:9px;white-space:nowrap}
+.quiet-button,.folder-choices button{border:1px solid var(--strong);padding:7px 14px;background:transparent;color:var(--accent);border-radius:7px;font-size:14px;font-weight:550;line-height:1.45}
+.quiet-button:hover,.folder-choices button:hover{background:var(--under)}
+.privacy-info{align-items:flex-start;gap:8px;line-height:1.7}
+.privacy-info .ico{width:16px;margin-top:2px}
+.bookmark-tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin:20px 0}
+.mark-search,.bookmark-tools select,.field input,.field select,.field textarea{
+  border:1px solid var(--strong);border-radius:8px;font:inherit;color:var(--ink);background:var(--paper);
+  min-height:42px;padding:7px 12px;min-width:0;max-width:100%
+}
+.mark-search{gap:10px}
+.mark-search .ico{color:var(--muted);width:18px}
+.mark-search input{border:0;outline:none;color:var(--ink);background:transparent;width:100%;min-width:0;padding:0}
+.mark-search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.89}
+.mark-search:focus-within,.field :focus-visible{border-color:var(--accent);outline:2px solid var(--pale);outline-offset:0}
+.bookmark-tools select,.field select{cursor:pointer;font-size:14px}
+.folder-choices{flex-wrap:wrap;gap:9px}
+.folder-choices button{overflow-wrap:anywhere;max-width:100%;display:inline-flex;align-items:center;gap:8px;color:var(--text);border-color:var(--line);font-weight:500;text-align:left}
+.folder-choices button span{font-size:12px;font-variant-numeric:tabular-nums}
+.folder-choices button[aria-pressed=true]{background:var(--pale);border-color:var(--strong);color:var(--accent);font-weight:650}
+.folder-choices .new-folder{border:1px dashed var(--strong);color:var(--accent)}
+.bookmark-heading{flex-wrap:wrap;gap:10px 16px;border-bottom:1px solid var(--line);padding:30px 0 12px;overflow-wrap:anywhere}
+.bookmark-heading h2{font-size:17px}
+.bookmark-heading span{color:var(--muted);font-size:13px;margin-right:auto}
+.bookmark-heading button{font-size:13px;color:var(--accent)}
+.bookmark-row{display:flex;gap:28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.bookmark-body{min-width:0;flex:1;overflow-wrap:anywhere}
+.bookmark-meta{gap:8px 14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.bookmark-meta span{display:inline-flex;align-items:center;gap:5px}
+.bookmark-meta .folder{width:14px;height:14px}
+.bookmark-meta .bookmark-type{background:var(--under);color:var(--accent);font-weight:550;padding:2px 8px;border-radius:4px}
+.bookmark-meta strong{color:var(--accent)}
+.bookmark-body h3{color:var(--ink);margin:7px 0 0;font-size:17px;font-weight:650}
+.bookmark-body .outside,.bookmark-actions .outside{margin-left:4px}
+.bookmark-actions{gap:18px;flex:none;font-size:14px}
+.edit-mark{font-weight:550}
+.my-note{margin-top:11px;white-space:pre-wrap;font-size:14px;padding-left:12px;border-left:2px solid var(--strong);line-height:1.8}
+#organize{color:var(--text);background:var(--paper);width:438px;max-width:calc(100% - 28px);max-height:90dvh;padding:21px 24px;border:1px solid var(--line);box-shadow:0 16px 58px var(--shade);border-radius:14px}
+#organize::backdrop{background:var(--veil)}
+#organize form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;overflow-wrap:anywhere;font-size:15px}
+#organize h2{font-size:19px}
+#organize .field{display:grid;gap:7px;grid-template-columns:minmax(0,1fr);font-size:14px;font-weight:550}
+#organize .field :is(input,select,textarea){width:100%;background:var(--paper);font-weight:400;font-size:16px;resize:vertical}
+.dialog-item{font-size:14px;padding:10px 13px;border-radius:6px;background:var(--under);max-height:105px;overflow:auto}
+.pin-field{gap:8px;cursor:pointer;font-size:14px}
+.pin-field input{margin:0;width:16px;height:16px}
+.form-error{color:var(--accent);font-size:14px}
+.form-error:empty{display:none}
+.form-actions{justify-content:flex-end;gap:12px;padding-top:3px}
+.form-actions .primary,.form-actions .quiet-button{height:38px;min-width:74px;font-size:14px;padding:8px 16px}
+@media(max-width:960px){
+ .bookmark-actions{gap:12px}
+ .bookmark-row{gap:15px}
+ .release li{grid-template-columns:105px 1fr}
+}
+@media(max-width:650px){
+ .latest{display:grid;grid-template-columns:max-content 1fr 18px;gap:5px 12px;margin-bottom:9px;font-size:13px}
+ .latest .next{grid-column:3;grid-row:1/3}
+ .latest strong{grid-column:1/3;font-size:14px}
+ .latest time{font-size:12px}
+ .site-letter,.credit-list{font-size:15px;margin-top:23px;line-height:1.95}
+ .site-letter .opening{font-size:19px}
+ .credit-line,.release li{display:block}
+ .credit-line h3{margin-bottom:6px}
+ .credit-line div{gap:7px 15px}
+ .contact-line{padding:11px 12px;gap:7px 12px}
+ .contact-line span{display:none}
+ .contact-line a{font-size:14px;margin-inline:0}
+ .release summary{display:grid;grid-template-columns:1fr auto 20px;gap:6px 12px;padding:17px 0}
+ .release summary strong{grid-row:2;grid-column:1/3;font-size:16px}
+ .release summary .next{grid-row:1/3;grid-column:3}
+ .release ul{padding-left:14px}
+ .release li{font-size:14px}
+ .release li strong{display:block;margin-bottom:3px}
+ .release-link{margin-left:14px}
+ .bookmark-tools{grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+ .mark-search{grid-column:1/3;font-size:16px}
+ .bookmark-tools select{min-height:38px;padding:5px 8px}
+ .bookmark-heading{padding-top:22px;gap:8px 12px}
+ .bookmark-heading h2{font-size:16px}
+ .bookmark-row{display:block;padding:16px 0}
+ .bookmark-body h3{font-size:16px}
+ .bookmark-actions{margin-top:8px;justify-content:flex-end;gap:20px;font-size:13px}
+ .privacy-info,.updates>p{font-size:13px}
+ .quiet-button,.folder-choices button{font-size:13px;padding:7px 10px}
+ .backup-tools{gap:7px}
+ .folder-choices{gap:8px}
+ #organize{padding:17px}
+ .chapters li{gap:2px}
+ footer span{flex-basis:100%}
+}
+@media(max-width:385px){
+ .contact-line{display:grid;grid-template-columns:1fr max-content;gap:7px}
+ .contact-line .quiet-button{padding:6px}
+ .contact-line a{font-size:13px}
+ .bookmark-heading{column-gap:10px}
+ .folder-choices button{font-size:12px}
+}

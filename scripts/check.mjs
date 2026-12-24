@@ -1,3 +1,6 @@
+import {releases} from '../web/updates.js'
+import {credits,mailbox} from '../web/community.js'
+import {episodeKey,parseBookmarks,mergeBookmarks} from '../web/bookmarks.js'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {reader} from '../web/reading.js'
@@ -6,11 +9,13 @@ import {topics,portals,destinations,reading} from '../web/index-data.js'
 import {groups,leaves,byId,buildSearch,validateLibrary,initial,crossLinks} from '../web/search.js'
 
 const files = readdirSync('web',{withFileTypes:true})
-assert.deepEqual(files.map(f=>f.name).sort(),['app.js','index-data.js','index.html','library.json','media','reading.js','search.js','styles.css','theme.css','theme.js'])
+assert.deepEqual(files.map(f=>f.name).sort(),['app.js','bookmarks.js','community.css','community.js','index-data.js','index.html','library.json','media','reading.js','search.js','styles.css','theme.css','theme.js','updates.js'])
 for(const f of files){
   if(f.name==='media'){assert(f.isDirectory());continue}
   assert(f.isFile(), 'Only public site files are allowed')
   const content=readFileSync('web/'+f.name,'utf8')
+  const emails=content.match(/[\w.+-]+@(?:qq|163)\.com/gi)||[]
+  assert(emails.every(address=>f.name==='community.js'&&address===mailbox),'Check contact addresses in '+f.name)
   assert(!/(?:\b[A-Z]:[\\/]|file:\/\/|localhost:|127\.0\.0\.1|github_pat_|gh[pousr]_[a-z0-9]{16})/i.test(content),'Check for non-public text in '+f.name)
 }
 const ids=new Set(leaves.map(x=>x.id))
@@ -62,7 +67,8 @@ assert.deepEqual(media.map(x=>x.name).sort(),[...new Set(referenced)].sort())
 for(const f of media){
  assert(f.isFile()&&!f.isSymbolicLink())
  const buf=readFileSync('web/media/'+f.name)
- assert.equal(buf.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
+ if(f.name.endsWith('.jpg'))assert.equal(buf.subarray(0,3).toString('hex'),'ffd8ff')
+ else assert.equal(buf.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
  assert(buf.length<900000)
 }
 for(const r of library){
@@ -82,3 +88,39 @@ for(const x of library)for(const e of x.episodes||[]){
 }
 for(const item of library)assert(live(item.title).some(x=>x.id===item.id))
 console.log('Checked %d sections, %d directories, %d topics and %d public entries.',groups.length,leaves.length,topics.length,library.length)
+
+// Keep release permalinks unique and the newest entry at the top of the home page.
+assert(releases.length>0)
+assert.equal(new Set(releases.map(r=>r.id)).size,releases.length)
+for(const [i,r] of releases.entries()){
+ assert(/^[a-z0-9-]+$/.test(r.id)&&r.title.trim())
+ assert.match(r.date,/^\d{4}-\d{2}-\d{2}$/)
+ assert.equal(new Date(r.date).toISOString().slice(0,10),r.date)
+ if(i)assert(releases[i-1].date>=r.date)
+ assert(r.changes.length>0)
+ for(const [label,description,id] of r.changes){
+  assert(label.trim()&&description.trim())
+  if(id)assert(byId.has(id)||['topics','az','history','saved'].includes(id),id)
+ }
+}
+for(const [group,links] of credits){
+ assert(group&&links.length)
+ for(const [name,id] of links)assert(name&&byId.get('item-'+id)?.data?.url,id)
+}
+const episodeIds=library.flatMap(d=>(d.episodes||[]).map(e=>episodeKey(e.url)))
+assert.equal(new Set(episodeIds).size,episodeIds.length)
+const prior=parseBookmarks('["motor","item-sues","motor"]')
+assert.deepEqual(prior.items.map(x=>x.id),['motor','item-sues'])
+assert(prior.items.every(x=>!x.folder&&!x.note&&!x.pinned))
+const incoming=parseBookmarks('["item-sues","'+episodeIds[0]+'"]')
+incoming.folders.push('test')
+incoming.items[1].folder='test'
+incoming.items[1].note='note'
+incoming.items[1].pinned=true
+assert.equal(mergeBookmarks(prior,incoming),1)
+assert.equal(mergeBookmarks(prior,incoming),0)
+assert.deepEqual(parseBookmarks(JSON.stringify(prior)),prior)
+for(const bad of [null, ['<script>'], {...prior,folders:['未分组']}, {...prior,folders:[]}, {...prior,items:[{id:'item-sues',note:[],pinned:false,folder:''}]}]){
+ assert.throws(()=>parseBookmarks(JSON.stringify(bad)))
+}
+console.log('Checked %d releases, %d credit groups, %d chapter bookmarks and legacy migration.',releases.length,credits.length,episodeIds.length)
