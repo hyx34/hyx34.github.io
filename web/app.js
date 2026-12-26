@@ -1,8 +1,8 @@
-import {community,mailbox} from './community.js?v=20261224c'
-import {createBookmarks,episodeKey} from './bookmarks.js?v=20261224c'
-import {reader} from './reading.js?v=20261224c'
-import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261224c'
-import {personal,topics,portals,destinations} from './index-data.js?v=20261224c'
+import {community,mailbox} from './community.js?v=20261226a'
+import {createBookmarks,episodeKey} from './bookmarks.js?v=20261226a'
+import {reader} from './reading.js?v=20261226a'
+import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261226a'
+import {personal,topics,portals,destinations} from './index-data.js?v=20261226a'
 const $=s=>document.querySelector(s)
 const $$=s=>Array.from(document.querySelectorAll(s))
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
@@ -199,7 +199,8 @@ function detail(row){
  }else if(row.id==='thanks'){
    html=info.thanks()
  }else if(row.id==='updates'){
-   html=info.updates(param)
+   info.updates(content,param)
+   return
  }else if(entries.length){
    html=read.list(row.id,entries)
  }else if(!sources.length&&!more){
@@ -254,7 +255,7 @@ function top(row){
  const personalTools='<div class="backup-tools"><button class="quiet-button" data-organize="import" title="导入收藏夹备份">导入</button><button class="quiet-button" data-organize="export" title="导出收藏夹备份">导出备份</button></div>'
  const navActions=(row?saveButton(row):'')+button('icon','复制页面链接','id="share"',icon('link'))
  $('#title').innerHTML='<h1>'+esc(name)+'</h1>'+(home?'':current==='saved'?personalTools:navActions)
- $('#search-area').hidden=current==='saved'
+ $('#search-area').hidden=current==='saved'||current==='updates'
  $('#mission').hidden=!home
  $('#quick').hidden=!home
  $('#quick').innerHTML=home?'<span>快速访问</span>'+['courses','articles','thinking','robocon','motor','making'].map(id=>itemLink(byId.get(id))).join(''):''
@@ -373,7 +374,9 @@ document.addEventListener('click',async e=>{
   sideState()
   if(a.hash===location.hash){
    if(current==='about'&&param==='contact')$('.contact-block').scrollIntoView({block:'center'})
-   else if(current==='updates'&&param&&$('#release-'+param)){
+   else if(current==='updates'&&param){
+    if($('#release-query').value)info.updates(content,param)
+    if(!$('#release-'+param))return
     $('#release-'+param).open=true
     $('#release-'+param).scrollIntoView({block:'start'})
    }else window.scrollTo(0,0)
@@ -471,7 +474,7 @@ window.addEventListener('storage',e=>{
 async function boot(){
  let library=[]
  try{
-  const r=await fetch('./library.json?v=20261224c',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+  const r=await fetch('./library.json?v=20261226a',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
   if(!r.ok)throw Error('Failed to load')
   library=validateLibrary(await r.json())
  }catch{warning='资料列表暂时无法加载，目录仍可使用。'}

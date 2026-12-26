@@ -1,4 +1,4 @@
-import {normalized,order} from './search.js?v=20261224c'
+import {normalized,order} from './search.js?v=20261226a'
 
 const storeKey='pfwiki.bookmarks.v1'
 const oldKey='pfwiki.saved'
@@ -39,6 +39,24 @@ export function mergeBookmarks(target,source){
   target.folders=[...new Set([...target.folders,...source.folders])]
   target.items.push(...additions)
   return additions.length
+}
+
+// A filtered view may only move the IDs the reader selected. Undo also keeps
+// their original order, pins and notes, including items from different folders.
+export function moveBookmarks(data,ids,destination){
+  if(destination!==''&&!validFolder(destination))throw Error('无效的收藏夹名称')
+  const selected=new Set(ids)
+  const moved=data.items.filter(item=>selected.has(item.id)&&item.folder!==destination)
+    .map(item=>[item,item.folder])
+  const created=destination!==''&&!data.folders.includes(destination)
+  if(created&&moved.length)data.folders.push(destination)
+  for(const [item] of moved)item.folder=destination
+  return {count:moved.length,undo(){
+    for(const [item,previous] of moved)item.folder=previous
+    if(created&&!data.items.some(item=>item.folder===destination)){
+      data.folders=data.folders.filter(name=>name!==destination)
+    }
+  }}
 }
 
 export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,content,isView}){
@@ -106,10 +124,13 @@ export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,conten
       <div class="form-actions"><button type="button" class="quiet-button" data-dismiss>取消</button>
         <button type="submit" class="primary">${ok}</button></div></form>`
     dialog.querySelectorAll('[data-dismiss]').forEach(b=>b.onclick=()=>dialog.close())
-    dialog.querySelector('form').onsubmit=e=>{
+    const form=dialog.querySelector('form')
+    const message=form.querySelector('.form-error')
+    form.oninput=()=>{message.textContent=''}
+    form.onsubmit=e=>{
       e.preventDefault()
       const error=save()
-      if(error)dialog.querySelector('.form-error').textContent=error
+      if(error)message.textContent=error
       else dialog.close()
     }
     dialog.showModal()
@@ -147,33 +168,78 @@ export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,conten
       commit(rename?'已更新名称':'已创建收藏夹')
     })
   }
+  function destinationField(current){
+    const options=indexFolders().map((f,i)=>`<option value="${i}" ${current===f?'selected':''}>${esc(f||'未分组')}</option>`).join('')
+    const placeholder=current===undefined?'<option value="" disabled selected>选择目标收藏夹</option>':''
+    return `<label class="field">移至收藏夹<select id="destination">${placeholder}${options}<option value="new">＋ 新建收藏夹</option></select></label>${folderField('',true)}`
+  }
+  function bindDestination(){
+    $('#destination').onchange=e=>{
+      $('#folder-field').hidden=e.target.value!=='new'
+      if(!$('#folder-field').hidden)$('#folder-name').focus()
+    }
+  }
+  function readDestination(){
+    const choice=$('#destination').value
+    if(choice==='')return {error:'请选择目标收藏夹。'}
+    if(choice!=='new')return {target:indexFolders()[Number(choice)]}
+    const target=$('#folder-name').value.trim()
+    return {target,error:folderError(target)}
+  }
   function edit(id){
     const item=get(id)
     if(!item||dialog.open)return
-    const options=indexFolders().map((f,i)=>`<option value="${i}" ${item.folder===f?'selected':''}>${esc(f||'未分组')}</option>`).join('')
     show('整理收藏',`<p class="dialog-item">${esc(name(id))}</p>
-      <label class="field">移至收藏夹<select id="destination">${options}<option value="new">＋ 新建收藏夹</option></select></label>
-      ${folderField('',true)}
+      ${destinationField(item.folder)}
       <label class="field">我的备注<textarea id="my-note" maxlength="500" rows="4" placeholder="记下想重看的段落、时间点，或一个还没弄懂的问题。">${esc(item.note)}</textarea></label>
       <label class="pin-field"><input type="checkbox" id="keep-first" ${item.pinned?'checked':''}>置顶这条收藏</label>`,'保存',()=>{
-      const choice=$('#destination').value
-      let target=indexFolders()[Number(choice)]
-      if(choice==='new'){
-        target=$('#folder-name').value.trim()
-        const err=folderError(target)
-        if(err)return err
-        data.folders.push(target)
-      }
-      item.folder=target
+      const {target,error}=readDestination()
+      if(error)return error
+      moveBookmarks(data,[id],target)
       item.note=$('#my-note').value.trim()
       item.pinned=$('#keep-first').checked
       if(folder!==null&&isView())folder=target
       commit('已保存到「'+(target||'未分组')+'」')
     })
-    $('#destination').onchange=e=>{
-      $('#folder-field').hidden=e.target.value!=='new'
-      if(!$('#folder-field').hidden)$('#folder-name').focus()
+    bindDestination()
+  }
+  function moveMany(){
+    const rows=visibleItems()
+    if(!rows.length||dialog.open)return
+    const list=rows.map(item=>`<label><input type="checkbox" value="${item.id}">
+      <span>${esc(name(item.id))}<small>${esc(item.folder||'未分组')} · ${esc(sources.get(item.id)?.author||'待恢复')}</small></span></label>`).join('')
+    show('批量移动收藏',`<div class="batch-head">
+      <label><input id="mark-all" type="checkbox">全选当前 ${rows.length} 条</label>
+      <span id="chosen-count" role="status"></span></div>
+      <div class="batch-list" role="group" aria-label="选择要移动的收藏">${list}</div>
+      ${destinationField()}`,'移动',()=>{
+      const ids=checked().map(box=>box.value)
+      if(!ids.length)return '请至少选择一条收藏。'
+      const {target,error}=readDestination()
+      if(error)return error
+      const original=data
+      const move=moveBookmarks(data,ids,target)
+      if(!move.count)return '选中的收藏都在这个收藏夹里了。'
+      commit(`已将 ${move.count} 条移至「${target||'未分组'}」`,{label:'撤销',run:()=>{
+        if(data!==original){notify('另一标签页已更新收藏，已保留最新状态。');return}
+        move.undo()
+        if(folder&&!data.folders.includes(folder))folder=null
+        commit('已恢复原分组')
+      }})
+    })
+    const all=$('#mark-all'),boxes=[...dialog.querySelectorAll('.batch-list input')]
+    const checked=()=>boxes.filter(box=>box.checked)
+    function updateCount(){
+      const n=checked().length
+      all.indeterminate=n>0&&n<boxes.length
+      all.checked=n===boxes.length
+      $('#chosen-count').textContent='已选 '+n+' 条'
+      dialog.querySelector('button[type="submit"]').disabled=!n
     }
+    all.onchange=()=>{for(const box of boxes)box.checked=all.checked;updateCount()}
+    for(const box of boxes)box.onchange=updateCount
+    updateCount()
+    bindDestination()
   }
   function download(){
     const a=document.createElement('a')
@@ -216,7 +282,7 @@ export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,conten
         ${saveButton({id:item.id,name:name(item.id)})}
       </div></article>`
   }
-  function results(){
+  function visibleItems(){
     const words=query.trim().split(/\s+/).map(normalized).filter(Boolean)
     const rows=data.items.filter(i=>{
       const r=sources.get(i.id)
@@ -228,7 +294,12 @@ export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,conten
     if(sort==='oldest')rows.reverse()
     if(sort==='title')rows.sort((a,b)=>order.compare(name(a.id),name(b.id)))
     rows.sort((a,b)=>Number(b.pinned)-Number(a.pinned))
+    return rows
+  }
+  function results(){
+    const rows=visibleItems()
     $('#bookmark-count').textContent=rows.length+' 条收藏'
+    $('#move-many').hidden=!rows.length||data.items.length<2
     let html=rows.map(renderRow).join('')
     if(!rows.length){
       if(query||kind)html='<div class="empty"><h2>没有匹配的收藏</h2><button data-organize="reset" class="quiet-button">清除筛选</button></div>'
@@ -257,6 +328,7 @@ export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,conten
       <div class="folder-choices" role="group" aria-label="选择收藏夹">${tabs}<button class="new-folder" data-organize="create">＋ 新建收藏夹</button></div>
       <div class="bookmark-heading"><h2>${esc(folder===null?'全部收藏':folder||'未分组')}</h2>
         <span id="bookmark-count" role="status"></span>
+        <button id="move-many" data-organize="move" hidden>批量移动</button>
         ${folder?'<button data-organize="rename">重命名</button><button data-organize="remove">删除收藏夹</button>':''}
       </div>
       <div id="bookmark-list"></div>
@@ -283,6 +355,7 @@ export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,conten
     if(d.edit)edit(d.edit)
     switch(d.organize){
       case 'create':case 'rename':case 'remove':manage(d.organize);break
+      case 'move':moveMany();break
       case 'export':download();break
       case 'import':$('#backup-input').click();break
       case 'all':folder=null;query='';kind='';page();break

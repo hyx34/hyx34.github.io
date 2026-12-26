@@ -1,5 +1,5 @@
-import {reading} from './index-data.js?v=20261224c'
-import {byId,normalized} from './search.js?v=20261224c'
+import {reading} from './index-data.js?v=20261226a'
+import {byId,normalized} from './search.js?v=20261226a'
 
 export function reader({esc,icon,link,ext,itemLink,saveButton,episodeKey,sectionTitle,entryList}){
  const notice='<p class="reading-note">这些课程和文章都是我的个人推荐，不分先后。同一系列沿用原作者的目录顺序。</p>'

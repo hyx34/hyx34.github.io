@@ -1,4 +1,4 @@
-import {sections,pages,topics} from './index-data.js?v=20261224c'
+import {sections,pages,topics} from './index-data.js?v=20261226a'
 export const byId=new Map()
 export const groups=[],leaves=[],extra=[]
 function create(id,name,icon,keywords,parent='',kind='directory',details={}){

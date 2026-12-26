@@ -1,6 +1,6 @@
 import {releases} from '../web/updates.js'
-import {credits,mailbox} from '../web/community.js'
-import {episodeKey,parseBookmarks,mergeBookmarks} from '../web/bookmarks.js'
+import {credits,mailbox,filterReleases} from '../web/community.js'
+import {episodeKey,parseBookmarks,mergeBookmarks,moveBookmarks} from '../web/bookmarks.js'
 import assert from 'node:assert/strict'
 import {readFileSync,readdirSync} from 'node:fs'
 import {reader} from '../web/reading.js'
@@ -91,6 +91,13 @@ console.log('Checked %d sections, %d directories, %d topics and %d public entrie
 
 // Keep release permalinks unique and the newest entry at the top of the home page.
 assert(releases.length>0)
+assert.deepEqual(filterReleases(' '),releases)
+assert.equal(filterReleases('2026-12-24 SUES')[0].id,'collections')
+assert.equal(filterReleases('12月24日 封面')[0].changes.length,1)
+assert.deepEqual(filterReleases('12月24日 封面').map(r=>r.id),['collections'])
+assert(!filterReleases('2月24日 封面').length)
+assert(!filterReleases('2026-12-23 封面').length)
+assert.deepEqual(filterReleases('2026/12/24').map(r=>r.id),releases.filter(r=>r.date==='2026-12-24').map(r=>r.id))
 assert.equal(new Set(releases.map(r=>r.id)).size,releases.length)
 for(const [i,r] of releases.entries()){
  assert(/^[a-z0-9-]+$/.test(r.id)&&r.title.trim())
@@ -120,6 +127,18 @@ incoming.items[1].pinned=true
 assert.equal(mergeBookmarks(prior,incoming),1)
 assert.equal(mergeBookmarks(prior,incoming),0)
 assert.deepEqual(parseBookmarks(JSON.stringify(prior)),prior)
+const before=JSON.stringify(prior)
+const batch=moveBookmarks(prior,['motor',episodeIds[0]],'new')
+assert.equal(batch.count,2)
+assert.deepEqual(prior.items.map(row=>row.folder),['new','','new'])
+assert(prior.items[2].pinned&&prior.items[2].note==='note')
+assert.equal(moveBookmarks(prior,['motor'],'new').count,0)
+assert.deepEqual(parseBookmarks(JSON.stringify(prior)),prior)
+batch.undo()
+assert.equal(JSON.stringify(prior),before)
+assert.throws(()=>moveBookmarks(prior,['motor'],'未分组'))
+assert.equal(moveBookmarks(prior,[],'unused').count,0)
+assert.equal(JSON.stringify(prior),before)
 for(const bad of [null, ['<script>'], {...prior,folders:['未分组']}, {...prior,folders:[]}, {...prior,items:[{id:'item-sues',note:[],pinned:false,folder:''}]}]){
  assert.throws(()=>parseBookmarks(JSON.stringify(bad)))
 }

@@ -33,8 +33,11 @@
 .credit-line div{display:flex;gap:6px 20px;flex-wrap:wrap}
 .credit-line a{display:inline-flex;align-items:center;gap:3px}
 .credit-list+.outlinks .back-index{margin:0}
-.updates>p,.privacy-info{font-size:14px;color:var(--muted)}
-.updates>p{margin:20px 0}
+.release-note,.privacy-info{font-size:14px;color:var(--muted)}
+.updates .mark-search{margin-top:24px}
+.release-note{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:14px 0 18px;line-height:1.7}
+.release-note p{flex:1 1 160px}
+.release-note .text-button{font-size:inherit}
 .release{border-top:1px solid var(--line)}
 .release:last-child{border-bottom:1px solid var(--line)}
 .release summary{display:flex;gap:17px;align-items:center;cursor:pointer;padding:21px 0;list-style:none}
@@ -108,6 +111,17 @@ footer{flex-wrap:wrap;row-gap:12px}
 .form-error:empty{display:none}
 .form-actions{justify-content:flex-end;gap:12px;padding-top:3px}
 .form-actions .primary,.form-actions .quiet-button{height:38px;min-width:74px;font-size:14px;padding:8px 16px}
+.form-actions .primary:disabled{opacity:.55;cursor:not-allowed}
+.batch-head,.batch-head label,.batch-list label{display:flex;align-items:center;gap:10px}
+.batch-head{justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.batch-head span,.batch-list small{color:var(--muted);font-size:13px}
+.batch-head input,.batch-list input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--accent)}
+.batch-head label,.batch-list label{cursor:pointer}
+.batch-list{max-height:min(310px,34dvh);overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--line)}
+.batch-list label{font-size:14px;line-height:1.45;padding:10px 6px;min-height:44px}
+.batch-list label+label{border-top:1px solid var(--line)}
+.batch-list label:hover,.batch-list label:has(:checked){background:var(--under)}
+.batch-list small{display:block;margin-top:3px}
 @media(max-width:960px){
  .bookmark-actions{gap:12px}
  .bookmark-row{gap:15px}
@@ -141,7 +155,7 @@ footer{flex-wrap:wrap;row-gap:12px}
  .bookmark-row{display:block;padding:16px 0}
  .bookmark-body h3{font-size:16px}
  .bookmark-actions{margin-top:8px;justify-content:flex-end;gap:20px;font-size:13px}
- .privacy-info,.updates>p{font-size:13px}
+ .privacy-info,.release-note{font-size:13px}
  .quiet-button,.folder-choices button{font-size:13px;padding:7px 10px}
  .backup-tools{gap:7px}
  .folder-choices{gap:8px}

@@ -1,4 +1,5 @@
-import {releases} from './updates.js?v=20261224c'
+import {releases} from './updates.js?v=20261226a'
+import {normalized} from './search.js?v=20261226a'
 
 export const mailbox='3381146517@qq.com'
 
@@ -28,6 +29,27 @@ const letter=[
   "所以我也想把这段路留下来。除了放上原文地址，我还想写清楚，当时我在做什么、哪里没想通、最后哪一段话或哪一张图帮到了我。",
   "如果有一天你也做出了自己的东西，愿意的话，请把你当初最希望有人告诉你的那件事写下来。也许下一届的人，正好在找它。"
 ]
+
+export function filterReleases(query){
+  const words=[],dates=[]
+  for(const token of query.normalize('NFKC').trim().split(/\s+/)){
+    const date=token.match(/^(?:(\d{4})[年./-])?(\d{1,2})[月./-](\d{1,2})日?$/)
+    if(date)dates.push([date[1],date[2].padStart(2,'0'),date[3].padStart(2,'0')].filter(Boolean).join('-'))
+    else if(/^\d{8}$/.test(token))dates.push(token.slice(0,4)+'-'+token.slice(4,6)+'-'+token.slice(6))
+    else if(normalized(token))words.push(normalized(token))
+  }
+  if(!words.length&&!dates.length)return releases
+  return releases.flatMap(r=>{
+    if(!dates.every(date=>r.date.endsWith(date)))return []
+    const [year,month,day]=r.date.split('-')
+    const header=normalized(`${r.date} ${year}年${Number(month)}月${Number(day)}日 ${r.title}`)
+    const changes=r.changes.filter(([label,detail])=>{
+      const line=normalized(label+detail)
+      return words.every(word=>header.includes(word)||line.includes(word))
+    })
+    return changes.length?[{...r,changes}]:[]
+  })
+}
 
 export function community({esc,icon,ext,byId}){
   const mail=(subject,label)=>`<a href="mailto:${mailbox}?subject=${encodeURIComponent('PathFinder Wiki · '+subject)}">${label}</a>`
@@ -70,23 +92,41 @@ export function community({esc,icon,ext,byId}){
       </section>
       <div class="outlinks"><a href="#/about">补充来源或更正署名${icon('next')}</a><a class="back-index" href="#/">返回知识索引</a></div>`
   }
-  function updates(selected){
+  function updates(content,selected){
     const active=releases.find(r=>r.id===selected)||releases[0]
-    return `<section class="updates" aria-label="按发布时间排列">
-      <p>每次更新都单独记录。点开标题查看改动，点下方的链接直达对应页面。</p>
-      ${releases.map((r,index)=>{
+    content.innerHTML=`<section class="updates" aria-label="按发布时间排列">
+      <label class="mark-search">${icon('search')}<input type="search" id="release-query" aria-label="筛选更新记录" placeholder="查找改动或日期，如「封面」「12月24日」" maxlength="100" autocomplete="off"></label>
+      <div class="release-note"><p role="status"></p><button class="text-button" hidden>清除筛选</button></div>
+      <div class="release-list"></div>
+    </section>`
+    const input=content.querySelector('#release-query')
+    const clear=content.querySelector('.release-note button')
+    const status=content.querySelector('.release-note p')
+    const list=content.querySelector('.release-list')
+    function render(){
+      const records=filterReleases(input.value)
+      const filtering=records!==releases
+      const count=records.reduce((sum,r)=>sum+r.changes.length,0)
+      status.textContent=filtering
+        ?count?`在 ${records.length} 次更新中找到 ${count} 项改动`:'没有匹配的记录，可以换个关键词或日期。'
+        :`共 ${records.length} 次更新。展开标题查看改动，点击条目跳转到对应页面。`
+      clear.hidden=!filtering
+      list.innerHTML=records.map(r=>{
         const lines=r.changes.map(([name,body,id])=>{
           const jump=id&&(!id.startsWith('item-')||byId.has(id))?`<a href="#/${id}">${esc(name)}${icon('arrow')}</a>`:esc(name)
           return `<li><strong>${jump}</strong><span>${esc(body)}</span></li>`
         })
-        return `<details class="release" id="release-${r.id}" ${r===active?'open':''}>
+        return `<details class="release" id="release-${r.id}" ${filtering||r===active?'open':''}>
          <summary><time datetime="${r.date}">${r.date}</time><strong>${esc(r.title)}</strong>
-         <span>${index?'':'最新 · '}${lines.length} 项</span>${icon('next')}</summary>
+         <span>${r.id===releases[0].id?'最新 · ':''}${lines.length} 项</span>${icon('next')}</summary>
          <ul>${lines.join('')}</ul>
-         <a class="release-link" href="#/updates/${r.id}">${icon('link')}本次更新的独立链接</a>
+         <a class="release-link" href="#/updates/${r.id}">${icon('link')}${filtering?'查看这次更新的全部改动':'本次更新的独立链接'}</a>
         </details>`
-      }).join('')}
-      </section>`
+      }).join('')
+    }
+    input.oninput=render
+    clear.onclick=()=>{input.value='';render();input.focus()}
+    render()
   }
   return {latest,about,thanks,updates}
 }
