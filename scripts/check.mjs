@@ -76,6 +76,27 @@ for(const r of library){
  if(r.public!==true||/vd_source|from_copylink|jlc_vid|share_source|@qq\.com|@163\.com/i.test(JSON.stringify(r)))throw Error(r.id)
 }
 const live=buildSearch(library)
+const seasons=library.filter(r=>r.directory==='rules')
+const photos=library.filter(r=>r.directory==='photos')
+assert(seasons.length>=26&&photos.length>=11)
+for(const [i,r] of seasons.entries()){
+  const year=Number(r.title.slice(0,4))
+  assert.equal(year,2001+seasons.length-i,'Main events must be newest first, one per year')
+  assert.equal(r.id,'item-rc-'+year)
+  assert(r.title.includes(' · '))
+  if(r.url.startsWith('http:'))assert(r.notice.includes('待核'))
+  if(r.related)for(const id of r.related)assert(byId.get(id)?.data.related.includes(r.id))
+}
+for(const r of photos)assert(r.title.includes(' · '))
+assert.equal(byId.get('item-photo-2026').data.url,
+  'https://m.alltuu.com/album/73a32108739142c368e1fa39230fa9c4/2754561053?from=qrCode&menu=live')
+for(const [name,id] of [['2026 图片直播','photo-2026'],['女娲补天 规则','rc-2027'],['拉戈里 线上赛','rc-2022']]){
+  assert(live(name).some(r=>r.id==='item-'+id))
+}
+for(const bad of ['http://example.com/','http://www.cnrobocon.net/','http://www.cnrobocon.net.evil.test/h-col-146.html']){
+  assert.throws(()=>validateLibrary([{...row,directory:'rules',url:bad}]))
+}
+assert.throws(()=>validateLibrary([{...row,url:'http://www.cnrobocon.net/h-col-146.html'}]))
 for(const [topic,keys] of Object.entries(reading)){
  assert(ids.has(topic))
  for(const k of keys)assert(byId.get('item-'+k)?.kind==='entry',k)

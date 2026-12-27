@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import unicodedata
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
@@ -29,7 +30,9 @@ DIGEST = "71100b8f1ecfca9637c5eac65405ede236e296569f75af03004a546f08ba6247"
 
 
 def classify(title):
-    text = re.sub(r"\s+", "", title)
+    title = unicodedata.normalize("NFKC", title)
+    # The news feed places the publication date directly after the version.
+    text = re.sub(r"\s+", "", re.sub(r"20\d\d[-./年]\d{1,2}[-./月]\d{1,2}", "日期", title))
     if not re.search(r"竞技赛(?:主题与)?规则", text):
         return None
     if re.search("技能|专项|足式|图册|排球|挑战赛|训练赛|征求意见|草案|草稿|解读|答疑|测试赛", text):
@@ -40,7 +43,7 @@ def classify(title):
         edition = re.search(r"第([0-9一二三四五六七八九十]+)届", text)
         if edition and edition[1] not in [number, str(year-2001)]:
             return None
-        version = re.search(r"规则(?:版本)?[VvＶｖ]\.?(\d+(?:\.\d+)*)", text)
+        version = re.search(r"规则(?:版本)?[:(【（]?[Vv]\.?(\d+(?:\.\d+)*)", text)
         return year, tuple(map(int, version[1].split("."))) if version else ()
     return None
 
@@ -53,6 +56,8 @@ class Index(HTMLParser):
         self.href = None
         self.text = []
         self.pdf = set()
+        self.lines = []
+        self.ignore = False
 
     def record(self, address, title, attachments=()):
         url = urlsplit(urljoin(SITE, address))
@@ -75,6 +80,8 @@ class Index(HTMLParser):
         )
 
     def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.ignore = True
         if tag == "a":
             info = dict(attrs)
             self.href = info.get("href") or ""
@@ -83,12 +90,27 @@ class Index(HTMLParser):
     def handle_data(self, data):
         if self.href is not None:
             self.text.append(data)
+        elif not self.ignore:
+            self.lines.extend(data.splitlines())
 
     def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.ignore = False
         if tag == "a" and self.href:
             self.record(self.href, "".join(self.text))
         if tag == "a":
             self.href = None
+
+    def parse_lines(self, lines):
+        # A copied bulletin can have a title and date but no clickable article ID.
+        # Never invent an article URL. A bare title cannot validate the attachment.
+        for line in lines:
+            if not 5 <= len(line) <= 500:
+                continue
+            item = classify(line)
+            if item and not any(k[:2] == item for k in self.entries):
+                self.entries[(*item, 0)] = set()
+        return self
 
     def parse(self, html):
         self.feed(html)
@@ -105,7 +127,7 @@ class Index(HTMLParser):
                     self.record(meta["link"], meta["title"])
             except (KeyError, TypeError, ValueError):
                 continue
-        return self
+        return self.parse_lines(self.lines)
 
 
 def fetch(url, pdf=False):
@@ -128,32 +150,55 @@ def fetch(url, pdf=False):
 def page(path):
     for host in [SITE, "https://www.robocon.org.cn"]:
         try:
-            index = Index().parse(fetch(host + path))
-            if index.entries or index.albums or index.pdf:
+            content = fetch(host + path)
+            index = Index().parse(content)
+            if index.entries or index.albums:
                 return index
-        except (OSError, ValueError):
-            continue
+            reason = "无可识别公告，页面长度 %d" % len(content)
+        except (OSError, ValueError) as exc:
+            reason = getattr(exc, "code", None) or type(getattr(exc, "reason", exc)).__name__
+    print("官网列表未读取", path, reason)
     return Index()
 
 
 def verdict(entries):
     current = max(EXPECTED)
     found = {number for year, number, _ in entries if year == current}
-    if not found or max(found) < EXPECTED[current]:
-        return "incomplete"
-    if any(not v or v > EXPECTED[y] or (y in APPROVED and v == EXPECTED[y] and i != APPROVED[y])
+    if any(not v or v > EXPECTED[y] or (i and y in APPROVED and v == EXPECTED[y] and i != APPROVED[y])
            for y,v,i in entries):
         return "review"
+    if not found or max(found) < EXPECTED[current]:
+        return "incomplete"
     return "current"
+
+
+def check_baseline():
+    # Do not silently keep checking yesterday's reference after a new site release.
+    rows = json.loads((ROOT / "web/library.json").read_text(encoding="utf-8"))
+    rules = {r["id"]: r for r in rows if r["directory"] == "rules"}
+    if max(int(k.split("-")[-1]) for k in rules) != max(SEASONS):
+        raise ValueError("新增赛季后请同步更新核对基准")
+    for year, version in EXPECTED.items():
+        name = rules[f"item-rc-{year}"]["title"]
+        if SEASONS[year][0] not in name or not name.endswith(" · V" + ".".join(map(str,version))):
+            raise ValueError("站内版本与核对基准不符")
+    main_rule = rules[f"item-rc-{max(EXPECTED)}"]
+    if main_rule["url"].split("?")[0] != V4 or main_rule["shortcut"][1] != SITE + "/sys-nd/142.html":
+        raise ValueError("请同步核对新公告、附件与摘要值")
 
 
 def main():
     cli = argparse.ArgumentParser(description="核对 ROBOCON 国内主赛规则，输出待审结果，不写入网站。")
-    cli.add_argument("--html", type=Path, nargs="+", help="用已保存的组委会公告列表离线检查")
+    source = cli.add_mutually_exclusive_group()
+    source.add_argument("--html", type=Path, nargs="+", help="用已保存的组委会公告列表离线检查")
+    source.add_argument("--text", type=Path, nargs="+", help="离线检查公告文本，每条标题一行，UTF-8")
     args = cli.parse_args()
+    check_baseline()
     private = not os.environ.get("GITHUB_ACTIONS")
     entries, albums = {}, set()
-    if args.html:
+    if args.text:
+        pages = [Index().parse_lines(p.read_text(encoding="utf-8-sig").splitlines()) for p in args.text]
+    elif args.html:
         pages = [Index().parse(p.read_text(encoding="utf-8-sig")) for p in args.html]
     else:
         with ThreadPoolExecutor(3) as pool:
@@ -163,34 +208,43 @@ def main():
             entries.setdefault(key,set()).update(values)
         albums.update(result.albums)
     state = verdict(entries)
+    if args.html or args.text:
+        print("仅核对输入快照中的版本，未在线检查公告与附件。")
+    if any(V4 not in files and files for (y,v,_), files in entries.items()
+           if y == 2027 and v == EXPECTED[2027]):
+        print("同版本公告附件出现变化，请人工核验。")
+        state = "review"
     for year in sorted(EXPECTED,reverse=True):
         matches = sorted((v,i) for y,v,i in entries if y==year)
         for version, article in matches:
             if version < EXPECTED[year] and version:
                 continue
-            if private or version == EXPECTED[year]:
+            if private or (version == EXPECTED[year] and APPROVED.get(year) == article):
                 print(year, "V"+".".join(map(str,version)) if version else "版本待核",
-                      SITE+"/sys-nd/%s.html" % article)
+                      SITE+"/sys-nd/%s.html" % article if article else "仅题名")
                 if year == 2026 and version==(6,):
                     for url in sorted(entries[(year,version,article)]):
                         print("2026 V6 PDF",url)
     if albums - {ALBUM}:
-        state = "review" if state == "current" else state
+        state = "review"
         if private:
             print("新增相册待核", *sorted(albums-{ALBUM}))
-    if not args.html:
+    if not (args.html or args.text):
         try:
             digest = fetch(V4, True)
             if digest != DIGEST:
                 print("已收录 PDF 内容有变化，保留原记录并复核。")
-                state = "review" if state == "current" else state
+                state = "review"
             else:
                 print("已收录 2027 V4 PDF 与核验时相同。")
         except (OSError, ValueError):
             print("已收录附件未能读取。")
-            state = "incomplete"
-        if not pages[0].entries and not pages[1].entries:
-            state = "incomplete"
+            if state != "review":
+                state = "incomplete"
+        if not any(y == max(SEASONS) for p in pages[:2] for y, _, _ in p.entries):
+            print("官网最新列表未能核验。")
+            if state != "review":
+                state = "incomplete"
         if not any(p.albums for p in pages):
             print("本次未在公告中识别到图片直播入口，请单独复核。")
     print({"current":"已读列表中未发现高于收录版本的规则。",

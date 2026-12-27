@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'web/library.json'
       - 'scripts/check_rules.py'
       - 'scripts/test_rules.py'
       - '.github/workflows/check-rules.yml'

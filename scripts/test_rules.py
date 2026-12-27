@@ -1,7 +1,7 @@
 """Offline parser checks. No websites or saved reader data needed."""
 import json
 import unittest
-from check_rules import Index, classify, verdict
+from check_rules import Index, classify, verdict, check_baseline
 
 
 class RuleTests(unittest.TestCase):
@@ -10,6 +10,22 @@ class RuleTests(unittest.TestCase):
                       "第二十五届女娲补天竞技赛规则V8", "女娲补天机器人排球竞技赛规则V9"):
             self.assertIsNone(classify(title))
         self.assertEqual(classify("第二十六届女娲补天竞技赛规则 V.10.1"),(2027,(10,1)))
+
+    def test_baseline(self):
+        check_baseline()
+
+    def test_copied_notices(self):
+        name = "第二十六届全国大学生机器人大赛女娲补天竞技赛规则"
+        titles = [name + "Ｖ４", name + "V3", name + "V4", "武林探秘竞技赛规则V6.pdf"]
+        self.assertEqual(verdict(Index().parse_lines(titles).entries), "current")
+        self.assertEqual(len(Index().parse_lines(titles).entries), 3)
+        self.assertEqual(classify(name + "V4 2026-12-23 " + name + "V4.pdf"), (2027, (4,)))
+        self.assertEqual(classify(name + "V102027年1月8日"), (2027, (10,)))
+        self.assertEqual(verdict(Index().parse_lines(titles + [name + "（V5）"]).entries), "review")
+        self.assertEqual(verdict(Index().parse_lines(["武林探秘竞技赛规则V7"]).entries), "review")
+        self.assertEqual(verdict(Index().parse("<div>" + name + "V4</div><script>" +
+                                 name + "V9</script>").entries), "current")
+        self.assertEqual(verdict(Index().parse("页面暂不可用").entries), "incomplete")
 
     def test_hold(self):
         live=(2027,(4,),142)

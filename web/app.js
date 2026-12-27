@@ -1,8 +1,8 @@
-import {community,mailbox} from './community.js?v=20261226a'
-import {createBookmarks,episodeKey} from './bookmarks.js?v=20261226a'
-import {reader} from './reading.js?v=20261226a'
-import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261226a'
-import {personal,topics,portals,destinations} from './index-data.js?v=20261226a'
+import {community,mailbox} from './community.js?v=20261227a'
+import {createBookmarks,episodeKey} from './bookmarks.js?v=20261227a'
+import {reader} from './reading.js?v=20261227a'
+import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261227a'
+import {personal,topics,portals,destinations} from './index-data.js?v=20261227a'
 const $=s=>document.querySelector(s)
 const $$=s=>Array.from(document.querySelectorAll(s))
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
@@ -194,6 +194,8 @@ function detail(row){
  if(row.children){
    if(row.id==='learn')html='<div class="lanes"><a href="#/thinking"><strong>工程思维与成长</strong><span>入队、协作、职业选择与学习计划</span></a><a href="#/courses"><strong>机械教学</strong><span>跟着高校战队建模、选型和设计机构</span></a></div>'
    html+=sectionTitle('子目录','<span>'+row.children.length+' 项</span>')+entryList(row.children,false)
+ }else if(row.id==='robocon'){
+   html=read.raceHome()
  }else if(row.id==='about'){
    html=info.about()
  }else if(row.id==='thanks'){
@@ -215,6 +217,7 @@ function detail(row){
   html+='<nav class="siblings" aria-label="相邻目录">'+neighbors.map((r,i)=>r?'<a href="'+link(r.id)+'"><small>'+(i?'下一项':'上一项')+'</small>'+esc(r.name)+'</a>':'<span></span>').join('')+'</nav>'
  }
  content.innerHTML=html
+ if(row.id==='rules'||row.id==='photos')read.bindArchive(content)
 }
 function personalPage(){
  if(current==='saved'){bookmarks.page();return}
@@ -474,7 +477,7 @@ window.addEventListener('storage',e=>{
 async function boot(){
  let library=[]
  try{
-  const r=await fetch('./library.json?v=20261226a',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+  const r=await fetch('./library.json?v=20261227a',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
   if(!r.ok)throw Error('Failed to load')
   library=validateLibrary(await r.json())
  }catch{warning='资料列表暂时无法加载，目录仍可使用。'}

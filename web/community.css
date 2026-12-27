@@ -170,3 +170,26 @@ footer{flex-wrap:wrap;row-gap:12px}
  .bookmark-heading{column-gap:10px}
  .folder-choices button{font-size:12px}
 }
+
+/* ROBOCON archives */
+.rc-nav,.rc-nav a,.season-find,.season h3{display:flex;align-items:center;gap:10px}
+.rc-nav{flex-wrap:wrap;justify-content:space-between;margin:16px 0 10px;font-size:14px}
+.rc-nav a,.season-find button{color:var(--accent);gap:4px}
+.season-find{margin:20px 0 12px}
+.season-find input{flex:1;min-width:0;border:1px solid var(--strong);border-radius:8px;background:var(--paper);padding:9px 12px;color:var(--ink)}
+.season-find input::placeholder,.season-find output{color:var(--muted)}
+.season-find output,.season-find button{font-size:13px;white-space:nowrap}
+.season{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:17px 0}
+.season[hidden],.shelf[hidden],.jump [hidden],.season-find [hidden]{display:none}
+.season h3{margin:0;flex-wrap:wrap;gap:5px 12px;line-height:1.5;font-size:17px;color:var(--ink)}
+.season h3 a:hover,.rc-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.season h3 span{font-size:13px;border-radius:5px;color:var(--accent);background:var(--under);font-weight:600;padding:1px 8px;font-variant-numeric:tabular-nums}
+.season p{margin:6px 0 0;color:var(--text);font-size:14px}
+.season .story-links{margin:8px 0 0}
+.season .save{flex-shrink:0}
+@media(max-width:540px){
+ .season h3{font-size:16px}
+ .season .story-links{gap:6px 11px}
+ .season-find input{padding:8px;font-size:14px}
+ .season-find{gap:6px}
+}

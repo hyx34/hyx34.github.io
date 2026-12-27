@@ -19,6 +19,8 @@ export const sections=[
   ]],
   ['race','竞赛开源','cup','比赛 大学生机器人 赛事 开源 档案',[
     ['robocon','ROBOCON 主赛','rc 主赛 r1 r2 br tr 双车 武林探秘 图纸 机械 整车 电控 开源 档案'],
+    ['rules','历届赛题与规则','rc robocon 主赛 赛题合集 规则 历届 真题 主题 赛规 版本 下载'],
+    ['photos','图片直播与赛场图集','rc robocon 图片直播合集 图库 赛场 照片 车图 特写 相册'],
     ['special','ROBOCON 专项赛','rc 狗赛 四足 机器马术 轮足'],
     ['global','国际赛事','abu robocon 国际赛 海外'],
     ['robomaster','RoboMaster','rm 机甲大师 步兵 工程车 英雄 哨兵 论坛 华南虎'],
@@ -65,7 +67,7 @@ export const topics=[
   ['rack','齿轮与齿条',['transmission','rack','materials','geartool']],
   ['arm','抓取与升降',['mechanisms','fluid','air','shaft','motor']],
   ['cad','建模与制造',['models','software','materials','fabrication','making']],
-  ['rc','ROBOCON',['robocon','special','global','teams']],
+  ['rc','ROBOCON',['robocon','rules','photos','special','global','teams']],
   ['rm','RoboMaster',['robomaster','teams','forums']],
   ['discovery','开源与选型',['sites','forums','wikis','motor','robocon']],
   ['study','学习资源',['courses','articles','thinking','forums','wikis','journey']]

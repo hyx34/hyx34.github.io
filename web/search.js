@@ -1,4 +1,4 @@
-import {sections,pages,topics} from './index-data.js?v=20261226a'
+import {sections,pages,topics} from './index-data.js?v=20261227a'
 export const byId=new Map()
 export const groups=[],leaves=[],extra=[]
 function create(id,name,icon,keywords,parent='',kind='directory',details={}){
@@ -72,10 +72,16 @@ export function validateLibrary(rows){
  const fields='id directory title author summary group tags url public images episodes notes related notice shortcut'.split(' ')
  const text=x=>typeof x==='string'&&x.trim()!==''
  const pair=x=>Array.isArray(x)&&x.length===2&&x.every(text)
- function validUrl(value){
+ function validUrl(value,directory){
    if(!text(value)||/\s|[\\<>"']|(?:vd_source|share_source|jlc_vid|from_copylink|spm)=?/i.test(value))return false
    const u=new URL(value)
-   return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')
+   if(u.username||u.password||!u.hostname.includes('.'))return false
+   // Historical organiser galleries are available over HTTP only. No other HTTP links.
+   if(u.protocol==='https:')return true
+   if(u.origin!=='http://www.cnrobocon.net'||u.hash)return false
+   if(directory==='rules')return /^\/h-col-\d{3}\.html$/.test(u.pathname)&&!u.search
+   return directory==='photos'&&((u.pathname==='/h-col-127.html'&&!u.search)||
+     (u.pathname==='/sys-por/'&&/^\?_reqArgs=[a-z0-9_%]+$/i.test(u.search)))
  }
  function chapter(e){
    return e&&Object.keys(e).every(key=>['name','url','seconds','other'].includes(key))&&
@@ -86,12 +92,12 @@ export function validateLibrary(rows){
    if(!r||!Object.keys(r).every(k=>fields.includes(k))||r.public!==true||
       !text(r.id)||!/^item-[a-z0-9-]{1,65}$/.test(r.id)||byId.has(r.id)||ids.has(r.id)||
       !leaves.some(x=>x.id===r.directory)||![r.title,r.author,r.group,r.summary].every(text)||
-      !Array.isArray(r.tags)||!r.tags.every(text)||!validUrl(r.url)||urls.has(r.url)||
+      !Array.isArray(r.tags)||!r.tags.every(text)||!validUrl(r.url,r.directory)||urls.has(r.url)||
       ('notice' in r&&!text(r.notice))||
       ('notes' in r&&(!Array.isArray(r.notes)||!r.notes.every(pair)))||
       ('images' in r&&(!Array.isArray(r.images)||!r.images.length||
        !r.images.every(x=>pair(x)&&/^[a-z0-9-]+\.(?:png|jpg)$/.test(x[0]))))||
-      ('shortcut' in r&&(!pair(r.shortcut)||!validUrl(r.shortcut[1])))||
+      ('shortcut' in r&&(!pair(r.shortcut)||!validUrl(r.shortcut[1],r.directory)))||
       ('episodes' in r&&(!Array.isArray(r.episodes)||r.directory!=='courses'||!r.episodes.every(chapter)||
        r.episodes[0]?.url!==r.url||r.episodes[0]?.other||new Set(r.episodes.map(e=>e.url)).size!==r.episodes.length)))
       throw Error('Invalid public record '+r?.id)

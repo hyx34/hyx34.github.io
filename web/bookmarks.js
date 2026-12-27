@@ -1,4 +1,4 @@
-import {normalized,order} from './search.js?v=20261226a'
+import {normalized,order} from './search.js?v=20261227a'
 
 const storeKey='pfwiki.bookmarks.v1'
 const oldKey='pfwiki.saved'
@@ -82,7 +82,7 @@ export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,conten
   function init(){
     for(const r of byId.values()){
       const d=r.data
-      const type=d?(d.episodes?'课程':['articles','thinking'].includes(r.parent)?'文章':'资源'):'目录与页面'
+      const type=d?(d.episodes?'课程':['articles','thinking'].includes(r.parent)?'文章':r.parent==='rules'?'赛题':r.parent==='photos'?'图集':'资源'):'目录与页面'
       sources.set(r.id,{...r,type,source:d?.url,author:d?.author||byId.get(r.parent)?.name||'PathFinder Wiki'})
       if(d?.episodes)for(const ep of d.episodes){
         sources.set(episodeKey(ep.url),{type:'单集',name:ep.name,author:d.author+' · '+r.name,
@@ -316,7 +316,7 @@ export function createBookmarks({byId,esc,icon,saveButton,notify,onChange,conten
       const count=f===null?data.items.length:data.items.filter(item=>item.folder===f).length
       return `<button type="button" data-folder-index="${i}" aria-pressed="${f===folder}">${esc(f===null?'全部收藏':f||'未分组')}<span>${count}</span></button>`
     }).join('')
-    const options=['目录与页面','课程','单集','文章','资源'].map(t=>`<option ${kind===t?'selected':''}>${t}</option>`).join('')
+    const options=['目录与页面','课程','单集','文章','赛题','图集','资源'].map(t=>`<option ${kind===t?'selected':''}>${t}</option>`).join('')
     content.innerHTML=`<section class="bookmark-library" aria-label="个人收藏夹">
       <div class="privacy-info">${icon('info')}<span>仅保存在当前浏览器。换设备或清理浏览器数据前，请先导出备份。备份包含个人备注。</span></div>
       ${issue?`<p class="warning">${issue} 本次更改仅在当前页面有效，请先导出备份。</p>`:''}
