@@ -1,7 +1,8 @@
 """Offline parser checks. No websites or saved reader data needed."""
 import json
 import unittest
-from check_rules import Index, classify, verdict, check_baseline
+from unittest.mock import patch
+from check_rules import Index, classify, verdict, check_baseline, browser_index
 
 
 class RuleTests(unittest.TestCase):
@@ -36,6 +37,14 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(verdict([live,(2026,(7,),111)]),"review")
         self.assertEqual(verdict([live,(2027,(4,),1000)]),"review")
         self.assertEqual(verdict([live,(2027,(),1000)]),"review")
+
+    @patch("check_rules.shutil.which", return_value="/usr/bin/google-chrome")
+    @patch("check_rules.subprocess.run")
+    def test_rendered_index(self, run, _chrome):
+        run.return_value.stdout = "<div>女娲补天竞技赛规则V5</div>".encode()
+        with patch("builtins.print"):
+            self.assertEqual(verdict(browser_index().entries), "review")
+        self.assertNotIn("--no-sandbox", run.call_args[0][0])
 
     def test_links(self):
         header = "第二十六届全国大学生机器人大赛女娲补天竞技赛规则V4"

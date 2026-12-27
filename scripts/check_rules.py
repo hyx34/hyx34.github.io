@@ -7,7 +7,10 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import unicodedata
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
@@ -155,9 +158,38 @@ def page(path):
             if index.entries or index.albums:
                 return index
             reason = "无可识别公告，页面长度 %d" % len(content)
+            if "正在查询中" in content or "站点当前访问人数过多" in content:
+                reason = "官网暂未返回列表"
         except (OSError, ValueError) as exc:
             reason = getattr(exc, "code", None) or type(getattr(exc, "reason", exc)).__name__
     print("官网列表未读取", path, reason)
+    return Index()
+
+
+def browser_index():
+    """In CI only, retry the two public landing pages in a clean, sandboxed browser."""
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    if not chrome:
+        print("官网动态页未检查，缺少浏览器。")
+        return Index()
+    for url in [SITE + "/", "https://www.robocon.org.cn/sys-nr/?g=3"]:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+            cmd = [chrome, "--headless", "--disable-gpu", "--no-first-run",
+                   "--user-data-dir=" + profile, "--lang=zh-CN", "--virtual-time-budget=8000",
+                   "--dump-dom", url]
+            try:
+                proc = subprocess.run(cmd, timeout=35, capture_output=True, check=True)
+                html = proc.stdout.decode("utf-8", "replace")
+            except (OSError, subprocess.SubprocessError) as exc:
+                print("官网动态页未读取", type(exc).__name__)
+                continue
+            result = Index().parse(html)
+            if any(y == max(SEASONS) for y, _, _ in result.entries):
+                print("浏览器已识别官网当前赛季列表。")
+                return result
+            reason = next((s for s in ["站点当前访问人数过多", "正在查询中", "访问验证", "访问受限",
+                                       "暂时无法访问", "ERR_CONNECTION", "ERR_CERT"] if s in html), "未识别到公告")
+            print("官网动态页", url, reason, len(html))
     return Index()
 
 
@@ -203,6 +235,9 @@ def main():
     else:
         with ThreadPoolExecutor(3) as pool:
             pages = list(pool.map(page, FEEDS))
+        # Do not assume an empty response, interstitial or a stale page means no update.
+        if not private and not any(y == max(SEASONS) for p in pages[:2] for y, _, _ in p.entries):
+            pages.insert(0, browser_index())
     for result in pages:
         for key, values in result.entries.items():
             entries.setdefault(key,set()).update(values)
