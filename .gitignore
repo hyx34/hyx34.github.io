@@ -35,3 +35,6 @@
 !web/community.js
 !web/updates.js
 !web/community.css
+!scripts/check_rules.py
+!scripts/test_rules.py
+!.github/workflows/check-rules.yml

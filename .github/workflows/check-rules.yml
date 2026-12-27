@@ -1,0 +1,30 @@
+name: 核对 ROBOCON 主赛规则
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/check_rules.py'
+      - 'scripts/test_rules.py'
+      - '.github/workflows/check-rules.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: 版本比较与分类自测
+        run: python3 -B scripts/test_rules.py
+      - name: 读取官方公告与当前规则附件
+        run: |
+          rc=0
+          python3 -B scripts/check_rules.py > "$RUNNER_TEMP/check.txt" || rc=$?
+          cat "$RUNNER_TEMP/check.txt"
+          cat "$RUNNER_TEMP/check.txt" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" = 2 ]; then echo "::warning::有变化待审核，不会自动改站"; fi
+          if [ "$rc" = 3 ]; then echo "::warning::官网或附件未完整读取，无法判定版本"; fi
+          exit "$rc"
