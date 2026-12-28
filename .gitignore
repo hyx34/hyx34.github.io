@@ -38,3 +38,11 @@
 !scripts/check_rules.py
 !scripts/test_rules.py
 !.github/workflows/check-rules.yml
+!web/events.js
+!web/wheel-maker-v2.1.0.zip
+!web/media/lu-2024.jpg
+!web/media/rc-2023.jpg
+!web/media/rc-2024.jpg
+!web/media/rc-2025.jpg
+!web/media/rc-2026.png
+!web/media/rc-2027.png

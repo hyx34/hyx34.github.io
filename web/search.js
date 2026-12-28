@@ -1,4 +1,4 @@
-import {sections,pages,topics} from './index-data.js?v=20261227a'
+import {sections,pages,topics} from './index-data.js?v=20261228a'
 export const byId=new Map()
 export const groups=[],leaves=[],extra=[]
 function create(id,name,icon,keywords,parent='',kind='directory',details={}){
@@ -31,6 +31,10 @@ export function buildSearch(library=[]){
   const index=[]
   for(const data of library){
     const fields=[...data.tags,data.author,data.group,data.summary,...(data.notes||[]).flat(),...(data.images||[]).map(pair=>pair[1])]
+    if(data.edition){
+      const e=data.edition
+      fields.push(e.host,e.topic,e.international[0],...e.versions.flatMap(v=>v.slice(0,2)),e.domestic,e.world,...[...e.videos,...e.replays,...e.guides,...e.gallery,...e.results,...e.awards].map(v=>v[0]))
+    }
     for(const e of data.episodes||[])fields.push(e.name,e.url.split('/')[4])
     create(data.id,data.title,'file',fields.join(' '),data.directory,'entry',{data})
   }
@@ -69,19 +73,31 @@ export function crossLinks(id){
 export function validateLibrary(rows){
  if(!Array.isArray(rows))throw Error('Library must be an array')
  const ids=new Set(),urls=new Set()
- const fields='id directory title author summary group tags url public images episodes notes related notice shortcut'.split(' ')
+ const fields='id directory title author summary group tags url public images episodes notes related notice shortcut edition'.split(' ')
  const text=x=>typeof x==='string'&&x.trim()!==''
  const pair=x=>Array.isArray(x)&&x.length===2&&x.every(text)
  function validUrl(value,directory){
    if(!text(value)||/\s|[\\<>"']|(?:vd_source|share_source|jlc_vid|from_copylink|spm)=?/i.test(value))return false
    const u=new URL(value)
    if(u.username||u.password||!u.hostname.includes('.'))return false
-   // Historical organiser galleries are available over HTTP only. No other HTTP links.
+   // Historical organiser galleries and bulletins are available over HTTP only. No other HTTP links.
    if(u.protocol==='https:')return true
    if(u.origin!=='http://www.cnrobocon.net'||u.hash)return false
-   if(directory==='rules')return /^\/h-col-\d{3}\.html$/.test(u.pathname)&&!u.search
+   if(directory==='rules')return /^\/(?:h-col-\d{3}|sys-nd\/\d{1,4})\.html$/.test(u.pathname)&&!u.search
    return directory==='photos'&&((u.pathname==='/h-col-127.html'&&!u.search)||
      (u.pathname==='/sys-por/'&&/^\?_reqArgs=[a-z0-9_%]+$/i.test(u.search)))
+ }
+ function edition(r){
+   const e=r.edition
+   if(!e||r.directory!=='rules'||!r.images||!r.shortcut||
+      ![e.topic,e.host,e.world,e.domestic].every(text)||!pair(e.international)||
+      !Array.isArray(e.videos)||!e.videos.length||!Array.isArray(e.versions)||!e.versions.length||
+      ![e.awards,e.replays,e.guides,e.gallery,e.results].every(Array.isArray))return false
+   const source=s=>validUrl(s,'rules')&&!/\.(pdf|docx?)(\?|$)/i.test(s)
+   const all=[e.international,...e.videos,...e.replays,...e.awards,...e.guides,...e.gallery,...e.results]
+   return all.every(v=>pair(v)&&source(v[1]))&&
+     e.versions.every(v=>Array.isArray(v)&&v.length===3&&text(v[0])&&/^\d{4}-\d{2}-\d{2}$/.test(v[1])&&source(v[2]))&&
+     new Set(e.versions.map(v=>v[2])).size===e.versions.length&&e.versions.at(-1)[2]===r.shortcut[1]
  }
  function chapter(e){
    return e&&Object.keys(e).every(key=>['name','url','seconds','other'].includes(key))&&
@@ -93,6 +109,7 @@ export function validateLibrary(rows){
       !text(r.id)||!/^item-[a-z0-9-]{1,65}$/.test(r.id)||byId.has(r.id)||ids.has(r.id)||
       !leaves.some(x=>x.id===r.directory)||![r.title,r.author,r.group,r.summary].every(text)||
       !Array.isArray(r.tags)||!r.tags.every(text)||!validUrl(r.url,r.directory)||urls.has(r.url)||
+      ('edition' in r&&!edition(r))||
       ('notice' in r&&!text(r.notice))||
       ('notes' in r&&(!Array.isArray(r.notes)||!r.notes.every(pair)))||
       ('images' in r&&(!Array.isArray(r.images)||!r.images.length||

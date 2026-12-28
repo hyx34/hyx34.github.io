@@ -32,7 +32,7 @@ class RuleTests(unittest.TestCase):
         live=(2027,(4,),142)
         self.assertEqual(verdict([]),"incomplete")
         self.assertEqual(verdict([(2027,(3,),123)]),"incomplete")
-        self.assertEqual(verdict([live,(2026,(6,),10)]),"current")
+        self.assertEqual(verdict([live,(2026,(6,),86)]),"current")
         self.assertEqual(verdict([live,(2027,(10,),99)]),"review")
         self.assertEqual(verdict([live,(2026,(7,),111)]),"review")
         self.assertEqual(verdict([live,(2027,(4,),1000)]),"review")

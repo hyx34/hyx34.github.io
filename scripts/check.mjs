@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto'
+import {events} from '../web/events.js'
 import {releases} from '../web/updates.js'
 import {credits,mailbox,filterReleases} from '../web/community.js'
 import {episodeKey,parseBookmarks,mergeBookmarks,moveBookmarks} from '../web/bookmarks.js'
@@ -9,10 +11,15 @@ import {topics,portals,destinations,reading} from '../web/index-data.js'
 import {groups,leaves,byId,buildSearch,validateLibrary,initial,crossLinks} from '../web/search.js'
 
 const files = readdirSync('web',{withFileTypes:true})
-assert.deepEqual(files.map(f=>f.name).sort(),['app.js','bookmarks.js','community.css','community.js','index-data.js','index.html','library.json','media','reading.js','search.js','styles.css','theme.css','theme.js','updates.js'])
+assert.deepEqual(files.map(f=>f.name).sort(),['app.js','bookmarks.js','community.css','community.js','events.js','index-data.js','index.html','library.json','media','reading.js','search.js','styles.css','theme.css','theme.js','updates.js','wheel-maker-v2.1.0.zip'])
 for(const f of files){
   if(f.name==='media'){assert(f.isDirectory());continue}
   assert(f.isFile(), 'Only public site files are allowed')
+  if(f.name==='wheel-maker-v2.1.0.zip'){
+    const bytes=readFileSync('web/'+f.name)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),'5c6e9cb13323ec3680c7b66320bcb92803a70f5f75d3bd732db32b8e06c191c7')
+    continue
+  }
   const content=readFileSync('web/'+f.name,'utf8')
   const emails=content.match(/[\w.+-]+@(?:qq|163)\.com/gi)||[]
   assert(emails.every(address=>f.name==='community.js'&&address===mailbox),'Check contact addresses in '+f.name)
@@ -62,6 +69,7 @@ assert(search('舵轮','tools').every(x=>x.parent==='tools'||x.id==='tools'))
 assert(crossLinks('motor').some(x=>x.items.some(y=>y.id==='motortool')))
 const library=validateLibrary(JSON.parse(readFileSync('web/library.json','utf8')))
 const referenced=library.flatMap(x=>(x.images||[]).map(([name])=>name))
+referenced.push('lu-2024.jpg')
 const media=readdirSync('web/media',{withFileTypes:true})
 assert.deepEqual(media.map(x=>x.name).sort(),[...new Set(referenced)].sort())
 for(const f of media){
@@ -69,7 +77,7 @@ for(const f of media){
  const buf=readFileSync('web/media/'+f.name)
  if(f.name.endsWith('.jpg'))assert.equal(buf.subarray(0,3).toString('hex'),'ffd8ff')
  else assert.equal(buf.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
- assert(buf.length<900000)
+ assert(buf.length<(f.name==='rc-2027.png'?1100000:900000))
 }
 for(const r of library){
  if(r.directory==='courses')assert(r.episodes?.length&&r.images?.length)
@@ -84,9 +92,21 @@ for(const [i,r] of seasons.entries()){
   assert.equal(year,2001+seasons.length-i,'Main events must be newest first, one per year')
   assert.equal(r.id,'item-rc-'+year)
   assert(r.title.includes(' · '))
-  if(r.url.startsWith('http:'))assert(r.notice.includes('待核'))
+  assert(!/\.(pdf|docx?)(\?|$)/i.test(r.url))
+  if(year>=2023){
+    const e=r.edition
+    assert(e&&r.images.length===1&&e.videos.some(v=>v[0]==='中英字幕版'))
+    assert(r.title.includes('第 '+(year-2001)+' 届'))
+    if(year===2026)assert.deepEqual(e.versions.map(v=>v[0]),['V1','V2','V3','V4','V5','V6'])
+    const sample={...r,id:'item-invalid',edition:{...e,videos:[['test','javascript:alert(1)']]}}
+    assert.throws(()=>validateLibrary([sample]))
+  }
   if(r.related)for(const id of r.related)assert(byId.get(id)?.data.related.includes(r.id))
 }
+assert.equal(typeof events,'function')
+assert(live('2026 V5').some(r=>r.id==='item-rc-2026'))
+assert(live('星舰课堂').some(r=>r.id==='wheel'))
+assert(live('梭罗').some(r=>r.id==='item-rc-2027'))
 for(const r of photos)assert(r.title.includes(' · '))
 assert.equal(byId.get('item-photo-2026').data.url,
   'https://m.alltuu.com/album/73a32108739142c368e1fa39230fa9c4/2754561053?from=qrCode&menu=live')

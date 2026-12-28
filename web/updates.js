@@ -1,6 +1,17 @@
 // Newest release first. Each row is [what changed, reader-facing detail, optional destination].
 export const releases = [
   {
+    id:'season-guide', date:'2026-12-28', title:'按赛季看 ROBOCON，下载 Wheel Maker 离线版',
+    changes:[
+      ['赛事入门','从全国大学生机器人大赛认识 ROBOCON 和 RoboMaster，读陆老师给参赛队员的题词。','race'],
+      ['五届专题','2023 至 2027 年各有独立入口。按年份切换，查国际赛主办地、国内规则和获奖结果。','robocon'],
+      ['逐版公告','武林探秘 V1 到 V6 均可直达原公告，补上 V5、V6 详情地址。','item-rc-2026'],
+      ['规则答疑','女娲补天收录 V0 至 V4 和组委会问答站。国内赛和国际赛分开查。','item-rc-2027'],
+      ['比赛影像','加入风雅荷中英字幕合集和 CURC-RCer 主页。赛区决赛、全国决赛和国际赛回放分别标明。','item-rc-2025'],
+      ['底盘实验室','提供 Wheel Maker V2.1.0 离线包、诺丁汉大学联队原帖与 MATLAB 工程、星舰课堂原视频。','wheel']
+    ]
+  },
+  {
     id:'rc-seasons', date:'2026-12-27', title:'ROBOCON 历届赛题和赛场照片可以对照着看了',
     changes:[
       ['主赛入口','从主赛页直达规则和相册，保留原有的机械开源图鉴。','robocon'],

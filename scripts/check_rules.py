@@ -26,7 +26,7 @@ ALBUM = "https://m.alltuu.com/album/73a32108739142c368e1fa39230fa9c4"
 # Topic and edition, never the publication year (September is usually the next season).
 SEASONS = {2027: ("女娲补天", "二十六"), 2026: ("武林探秘", "二十五")}
 EXPECTED = {2027: (4,), 2026: (6,)}
-APPROVED = {2027: 142}
+APPROVED = {2027: 142, 2026: 86}
 FILE = "https://download.s21i.faiusr.com/30049936/0/1/"
 V4 = FILE + "ABUIABA9GAAg4uuc2QYorIuL5QQ.pdf"
 DIGEST = "71100b8f1ecfca9637c5eac65405ede236e296569f75af03004a546f08ba6247"
@@ -211,12 +211,14 @@ def check_baseline():
     if max(int(k.split("-")[-1]) for k in rules) != max(SEASONS):
         raise ValueError("新增赛季后请同步更新核对基准")
     for year, version in EXPECTED.items():
-        name = rules[f"item-rc-{year}"]["title"]
-        if SEASONS[year][0] not in name or not name.endswith(" · V" + ".".join(map(str,version))):
+        rule = rules[f"item-rc-{year}"]
+        latest = rule["edition"]["versions"][-1]
+        if SEASONS[year][0] not in rule["title"] or latest[0] != "V" + ".".join(map(str, version)):
             raise ValueError("站内版本与核对基准不符")
-    main_rule = rules[f"item-rc-{max(EXPECTED)}"]
-    if main_rule["url"].split("?")[0] != V4 or main_rule["shortcut"][1] != SITE + "/sys-nd/142.html":
-        raise ValueError("请同步核对新公告、附件与摘要值")
+        page_url = urlsplit(latest[2])
+        if (page_url.scheme != "https" or page_url.netloc not in HOSTS or
+                page_url.path != f"/sys-nd/{APPROVED[year]}.html" or rule["shortcut"][1] != latest[2]):
+            raise ValueError("请同步核对公告编号、原始页面与版本")
 
 
 def main():
@@ -257,9 +259,6 @@ def main():
             if private or (version == EXPECTED[year] and APPROVED.get(year) == article):
                 print(year, "V"+".".join(map(str,version)) if version else "版本待核",
                       SITE+"/sys-nd/%s.html" % article if article else "仅题名")
-                if year == 2026 and version==(6,):
-                    for url in sorted(entries[(year,version,article)]):
-                        print("2026 V6 PDF",url)
     if albums - {ALBUM}:
         state = "review"
         if private:

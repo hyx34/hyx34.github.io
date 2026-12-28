@@ -1,5 +1,5 @@
-import {releases} from './updates.js?v=20261227a'
-import {normalized} from './search.js?v=20261227a'
+import {releases} from './updates.js?v=20261228a'
+import {normalized} from './search.js?v=20261228a'
 
 export const mailbox='3381146517@qq.com'
 

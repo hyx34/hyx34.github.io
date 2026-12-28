@@ -1,8 +1,9 @@
-import {community,mailbox} from './community.js?v=20261227a'
-import {createBookmarks,episodeKey} from './bookmarks.js?v=20261227a'
-import {reader} from './reading.js?v=20261227a'
-import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261227a'
-import {personal,topics,portals,destinations} from './index-data.js?v=20261227a'
+import {events} from './events.js?v=20261228a'
+import {community,mailbox} from './community.js?v=20261228a'
+import {createBookmarks,episodeKey} from './bookmarks.js?v=20261228a'
+import {reader} from './reading.js?v=20261228a'
+import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261228a'
+import {personal,topics,portals,destinations} from './index-data.js?v=20261228a'
 const $=s=>document.querySelector(s)
 const $$=s=>Array.from(document.querySelectorAll(s))
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
@@ -175,7 +176,8 @@ function entryList(rows,context=true){
  }).join('')+'</div>'
 }
 const sectionTitle=(name,extra='')=>'<div class="section-title"><h2>'+name+'</h2>'+extra+'</div>'
-const read=reader({esc,icon,link,ext,itemLink,saveButton,episodeKey,sectionTitle,entryList})
+const eventPages=events({esc,ext,icon,sectionTitle,saveButton})
+const read=reader({eventPages,esc,icon,link,ext,itemLink,saveButton,episodeKey,sectionTitle,entryList})
 function related(id){
  const sets=crossLinks(id)
  if(!sets.length)return ''
@@ -185,17 +187,27 @@ function related(id){
 function detail(row){
  const entries=[...byId.values()].filter(r=>r.kind==='entry'&&r.parent===row.id)
  if(row.kind==='entry'){
-   content.innerHTML=read.article(row)
+   content.innerHTML=row.data.edition?eventPages.page(row):read.article(row)
    return
  }
  const sources=Object.hasOwn(portals,row.id)?portals[row.id]:[]
  const more=read.relevant(row.id)
  let html=''
  if(row.children){
+   if(row.id==='race')html=eventPages.overview()
+   if(row.id==='tools'||row.id==='work')html='<div class="story-links"><a href="#/wheel">Wheel Maker 底盘实验室 · V2.1.0 离线版'+icon('next')+'</a></div>'
    if(row.id==='learn')html='<div class="lanes"><a href="#/thinking"><strong>工程思维与成长</strong><span>入队、协作、职业选择与学习计划</span></a><a href="#/courses"><strong>机械教学</strong><span>跟着高校战队建模、选型和设计机构</span></a></div>'
    html+=sectionTitle('子目录','<span>'+row.children.length+' 项</span>')+entryList(row.children,false)
  }else if(row.id==='robocon'){
-   html=read.raceHome()
+   html=eventPages.robocon()
+ }else if(row.id==='robomaster'){
+   html=eventPages.robomaster()
+ }else if(row.id==='wheel'){
+   html=eventPages.wheel()
+ }else if(row.id==='programs'){
+   html='<div class="lanes"><a href="#/wheel"><strong>Wheel Maker 底盘实验室</strong><span>V2.1.0 · 四种底盘的初步选型与工况对比 · 离线版</span></a></div>'
+ }else if(row.id==='global'){
+   html='<p class="evt-note">在各届专题查看 ABU 亚太赛东道主、国际赛视频和赛果。国内比赛的规则单独列出。</p><div class="story-links"><a href="#/robocon">按年份看专题</a><a href="#/rules">历届赛题与规则</a></div>'
  }else if(row.id==='about'){
    html=info.about()
  }else if(row.id==='thanks'){
@@ -477,7 +489,7 @@ window.addEventListener('storage',e=>{
 async function boot(){
  let library=[]
  try{
-  const r=await fetch('./library.json?v=20261227a',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+  const r=await fetch('./library.json?v=20261228a',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
   if(!r.ok)throw Error('Failed to load')
   library=validateLibrary(await r.json())
  }catch{warning='资料列表暂时无法加载，目录仍可使用。'}

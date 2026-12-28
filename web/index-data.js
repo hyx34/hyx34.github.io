@@ -17,13 +17,13 @@ export const sections=[
     ['fluid','气动与液压','气缸 电磁阀 气路 气泵'],
     ['fabrication','加工与装配','公差 配合 加工工艺 数控 铣削 材料 CNC 3D打印 钣金']
   ]],
-  ['race','竞赛开源','cup','比赛 大学生机器人 赛事 开源 档案',[
-    ['robocon','ROBOCON 主赛','rc 主赛 r1 r2 br tr 双车 武林探秘 图纸 机械 整车 电控 开源 档案'],
+  ['race','竞赛开源','cup','比赛 大学生机器人 赛事 竞赛总览 开源 档案 中国青年工程师的摇篮 CURC 陆老师 题词',[
+    ['robocon','ROBOCON 主赛','rc 主赛 r1 r2 br tr 双车 图纸 机械 整车 电控 开源 档案 亚太赛 CURC ABU 规则问答 风雅荷 CURC-RCer B站 陆老师'],
     ['rules','历届赛题与规则','rc robocon 主赛 赛题合集 规则 历届 真题 主题 赛规 版本 下载'],
     ['photos','图片直播与赛场图集','rc robocon 图片直播合集 图库 赛场 照片 车图 特写 相册'],
     ['special','ROBOCON 专项赛','rc 狗赛 四足 机器马术 轮足'],
     ['global','国际赛事','abu robocon 国际赛 海外'],
-    ['robomaster','RoboMaster','rm 机甲大师 步兵 工程车 英雄 哨兵 论坛 华南虎'],
+    ['robomaster','RoboMaster','rm 大疆 DJI RMUC 机甲大师 步兵 工程车 英雄 哨兵 论坛 华南虎'],
     ['teams','高校战队','学校 大学 队伍 车队']
   ]],
   ['parts','选型与参数','tune','零部件 选型台 参数库 选型库',[
@@ -36,7 +36,7 @@ export const sections=[
     ['materials','材料参数','材料库 强度 铝合金 钢 密度 齿轮材料']
   ]],
   ['tools','设计工具','tool','计算工具 软件 工具箱',[
-    ['wheel','底盘计算','wheel maker wheel_maker 麦轮 全向轮 舵轮 四舵轮 麦克纳姆 运动学'],
+    ['wheel','Wheel Maker 底盘实验室','底盘计算 底盘初步计算 选型工具 离线版 下载 俣琦 诺丁汉大学联队 星舰课堂 可爱王一鸣 wheel maker wheel_maker 麦轮 全向轮 舵轮 四舵轮 麦克纳姆 运动学'],
     ['motortool','电机计算','电机选型 转速 扭矩 功率 负载 motor'],
     ['geartool','齿轮齿条计算','齿轮计算 齿数 模数 齿条 传动比'],
     ['belttool','同步带计算','带长 中心距 带轮 张紧 同步带选型'],
@@ -79,7 +79,6 @@ export const destinations=[
   ['github','GitHub','https://github.com/search','q']
 ]
 export const portals={
-  robocon:[['RC 开源图鉴','https://hyx34.github.io/robocon-archive/?track=主赛&type=机械']],
   special:[['RC 专项赛索引','https://hyx34.github.io/robocon-archive/?track=专项']],
   global:[['RC 国际赛索引','https://hyx34.github.io/robocon-archive/?track=国际']],
   teams:[['RC 高校战队索引','https://hyx34.github.io/robocon-archive/?page=teams']],

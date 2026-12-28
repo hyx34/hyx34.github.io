@@ -1,4 +1,4 @@
-import {normalized,order} from './search.js?v=20261227a'
+import {normalized,order} from './search.js?v=20261228a'
 
 const storeKey='pfwiki.bookmarks.v1'
 const oldKey='pfwiki.saved'
