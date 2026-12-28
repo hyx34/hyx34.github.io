@@ -17,8 +17,9 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://robocon.org.cn"
-FEEDS = [
-    "/h-col-104.html", "/sys-nr/?g=3", "/sys-nr/?g=3&m3page=2",
+CURRENT_FEEDS = ["/h-col-104.html", "/sys-nr/?g=3", "/"]
+FEEDS = CURRENT_FEEDS + [
+    "/sys-nr/?g=3&m3page=2",
     "/sys-nr/?g=1", "/sys-nr/?m3page=3",
 ]
 HOSTS = {"robocon.org.cn", "www.robocon.org.cn"}
@@ -29,6 +30,7 @@ EXPECTED = {2027: (4,), 2026: (6,)}
 APPROVED = {2027: 142, 2026: 86}
 FILE = "https://download.s21i.faiusr.com/30049936/0/1/"
 V4 = FILE + "ABUIABA9GAAg4uuc2QYorIuL5QQ.pdf"
+PREVIEW = V4.replace("download.s21i.faiusr.com/30049936/0/", "30049936.s21i.faiusr.com/61/")
 DIGEST = "71100b8f1ecfca9637c5eac65405ede236e296569f75af03004a546f08ba6247"
 
 
@@ -137,7 +139,7 @@ def fetch(url, pdf=False):
     headers = {"User-Agent":"PathFinder-Wiki/1.0 (+https://hyx34.github.io/)", "Accept-Language":"zh-CN"}
     with urlopen(Request(url, headers=headers), timeout=14) as response:
         final = urlsplit(response.url)
-        if final.scheme != "https" or final.netloc not in ({"download.s21i.faiusr.com"} if pdf else HOSTS):
+        if final.scheme != "https" or final.netloc not in ({"download.s21i.faiusr.com", "30049936.s21i.faiusr.com"} if pdf else HOSTS):
             raise ValueError("unexpected redirect")
         limit = 32_000_000 if pdf else 3_000_000
         data = response.read(limit + 1)
@@ -215,10 +217,14 @@ def check_baseline():
         latest = rule["edition"]["versions"][-1]
         if SEASONS[year][0] not in rule["title"] or latest[0] != "V" + ".".join(map(str, version)):
             raise ValueError("站内版本与核对基准不符")
+        if year == 2027 and (latest[3].get("download", "").split("?")[0] != V4 or
+                             latest[3].get("preview") != PREVIEW):
+            raise ValueError("请同步核对 2027 规则的下载地址、预览地址与附件摘要")
         page_url = urlsplit(latest[2])
         if (page_url.scheme != "https" or page_url.netloc not in HOSTS or
                 page_url.path != f"/sys-nd/{APPROVED[year]}.html" or rule["shortcut"][1] != latest[2]):
             raise ValueError("请同步核对公告编号、原始页面与版本")
+    return rules["item-rc-2027"]["edition"]["versions"][-1][3]["download"]
 
 
 def main():
@@ -227,7 +233,7 @@ def main():
     source.add_argument("--html", type=Path, nargs="+", help="用已保存的组委会公告列表离线检查")
     source.add_argument("--text", type=Path, nargs="+", help="离线检查公告文本，每条标题一行，UTF-8")
     args = cli.parse_args()
-    check_baseline()
+    download_url = check_baseline()
     private = not os.environ.get("GITHUB_ACTIONS")
     entries, albums = {}, set()
     if args.text:
@@ -238,7 +244,7 @@ def main():
         with ThreadPoolExecutor(3) as pool:
             pages = list(pool.map(page, FEEDS))
         # Do not assume an empty response, interstitial or a stale page means no update.
-        if not private and not any(y == max(SEASONS) for p in pages[:2] for y, _, _ in p.entries):
+        if not private and not any(y == max(SEASONS) for p in pages[:len(CURRENT_FEEDS)] for y, _, _ in p.entries):
             pages.insert(0, browser_index())
     for result in pages:
         for key, values in result.entries.items():
@@ -264,18 +270,20 @@ def main():
         if private:
             print("新增相册待核", *sorted(albums-{ALBUM}))
     if not (args.html or args.text):
-        try:
-            digest = fetch(V4, True)
+        for kind, link in (("下载", download_url), ("预览", PREVIEW)):
+            try:
+                digest = fetch(link, True)
+            except (OSError, ValueError):
+                print(f"2027 V4 的{kind}入口未能读取 PDF。")
+                if state != "review":
+                    state = "incomplete"
+                continue
             if digest != DIGEST:
-                print("已收录 PDF 内容有变化，保留原记录并复核。")
+                print(f"2027 V4 的{kind}文件有变化，需复核。")
                 state = "review"
             else:
-                print("已收录 2027 V4 PDF 与核验时相同。")
-        except (OSError, ValueError):
-            print("已收录附件未能读取。")
-            if state != "review":
-                state = "incomplete"
-        if not any(y == max(SEASONS) for p in pages[:2] for y, _, _ in p.entries):
+                print(f"2027 V4 {kind}文件校验一致。")
+        if not any(y == max(SEASONS) for p in pages[:len(CURRENT_FEEDS)] for y, _, _ in p.entries):
             print("官网最新列表未能核验。")
             if state != "review":
                 state = "incomplete"

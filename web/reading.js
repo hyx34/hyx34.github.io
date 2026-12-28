@@ -1,10 +1,10 @@
 import {reading} from './index-data.js?v=20261228a'
-import {byId,normalized} from './search.js?v=20261228a'
+import {byId,normalized} from './search.js?v=20261229a'
 
 export function reader({eventPages,esc,icon,link,ext,itemLink,saveButton,episodeKey,sectionTitle,entryList}){
  const notice='<p class="reading-note">这些课程和文章都是我的个人推荐，不分先后。同一系列沿用原作者的目录顺序。</p>'
  const noticeFor=id=>id==='rules'
-   ?'<p class="reading-note">按国内主赛年份倒序排列。近五届点击赛季专题，查看各版公告、规则视频和比赛成绩。往届以组委会原站为准。参赛请复核组委会最新公告与答疑。部分旧站页面仅提供 HTTP。</p>'
+   ?'<p class="reading-note">按国内主赛年份倒序排列。近五届可进赛季专题查每次修订。原站打不开时，点 PDF 或 DOC 直接取官方文件。获奖名单单独标注，规则和成绩分开查。请以组委会最新公告与答疑为准，部分旧站仅支持 HTTP。</p>'
    :id==='photos'
    ?'<p class="reading-note">图片直播和赛后精选分开收录。本站仅提供原相册入口，照片归原作者及各自权利人所有。旧站图集使用 HTTP，部分浏览器可能限制访问。</p>'
    :id==='making'
@@ -14,7 +14,8 @@ export function reader({eventPages,esc,icon,link,ext,itemLink,saveButton,episode
  const openLabel=d=>d.directory==='photos'?(d.url.includes('m.alltuu.com')?'进入直播相册':'打开图集'):
    d.directory==='rules'?'赛题页':d.episodes?'看首段':d.url.endsWith('.pdf')?'打开 PDF':d.url.includes('feishu.cn')?'在飞书打开':
        d.url.includes('zhihu.com')?'前往知乎':d.directory==='articles'?'阅读原文':'访问原站'
- const direct=d=>ext(d.url,openLabel(d))+(d.shortcut?ext(d.shortcut[1],d.shortcut[0]):'')
+ const direct=d=>ext(d.url,openLabel(d))+(d.shortcut?ext(d.shortcut[1],d.shortcut[0]):'')+
+   (d.downloads||[]).map(([title,url])=>ext(url,title)).join('')
  const target=d=>d.episodes?'video':d.images?.[0]?.[0].includes('logo')?'logo':'pdf'
  function picture(d,thumb=false){
    const [file,label]=d.images[0]

@@ -98,11 +98,33 @@ for(const [i,r] of seasons.entries()){
     assert(e&&r.images.length===1&&e.videos.some(v=>v[0]==='中英字幕版'))
     assert(r.title.includes('第 '+(year-2001)+' 届'))
     if(year===2026)assert.deepEqual(e.versions.map(v=>v[0]),['V1','V2','V3','V4','V5','V6'])
+    for(const [version,,source,file] of e.versions){
+      assert.match(source,/\/sys-nd\/\d+\.html$/)
+      if(file.share){
+        assert.equal(year,2023)
+        continue
+      }
+      assert(file.download && file.preview && file.pages>0)
+      const name=new URL(file.download).searchParams.get('f')
+      if(name&&year>=2025)assert(name.replace('V.','V').includes(version),version+' filename mismatch')
+      if(year===2027&&version==='V4'){
+        assert.equal(file.pages,34)
+        assert.match(file.preview,/\/ABUIABA9GAAg4uuc2QYorIuL5QQ\.pdf$/)
+      }
+    }
     const sample={...r,id:'item-invalid',edition:{...e,videos:[['test','javascript:alert(1)']]}}
     assert.throws(()=>validateLibrary([sample]))
   }
+  const files=r.downloads||r.edition?.awards||[]
+  if(year<2027)assert(files.some(([t])=>t==='获奖名单 PDF'))
+  if(year<2023&&![2002,2005,2011].includes(year))assert(files.some(([t])=>/^规则 (PDF|DOC)$/.test(t)))
   if(r.related)for(const id of r.related)assert(byId.get(id)?.data.related.includes(r.id))
 }
+const broken=structuredClone(seasons[0])
+broken.id='item-mismatched'
+broken.edition.versions[0][3].preview=broken.edition.versions[1][3].preview
+assert.throws(()=>validateLibrary([broken]))
+assert.throws(()=>validateLibrary([{...row,downloads:[['规则 PDF','https://example.org/unknown.pdf']]}]))
 assert.equal(typeof events,'function')
 assert(live('2026 V5').some(r=>r.id==='item-rc-2026'))
 assert(live('星舰课堂').some(r=>r.id==='wheel'))

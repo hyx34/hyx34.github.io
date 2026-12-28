@@ -13,7 +13,22 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(classify("第二十六届女娲补天竞技赛规则 V.10.1"),(2027,(10,1)))
 
     def test_baseline(self):
-        check_baseline()
+        self.assertIn("ABUIABA9GAAg4uuc2QYorIuL5QQ.pdf", check_baseline())
+
+    def test_both_file_routes(self):
+        import check_rules as checker
+        from contextlib import redirect_stdout
+        import io
+        title = "第二十六届女娲补天竞技赛规则V4"
+        valid = Index().parse_lines([title])
+        with patch("sys.argv", ["check_rules.py"]), patch("check_rules.page", return_value=valid), \
+                patch("check_rules.fetch") as get, redirect_stdout(io.StringIO()):
+            for outcome, status in [([checker.DIGEST]*2, 0), ([OSError(),checker.DIGEST], 3),
+                                    ([checker.DIGEST,"changed"], 2)]:
+                get.reset_mock()
+                get.side_effect = outcome
+                self.assertEqual(checker.main(), status)
+                self.assertEqual([c.args[0] for c in get.call_args_list], [check_baseline(), checker.PREVIEW])
 
     def test_copied_notices(self):
         name = "第二十六届全国大学生机器人大赛女娲补天竞技赛规则"

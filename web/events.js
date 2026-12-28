@@ -1,5 +1,5 @@
-import {byId} from './search.js?v=20261228a'
-import {mailbox} from './community.js?v=20261228b'
+import {byId} from './search.js?v=20261229a'
+import {mailbox} from './community.js?v=20261229a'
 
 export function events({esc,ext,icon,sectionTitle,saveButton}){
  const curc='https://www.curc.cn/'
@@ -45,18 +45,30 @@ export function events({esc,ext,icon,sectionTitle,saveButton}){
  }
  function seasonCard(r){
    const d=r.data,e=d.edition
-   return `<article class="season evt-row" data-season="${r.id}"><div><h3><a href="#/${r.id}">${esc(label(r))}</a><span>第 ${Number(year(r))-2001} 届</span></h3><p>国际赛出题与主办地 · ${esc(e.host)}</p><div class="story-links">${inside(r.id,'赛季专题')}${ext(d.shortcut[1],d.shortcut[0])}${ext(e.videos[0][1],'规则视频')}${d.related?inside(d.related[0],'同届照片'):''}</div></div>${picture(r)}${saveButton(r)}</article>`
+   const [version,,,file]=e.versions.at(-1)
+   const pdf=file.download?ext(file.download,version.startsWith('V')?'下载 '+version+' PDF':'下载规则 PDF'):''
+   return `<article class="season evt-row" data-season="${r.id}"><div><h3><a href="#/${r.id}">${esc(label(r))}</a><span>第 ${Number(year(r))-2001} 届</span></h3><p>国际赛出题与主办地 · ${esc(e.host)}</p><div class="story-links">${inside(r.id,'赛季专题')}${pdf}${ext(d.shortcut[1],d.shortcut[0])}${ext(e.videos[0][1],'规则视频')}${d.related?inside(d.related[0],'同届照片'):''}</div></div>${picture(r)}${saveButton(r)}</article>`
  }
  function page(r){
    const d=r.data,e=d.edition
+   const [latest,,,currentFile]=e.versions.at(-1)
+   const latestLinks=currentFile.download?[[latest.startsWith('V')?'下载 '+latest+' PDF':'下载规则 PDF',currentFile.download]]:[]
    const blocks=['国内规则','规则视频','比赛影像','获奖与排名']
    const photo=d.related?.[0]&&byId.get(d.related[0])
    const section=(i,body)=>`<section class="evt-block" tabindex="-1" id="shelf-${i}">${sectionTitle(blocks[i])}${body}</section>`
-   const dates=[...e.versions].reverse().map(([name,date,url],i)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}"><b>${esc(name)}</b><time datetime="${date}">${date}</time><span>${i===0?'本页最新':'原公告'}${icon('outside')}</span></a>`).join('')
+   const dates=[...e.versions].reverse().map(([name,date,url,file],i)=>{
+     const actions=file.share?ext(file.share,'公告所附网盘'):
+       ext(file.preview,'在线预览')+ext(file.download,'下载 PDF')
+     return `<div class="evt-version" role="group" aria-label="${esc(name)}">
+       <div><b>${esc(name)}</b>${ext(url,'原公告')}</div>
+       <p><time datetime="${date}">${date}</time>${file.share?' · 百度网盘':' · '+file.pages+' 页'}${i===0?' · 本页最新':''}</p>
+       <div class="evt-actions">${actions}</div>
+     </div>`
+   }).join('')
    return seasonsNav(r.id)+
-     `<div class="evt-hero"><div><strong>国际赛出题与主办地 · ${esc(e.host)}</strong><p>${esc(d.summary)}</p>${outside([[year(r)==='2026'?'国内比赛通知':year(r)==='2027'?'国内赛事官网':'国内年度页',d.url],e.international])}</div>${picture(r)}</div>
+     `<div class="evt-hero"><div><strong>国际赛出题与主办地 · ${esc(e.host)}</strong><p>${esc(d.summary)}</p>${outside([[year(r)==='2026'?'国内比赛通知':year(r)==='2027'?'国内赛事官网':'国内年度页',d.url],e.international,...latestLinks])}</div>${picture(r)}</div>
      <nav class="jump" aria-label="赛季目录">${blocks.map((t,i)=>`<button type="button" data-jump="${i}">${t}</button>`).join('')}</nav>`+
-     section(0,`<p class="evt-note">${esc(d.notice)}${Number(year(r))<2026?' 旧站使用 HTTP，部分浏览器可能限制访问。':''}</p><div class="evt-versions">${dates}</div>${outside(e.guides)}`)+
+     section(0,`<p class="evt-note">${esc(d.notice)} 公告打不开时，可直接预览或下载组委会的 PDF。${Number(year(r))<2026?' 旧站使用 HTTP，部分浏览器可能限制访问。':''}</p><div class="evt-versions">${dates}</div>${outside(e.guides)}`)+
      section(1,'<p class="evt-note">风雅荷整理的 ABU 国际赛视频。先看动画理解场地与动作，再查国内版规则。</p>'+outside(e.videos))+
      section(2,(e.replays.length?outside(e.replays):'<p class="evt-note">本届赛事尚未举行，暂时没有比赛回放和图片直播。</p>')+
        (photo?`<div class="story-links">${inside(photo.id,photo.name)}${ext(photo.data.url,year(r)==='2026'?'直达直播相册':'打开赛场图集')}${saveButton(photo)}</div>`:'')+

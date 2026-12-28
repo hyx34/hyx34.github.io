@@ -1,8 +1,8 @@
-import {events} from './events.js?v=20261228b'
-import {community,mailbox} from './community.js?v=20261228b'
-import {createBookmarks,episodeKey} from './bookmarks.js?v=20261228a'
-import {reader} from './reading.js?v=20261228a'
-import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261228a'
+import {events} from './events.js?v=20261229a'
+import {community,mailbox} from './community.js?v=20261229a'
+import {createBookmarks,episodeKey} from './bookmarks.js?v=20261229a'
+import {reader} from './reading.js?v=20261229a'
+import {byId,groups,leaves,extra,initial,order,buildSearch,crossLinks,validateLibrary} from './search.js?v=20261229a'
 import {personal,topics,portals,destinations} from './index-data.js?v=20261228a'
 const $=s=>document.querySelector(s)
 const $$=s=>Array.from(document.querySelectorAll(s))
@@ -489,7 +489,7 @@ window.addEventListener('storage',e=>{
 async function boot(){
  let library=[]
  try{
-  const r=await fetch('./library.json?v=20261228a',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
+  const r=await fetch('./library.json?v=20261229a',{cache:'no-cache',signal:AbortSignal.timeout(8000)})
   if(!r.ok)throw Error('Failed to load')
   library=validateLibrary(await r.json())
  }catch{warning='资料列表暂时无法加载，目录仍可使用。'}

@@ -31,7 +31,9 @@ export function buildSearch(library=[]){
   const index=[]
   for(const data of library){
     const fields=[...data.tags,data.author,data.group,data.summary,...(data.notes||[]).flat(),...(data.images||[]).map(pair=>pair[1])]
+    for(const [label] of data.downloads||[])fields.push(label,'下载')
     if(data.edition){
+      fields.push('下载 PDF 原公告 在线预览')
       const e=data.edition
       fields.push(e.host,e.topic,e.international[0],...e.versions.flatMap(v=>v.slice(0,2)),e.domestic,e.world,...[...e.videos,...e.replays,...e.guides,...e.gallery,...e.results,...e.awards].map(v=>v[0]))
     }
@@ -73,7 +75,7 @@ export function crossLinks(id){
 export function validateLibrary(rows){
  if(!Array.isArray(rows))throw Error('Library must be an array')
  const ids=new Set(),urls=new Set()
- const fields='id directory title author summary group tags url public images episodes notes related notice shortcut edition'.split(' ')
+ const fields='id directory title author summary group tags url public images episodes notes related notice shortcut edition downloads'.split(' ')
  const text=x=>typeof x==='string'&&x.trim()!==''
  const pair=x=>Array.isArray(x)&&x.length===2&&x.every(text)
  function validUrl(value,directory){
@@ -87,6 +89,20 @@ export function validateLibrary(rows){
    return directory==='photos'&&((u.pathname==='/h-col-127.html'&&!u.search)||
      (u.pathname==='/sys-por/'&&/^\?_reqArgs=[a-z0-9_%]+$/i.test(u.search)))
  }
+ function attachment(s){
+   if(!validUrl(s,'rules'))return false
+   const {origin,pathname}=new URL(s)
+   return (origin==='https://download.s21i.faiusr.com'&&/^\/(30049936|27794517)\/0\/1\/ABUI[\w-]+\.(pdf|doc)$/.test(pathname))||
+     (origin==='https://robowiki.github.io'&&/^\/docs\/mechanical\/[a-z-]+\.pdf$/.test(pathname))
+ }
+ function versionFile(file){
+   if(!file||typeof file!=='object')return false
+   if(file.share)return Object.keys(file).length===1&&validUrl(file.share,'rules')&&
+     /^https:\/\/pan\.baidu\.com\/s\/[\w-]+\?pwd=[a-zA-Z0-9]{4}$/.test(file.share)
+   if(!attachment(file.download)||!Number.isSafeInteger(file.pages)||file.pages<=0||Object.keys(file).length!==3)return false
+   const parts=new URL(file.download).pathname.match(/^\/(\d+)\/0\/1\/(ABUI[\w-]+\.pdf)$/)
+   return !!parts&&file.preview==='https://'+parts[1]+'.s21i.faiusr.com/61/1/'+parts[2]
+ }
  function edition(r){
    const e=r.edition
    if(!e||r.directory!=='rules'||!r.images||!r.shortcut||
@@ -94,9 +110,10 @@ export function validateLibrary(rows){
       !Array.isArray(e.videos)||!e.videos.length||!Array.isArray(e.versions)||!e.versions.length||
       ![e.awards,e.replays,e.guides,e.gallery,e.results].every(Array.isArray))return false
    const source=s=>validUrl(s,'rules')&&!/\.(pdf|docx?)(\?|$)/i.test(s)
-   const all=[e.international,...e.videos,...e.replays,...e.awards,...e.guides,...e.gallery,...e.results]
+   const all=[e.international,...e.videos,...e.replays,...e.gallery,...e.results]
+   if(![...e.awards,...e.guides].every(v=>pair(v)&&(source(v[1])||attachment(v[1]))))return false
    return all.every(v=>pair(v)&&source(v[1]))&&
-     e.versions.every(v=>Array.isArray(v)&&v.length===3&&text(v[0])&&/^\d{4}-\d{2}-\d{2}$/.test(v[1])&&source(v[2]))&&
+     e.versions.every(v=>Array.isArray(v)&&v.length===4&&versionFile(v[3])&&text(v[0])&&/^\d{4}-\d{2}-\d{2}$/.test(v[1])&&source(v[2]))&&
      new Set(e.versions.map(v=>v[2])).size===e.versions.length&&e.versions.at(-1)[2]===r.shortcut[1]
  }
  function chapter(e){
@@ -109,6 +126,7 @@ export function validateLibrary(rows){
       !text(r.id)||!/^item-[a-z0-9-]{1,65}$/.test(r.id)||byId.has(r.id)||ids.has(r.id)||
       !leaves.some(x=>x.id===r.directory)||![r.title,r.author,r.group,r.summary].every(text)||
       !Array.isArray(r.tags)||!r.tags.every(text)||!validUrl(r.url,r.directory)||urls.has(r.url)||
+      ('downloads' in r&&(!Array.isArray(r.downloads)||!r.downloads.length||!r.downloads.every(v=>pair(v)&&attachment(v[1]))))||
       ('edition' in r&&!edition(r))||
       ('notice' in r&&!text(r.notice))||
       ('notes' in r&&(!Array.isArray(r.notes)||!r.notes.every(pair)))||

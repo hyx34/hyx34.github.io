@@ -535,6 +535,12 @@
         "transmission.png",
         "RoboWiki 收录 · 2020 年 · 40 页 · 第 1 页缩略图"
       ]
+    ],
+    "downloads": [
+      [
+        "直达 PDF",
+        "https://robowiki.github.io/docs/mechanical/mechanical-transmission.pdf"
+      ]
     ]
   },
   {
@@ -576,6 +582,12 @@
       [
         "design-logic.png",
         "RoboWiki 收录 · 2021 年 · 9 页 · 第 1 页缩略图"
+      ]
+    ],
+    "downloads": [
+      [
+        "直达 PDF",
+        "https://robowiki.github.io/docs/mechanical/structural-design-logic.pdf"
       ]
     ]
   },
@@ -619,6 +631,12 @@
         "lightweight.png",
         "RoboWiki 收录 · 2022 年 · 14 页 · 第 1 页缩略图"
       ]
+    ],
+    "downloads": [
+      [
+        "直达 PDF",
+        "https://robowiki.github.io/docs/mechanical/lightweight-design.pdf"
+      ]
     ]
   },
   {
@@ -641,7 +659,7 @@
       "item-lightweight",
       "item-ski-column"
     ],
-    "notice": "2026-12-26 核验 · 未登录时跳转到知乎验证页，未能核对作者文章目录。可在自己的浏览器中打开原址。"
+    "notice": "2026-12-29 核验 · 未登录时跳转到知乎验证页，未能核对作者文章目录。可在自己的浏览器中打开原址。"
   },
   {
     "id": "item-ski-column",
@@ -663,7 +681,7 @@
       "item-design-logic",
       "item-lightweight"
     ],
-    "notice": "2026-12-26 核验 · 未登录访问知乎返回 403，未能核对原页题名与正文。可在自己的浏览器中打开原址。"
+    "notice": "2026-12-29 核验 · 未登录访问知乎返回 403，未能核对原页题名与正文。可在自己的浏览器中打开原址。"
   },
   {
     "id": "item-nottingham",
@@ -1086,7 +1104,7 @@
       "item-lain-plan",
       "item-loco"
     ],
-    "notice": "2026-12-26 核验 · 未登录访问原文返回 403。题名、年份与原文链接据 LocoWiki 试读版引言核对，未核读知乎正文。"
+    "notice": "2026-12-29 核验 · 未登录访问原文返回 403。题名、年份与原文链接据 LocoWiki 试读版引言核对，未核读知乎正文。"
   },
   {
     "id": "item-lumi",
@@ -1544,6 +1562,12 @@
         "gy-archive.png",
         "RoboWiki 收录 · 2025 年 12 月 · 9 页 · 第 1 页缩略图"
       ]
+    ],
+    "downloads": [
+      [
+        "直达 PDF",
+        "https://robowiki.github.io/docs/mechanical/machining-guide.pdf"
+      ]
     ]
   },
   {
@@ -1608,27 +1632,52 @@
         [
           "V0",
           "2026-08-28",
-          "https://www.robocon.org.cn/sys-nd/130.html"
+          "https://www.robocon.org.cn/sys-nd/130.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg1NPD1AYogIiIqgU.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAg1NPD1AYogIiIqgU.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V0.pdf&v=1787881940",
+            "pages": 21
+          }
         ],
         [
           "V1",
           "2026-09-22",
-          "https://www.robocon.org.cn/sys-nd/131.html"
+          "https://www.robocon.org.cn/sys-nd/131.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg3fPJ1QYo8OjC5Ac.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAg3fPJ1QYo8OjC5Ac.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V1.pdf&v=1790081501",
+            "pages": 26
+          }
         ],
         [
           "V2",
           "2026-10-20",
-          "https://www.robocon.org.cn/sys-nd/133.html"
+          "https://www.robocon.org.cn/sys-nd/133.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg2IPY1gYowMGB8wM.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAg2IPY1gYowMGB8wM.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V2.pdf&v=1792410072",
+            "pages": 29
+          }
         ],
         [
           "V3",
           "2026-11-05",
-          "https://www.robocon.org.cn/sys-nd/136.html"
+          "https://www.robocon.org.cn/sys-nd/136.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgtu2v1wYosrucuAE.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgtu2v1wYosrucuAE.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V3.pdf&v=1793849014",
+            "pages": 33
+          }
         ],
         [
           "V4",
           "2026-12-23",
-          "https://www.robocon.org.cn/sys-nd/142.html"
+          "https://www.robocon.org.cn/sys-nd/142.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg4uuc2QYorIuL5QQ.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAg4uuc2QYorIuL5QQ.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%A5%B3%E5%A8%B2%E8%A1%A5%E5%A4%A9%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V4.pdf&v=1797731811",
+            "pages": 34
+          }
         ]
       ],
       "videos": [
@@ -1732,32 +1781,62 @@
         [
           "V1",
           "2025-09-09",
-          "https://www.robocon.org.cn/sys-nd/60.html"
+          "https://www.robocon.org.cn/sys-nd/60.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgv8eAxgYohL3f1AI.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgv8eAxgYohL3f1AI.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E6%AD%A6%E6%9E%97%E6%8E%A2%E7%A7%98%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V.1.pdf&v=1757422527",
+            "pages": 14
+          }
         ],
         [
           "V2",
           "2025-11-03",
-          "https://www.robocon.org.cn/sys-nd/67.html"
+          "https://www.robocon.org.cn/sys-nd/67.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgwImiyAYovrO-6wU.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgwImiyAYovrO-6wU.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E6%AD%A6%E6%9E%97%E6%8E%A2%E7%A7%98%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V.2.pdf&v=1762165952",
+            "pages": 21
+          }
         ],
         [
           "V3",
           "2026-01-08",
-          "https://www.robocon.org.cn/sys-nd/76.html"
+          "https://www.robocon.org.cn/sys-nd/76.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg_o-8ygYo9KfmlgY.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAg_o-8ygYo9KfmlgY.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E6%AD%A6%E6%9E%97%E6%8E%A2%E7%A7%98%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V3.pdf&v=1767835642",
+            "pages": 23
+          }
         ],
         [
           "V4",
           "2026-02-27",
-          "https://www.robocon.org.cn/sys-nd/78.html"
+          "https://www.robocon.org.cn/sys-nd/78.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAg2p6FzQYopqvMiQU.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAg2p6FzQYopqvMiQU.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E6%AD%A6%E6%9E%97%E6%8E%A2%E7%A7%98%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V4.pdf&v=1772179290",
+            "pages": 24
+          }
         ],
         [
           "V5",
           "2026-03-13",
-          "https://www.robocon.org.cn/sys-nd/81.html"
+          "https://www.robocon.org.cn/sys-nd/81.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgifrOzQYoj9bl4AQ.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgifrOzQYoj9bl4AQ.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E6%AD%A6%E6%9E%97%E6%8E%A2%E7%A7%98%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V5.pdf&v=1773387017",
+            "pages": 24
+          }
         ],
         [
           "V6",
           "2026-06-01",
-          "https://www.robocon.org.cn/sys-nd/86.html"
+          "https://www.robocon.org.cn/sys-nd/86.html",
+          {
+            "preview": "https://30049936.s21i.faiusr.com/61/1/ABUIABA9GAAgver_0AYoncj58AQ.pdf",
+            "download": "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgver_0AYoncj58AQ.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E6%AD%A6%E6%9E%97%E6%8E%A2%E7%A7%98%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V6.pdf&v=1780462909",
+            "pages": 24
+          }
         ]
       ],
       "videos": [
@@ -1793,6 +1872,10 @@
         [
           "评审类奖项（部分）",
           "https://robocon.org.cn/sys-nd/126.html"
+        ],
+        [
+          "获奖名单 PDF",
+          "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgh-a30wYowZnG2gI.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95%281%29.pdf&v=1785592583"
         ]
       ],
       "world": "香港大学夺冠，香港中文大学获亚军。",
@@ -1804,6 +1887,14 @@
         [
           "国内组委会官网",
           "https://www.robocon.org.cn/"
+        ],
+        [
+          "国内比赛通知 PDF",
+          "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgqf6I0QYo7-ypugI.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E6%AF%94%E8%B5%9B%E9%80%9A%E7%9F%A5+20260605.pdf&v=1780629289"
+        ],
+        [
+          "国际赛 FAQ PDF",
+          "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgwfaN0gYoo4bHjwQ.pdf?f=FAQ+20260624.pdf&v=1782807361"
         ]
       ],
       "gallery": [],
@@ -1876,22 +1967,42 @@
         [
           "V1",
           "2024-08-29",
-          "http://www.cnrobocon.net/sys-nd/1106.html"
+          "http://www.cnrobocon.net/sys-nd/1106.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAg4ce-tgYoraTqCA.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg4ce-tgYoraTqCA.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E9%A3%9E%E8%BA%AB%E4%B8%8A%E7%AF%AE%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V1.pdf&v=1724900321",
+            "pages": 11
+          }
         ],
         [
           "V2",
           "2024-09-27",
-          "http://www.cnrobocon.net/sys-nd/1109.html"
+          "http://www.cnrobocon.net/sys-nd/1109.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAg1ZHYtwYozKL96gc.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg1ZHYtwYozKL96gc.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E9%A3%9E%E8%BA%AB%E4%B8%8A%E7%AF%AE%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V2.pdf&v=1727400149",
+            "pages": 12
+          }
         ],
         [
           "V3",
           "2025-04-21",
-          "http://www.cnrobocon.net/sys-nd/1239.html"
+          "http://www.cnrobocon.net/sys-nd/1239.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAg_7OTwAYosty6twI.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg_7OTwAYosty6twI.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E9%A3%9E%E8%BA%AB%E4%B8%8A%E7%AF%AE%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V3.pdf&v=1745148411",
+            "pages": 16
+          }
         ],
         [
           "V4",
           "2025-02-17",
-          "http://www.cnrobocon.net/sys-nd/1201.html"
+          "http://www.cnrobocon.net/sys-nd/1201.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAgn8vLvQYo08q1uwE.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgn8vLvQYo08q1uwE.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E9%A3%9E%E8%BA%AB%E4%B8%8A%E7%AF%AE%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V4.pdf&v=1739777439",
+            "pages": 16
+          }
         ]
       ],
       "videos": [
@@ -1939,6 +2050,10 @@
         [
           "华中科大赛报",
           "https://news.hust.edu.cn/info/1004/56021.htm"
+        ],
+        [
+          "获奖名单 PDF",
+          "https://download.s21i.faiusr.com/30049936/0/1/ABUIABA9GAAgr4i2xQYouImvnwI.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.pdf&v=1756202031"
         ]
       ],
       "world": "冠军 · 日本　亚军 · 中国香港　并列季军 · 蒙古国二队、越南",
@@ -2030,22 +2145,42 @@
         [
           "V1",
           "2023-09-08",
-          "http://www.cnrobocon.net/sys-nd/589.html"
+          "http://www.cnrobocon.net/sys-nd/589.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAg0MXqpwYopJCbtQc.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg0MXqpwYopJCbtQc.pdf",
+            "pages": 10
+          }
         ],
         [
           "V2",
           "2023-09-28",
-          "http://www.cnrobocon.net/sys-nd/592.html"
+          "http://www.cnrobocon.net/sys-nd/592.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAgvLOIqgYonP_XUg.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgvLOIqgYonP_XUg.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%89%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E6%AF%94%E8%B5%9B%E8%A7%84%E5%88%99.pdf&v=1698830780",
+            "pages": 12
+          }
         ],
         [
           "V3",
           "2023-11-13",
-          "http://www.cnrobocon.net/sys-nd/669.html"
+          "http://www.cnrobocon.net/sys-nd/669.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAgrcXGqgYowteb2QQ.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgrcXGqgYowteb2QQ.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%89%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E9%A2%97%E7%B2%92%E5%BD%92%E4%BB%93%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V3.pdf&v=1699848877",
+            "pages": 13
+          }
         ],
         [
           "V4",
           "2024-02-21",
-          "http://www.cnrobocon.net/sys-nd/867.html"
+          "http://www.cnrobocon.net/sys-nd/867.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAgq-bUrgYovrHIywM.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgq-bUrgYovrHIywM.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%89%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E2%80%9C%E9%A2%97%E7%B2%92%E5%BD%92%E4%BB%93%E2%80%9D%E7%AB%9E%E6%8A%80%E8%B5%9B%E8%A7%84%E5%88%99V4.pdf&v=1708473131",
+            "pages": 13
+          }
         ]
       ],
       "videos": [
@@ -2073,6 +2208,10 @@
         [
           "赛题与获奖队伍",
           "http://www.cnrobocon.net/h-col-211.html"
+        ],
+        [
+          "获奖名单 PDF",
+          "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg_ZW4uwYoopD_pgU.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%89%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E8%8E%B7%E5%A5%96%E5%90%8D%E5%8D%95.pdf&v=1735265017"
         ]
       ],
       "world": "香港中文大学代表中国香港夺冠。",
@@ -2130,7 +2269,7 @@
       "12 月 27 日稿 公告",
       "http://www.cnrobocon.net/sys-nd/241.html"
     ],
-    "notice": "这一届以修订日期区分各稿。12 月 1 日稿在次日发布，两个日期都保留。",
+    "notice": "按修订日期区分各稿。前三稿沿用组委会在公告里分享的百度网盘，可能要求提取码或登录，文件内容未核实。12 月 1 日稿于次日发布。",
     "related": [
       "item-photo-2023"
     ],
@@ -2151,22 +2290,36 @@
         [
           "初版",
           "2022-09-02",
-          "http://www.cnrobocon.net/sys-nd/132.html"
+          "http://www.cnrobocon.net/sys-nd/132.html",
+          {
+            "share": "https://pan.baidu.com/s/1khAgIWiKcQfDbUb-x7eZmg?pwd=7f3m"
+          }
         ],
         [
           "10 月修订",
           "2022-10-08",
-          "http://www.cnrobocon.net/sys-nd/133.html"
+          "http://www.cnrobocon.net/sys-nd/133.html",
+          {
+            "share": "https://pan.baidu.com/s/1b8FIhpr9vY8MWFOYADzoug?pwd=bq4f"
+          }
         ],
         [
           "12 月 1 日稿",
           "2022-12-02",
-          "http://www.cnrobocon.net/sys-nd/127.html"
+          "http://www.cnrobocon.net/sys-nd/127.html",
+          {
+            "share": "https://pan.baidu.com/s/1hp7-hxUnWvFH3Me-HBksmw?pwd=mukr"
+          }
         ],
         [
           "12 月 27 日稿",
           "2022-12-27",
-          "http://www.cnrobocon.net/sys-nd/241.html"
+          "http://www.cnrobocon.net/sys-nd/241.html",
+          {
+            "preview": "https://27794517.s21i.faiusr.com/61/1/ABUIABA9GAAg5Ku1nQYohLD34QE.pdf",
+            "download": "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg5Ku1nQYohLD34QE.pdf?f=%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9BROBOCON%E6%AF%94%E8%B5%9B%E8%A7%84%E5%88%9920221227.pdf&v=1672304099",
+            "pages": 10
+          }
         ]
       ],
       "videos": [
@@ -2190,6 +2343,10 @@
         [
           "广州城市理工学院赛报",
           "https://gqt.gcut.edu.cn/2023/0713/c6468a154676/page.htm"
+        ],
+        [
+          "获奖名单 PDF",
+          "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgzvK3qgYo0ISA-wc.pdf"
         ]
       ],
       "world": "国际赛冠军为日本队。",
@@ -2233,6 +2390,20 @@
     "shortcut": [
       "线上赛公告",
       "http://www.cnrobocon.net/sys-nd/191.html"
+    ],
+    "downloads": [
+      [
+        "规则 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgt82vnQYo-JH3vQQ.pdf"
+      ],
+      [
+        "线上赛 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgus2vnQYoobLQtQY.pdf"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg2bPhnQYo5c62zwY.pdf"
+      ]
     ]
   },
   {
@@ -2263,6 +2434,20 @@
     "shortcut": [
       "线上赛公告",
       "http://www.cnrobocon.net/sys-nd/183.html"
+    ],
+    "downloads": [
+      [
+        "规则 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg6-i2nQYogLHUowQ.pdf"
+      ],
+      [
+        "线上赛 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg9JmsnQYoiser4gQ.pdf"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg2fm2nQYo-s2wkgE.pdf"
+      ]
     ]
   },
   {
@@ -2287,6 +2472,16 @@
     "shortcut": [
       "规则公告",
       "http://www.cnrobocon.net/sys-nd/200.html"
+    ],
+    "downloads": [
+      [
+        "规则 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgvs2vnQYo-vzpqwU.pdf"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg38TenQYoxvbL8wM.pdf"
+      ]
     ]
   },
   {
@@ -2314,6 +2509,16 @@
     "shortcut": [
       "规则公告",
       "http://www.cnrobocon.net/sys-nd/196.html"
+    ],
+    "downloads": [
+      [
+        "规则 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgus2vnQYoit2Z4wQ.pdf"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg5ejenQYosMvwRg.pdf"
+      ]
     ]
   },
   {
@@ -2341,6 +2546,16 @@
     "shortcut": [
       "规则公告",
       "http://www.cnrobocon.net/sys-nd/206.html"
+    ],
+    "downloads": [
+      [
+        "规则 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgwM2vnQYol5vWNA.pdf"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgmf3enQYo0PakqwE.pdf"
+      ]
     ]
   },
   {
@@ -2365,6 +2580,16 @@
     "notice": "组委会存档原件，未核到明确的终版编号。",
     "related": [
       "item-photo-2017"
+    ],
+    "downloads": [
+      [
+        "规则 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgy-W4nQYovf-Mbg.pdf"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg86S3nQYoy4bQIg.pdf"
+      ]
     ]
   },
   {
@@ -2389,6 +2614,16 @@
     "notice": "组委会存档原件，未核到明确的终版编号。",
     "related": [
       "item-photo-2016"
+    ],
+    "downloads": [
+      [
+        "规则 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg5ai3nQYooLbS5gU.pdf"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgxbqKngYoqPvhHA.pdf"
+      ]
     ]
   },
   {
@@ -2413,6 +2648,16 @@
     "notice": "组委会存档原件，未核到明确的终版编号。",
     "related": [
       "item-photo-2015"
+    ],
+    "downloads": [
+      [
+        "规则 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg0-O4nQYo6dvr_QE.pdf"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgmq63nQYopvLFyQI.pdf"
+      ]
     ]
   },
   {
@@ -2434,7 +2679,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-159.html",
-    "notice": "官网保留了当年的赛题和附件入口。"
+    "notice": "原站将规则标为 .doc，文件实际采用 RTF 格式，约 31 MB。可使用支持 RTF 的文字处理软件打开。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAg-L6ZngYo2f3p7gQ.doc?f=2014%E4%B8%BB%E9%A2%98%E4%B8%8E%E8%A7%84%E5%88%99.doc&v=1673944979"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg9-G4nQYone-gVg.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2013",
@@ -2455,7 +2710,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-158.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAg_r6ZngYoua3orQY.doc?f=2013%E4%B8%BB%E9%A2%98%E4%B8%8E%E8%A7%84%E5%88%99.doc&v=1673944954"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgpLi3nQYo6LnStwU.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2012",
@@ -2476,7 +2741,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-157.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAg_r6ZngYonNjz6gM.doc?f=2012%E4%B8%BB%E9%A2%98%E4%B8%8E%E8%A7%84%E5%88%99.doc&v=1673944954"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg6rmZngYo3MOwngc.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2011",
@@ -2497,7 +2772,13 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-156.html",
-    "notice": "最终规则待核。仅收录组委会赛题概要，未找到独立规则原件。"
+    "notice": "最终规则待核。仅收录组委会赛题概要，未找到独立规则原件。",
+    "downloads": [
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAglLO1nQYo3dmJhAQ.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2010",
@@ -2518,7 +2799,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-155.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAg_r6ZngYom_H8hQE.doc?f=2010%E4%B8%BB%E9%A2%98%E4%B8%8E%E8%A7%84%E5%88%99.doc&v=1673944954"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgh7O1nQYo6oyH8gY.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2009",
@@ -2539,7 +2830,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-154.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAg-bK1nQYohvKxuAc.doc?f=%E7%AC%AC%E5%85%AB%E5%B1%8A%E4%BA%9A%E5%A4%AA%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9Brobocon2009%E5%B9%B4%E8%A7%84%E5%88%99.0906%E4%BF%AE%E6%AD%A3%E7%89%88.doc&v=1672305021"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg-bK1nQYo5cWsvgU.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2008",
@@ -2560,7 +2861,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-153.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAg87K1nQYo5M7quAU.doc?f=%E7%AC%AC%E4%B8%83%E5%B1%8Arobocon_2008%E8%A7%84%E5%88%99%E4%B8%AD%E6%96%87%E7%89%88.doc&v=1672305011"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg87K1nQYo-u3B6QY.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2007",
@@ -2581,7 +2892,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-152.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAg6rK1nQYo8OTFgQU.doc?f=%E7%AC%AC%E5%85%AD%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E5%9B%BD%E5%86%85%E4%B8%BB%E9%A2%98%E8%A7%84%E5%88%99.doc&v=1672305003"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg67K1nQYo-NiM5gI.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2006",
@@ -2602,7 +2923,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-151.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAg4eOKngYo4uyZqgM.doc?f=%E7%AC%AC%E4%BA%94%E5%B1%8A%E4%BA%9A%E5%A4%AA%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%A4%A7%E8%B5%9B%E8%A7%84%E5%88%99_2006_%E5%9B%BD%E5%86%85%E7%89%88.doc&v=1673703905"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg27K1nQYo1rWq-AM.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2005",
@@ -2624,7 +2955,13 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-149.html",
-    "notice": "最终规则待核。仅收录组委会赛题概要，未找到独立规则原件。"
+    "notice": "最终规则待核。仅收录组委会赛题概要，未找到独立规则原件。",
+    "downloads": [
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgxLK1nQYo_unCjQU.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2004",
@@ -2645,7 +2982,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-148.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAgnqu1nQYo94WS_QY.doc?f=%E7%AC%AC%E4%B8%89%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%94%B5%E8%A7%86%E5%A4%A7%E8%B5%9B%E4%B8%BB%E9%A2%98%E5%8F%8A%E8%A7%84%E5%88%99.doc&v=1672304030"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgya21nQYo6KGIkAE.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2003",
@@ -2666,7 +3013,17 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-147.html",
-    "notice": "组委会存档原件，未核到明确的终版编号。"
+    "notice": "组委会存档原件，未核到明确的终版编号。",
+    "downloads": [
+      [
+        "规则 DOC",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABBAGAAgw7mZngYoiZ-fjQY.doc?f=2003%E4%B8%BB%E9%A2%98%E4%B8%8E%E8%A7%84%E5%88%99.doc&v=1673944259"
+      ],
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAgjLK0nQYoyO7P0gc.pdf"
+      ]
+    ]
   },
   {
     "id": "item-rc-2002",
@@ -2687,7 +3044,13 @@
     ],
     "public": true,
     "url": "http://www.cnrobocon.net/h-col-146.html",
-    "notice": "最终规则待核。仅收录组委会赛题概要，未找到独立规则原件。"
+    "notice": "最终规则待核。仅收录组委会赛题概要，未找到独立规则原件。",
+    "downloads": [
+      [
+        "获奖名单 PDF",
+        "https://download.s21i.faiusr.com/27794517/0/1/ABUIABA9GAAg2aqKngYokJS41Qc.pdf"
+      ]
+    ]
   },
   {
     "id": "item-photo-2026",
@@ -2717,7 +3080,7 @@
       "总相册",
       "https://m.alltuu.com/album/73a32108739142c368e1fa39230fa9c4?menu=live"
     ],
-    "notice": "相册由第三方托管。分区打不开时可改用总相册，或在手机浏览器打开。",
+    "notice": "2026-12-29 核验时，分区和总相册均限制了自动访问。可用手机浏览器打开，照片加载与下载权限以相册为准。",
     "related": [
       "item-rc-2026"
     ]
