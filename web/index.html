@@ -10,11 +10,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; connect-src 'self'">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css?v=20261228a">
-  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./theme.css?v=20261228b">
   <link rel="stylesheet" href="./community.css?v=20261228a">
-  <script src="./theme.js"></script>
+  <script src="./theme.js?v=20261228b"></script>
   <title>PathFinder Wiki · 机械与机器人知识库</title>
-  <script type="module" src="./app.js?v=20261228a"></script>
+  <script type="module" src="./app.js?v=20261228b"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -35,15 +35,17 @@
       <button class="icon" id="find" title="搜索 (Ctrl K)" aria-label="搜索"><i data-icon="search"></i></button>
       <a href="https://github.com/hyx34" target="_blank" rel="noopener noreferrer" class="github" aria-label="PathFinder 的 GitHub 主页" title="GitHub 主页"><i data-icon="github"></i><span>GitHub</span><i data-icon="outside"></i></a>
       <div class="pf-themes">
-        <button type="button" id="theme" aria-haspopup="menu" aria-expanded="false" aria-controls="pf-choices" aria-label="切换主题">
+        <button type="button" id="theme" aria-haspopup="dialog" aria-expanded="false" aria-controls="pf-choices" aria-label="切换主题">
           <span class="pf-swatch" aria-hidden="true"></span><span class="pf-label">主题</span>
         </button>
-        <div id="pf-choices" role="menu" aria-label="网站主题" hidden>
-          <button type="button" role="menuitemradio" tabindex="-1" data-mode="pink"><span class="pf-swatch" aria-hidden="true"></span>浅粉</button>
-          <button type="button" role="menuitemradio" tabindex="-1" data-mode="red"><span class="pf-swatch" aria-hidden="true"></span>深红</button>
-          <button type="button" role="menuitemradio" tabindex="-1" data-mode="white"><span class="pf-swatch" aria-hidden="true"></span>白色</button>
-          <button type="button" role="menuitemradio" tabindex="-1" data-mode="black"><span class="pf-swatch" aria-hidden="true"></span>黑色</button>
-          <button type="button" role="menuitemradio" tabindex="-1" data-mode="auto"><span class="pf-swatch" aria-hidden="true"></span>跟随系统<small>浅粉 / 深红</small></button>
+        <div id="pf-choices" role="dialog" aria-label="主题设置" hidden>
+          <div class="pf-heading" id="pf-palette">主题色</div>
+          <div class="pf-colors" role="radiogroup" aria-labelledby="pf-palette"></div>
+          <div class="pf-heading" id="pf-background">页面背景</div>
+          <div class="pf-surfaces" role="radiogroup" aria-labelledby="pf-background"></div>
+          <button type="button" role="switch" data-mode="auto" aria-checked="false">
+            跟随系统<small></small><span class="pf-toggle" aria-hidden="true"></span>
+          </button>
         </div>
       </div>
     </div>

@@ -1,6 +1,15 @@
 // Newest release first. Each row is [what changed, reader-facing detail, optional destination].
 export const releases = [
   {
+    id:'color-themes', date:'2026-12-28', title:'新增蓝、绿、黄主题和渐变背景',
+    changes:[
+      ['十种配色','点右上角的「主题」，新增浅蓝、深蓝、浅绿、深绿、浅黄、深黄。保留浅粉、深红、白色和黑色。'],
+      ['三种背景','选「纯色」去掉渐变，选「同色渐变」让当前颜色由深到浅。选「四色渐变」让粉、蓝、绿、黄从左到右自然过渡。'],
+      ['跟随系统','选好颜色后打开「跟随系统」，页面会在同一组浅色和深色之间自动切换，背景样式保持不变。'],
+      ['两站同步','同一浏览器里的 Wiki 和 RC 开源图鉴共用主题设置。换页和刷新后保留选择。','robocon']
+    ]
+  },
+  {
     id:'season-guide', date:'2026-12-28', title:'按赛季看 ROBOCON，下载 Wheel Maker 离线版',
     changes:[
       ['赛事入门','从全国大学生机器人大赛认识 ROBOCON 和 RoboMaster，读陆老师给参赛队员的题词。','race'],

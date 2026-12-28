@@ -1,5 +1,5 @@
 import {byId} from './search.js?v=20261228a'
-import {mailbox} from './community.js?v=20261228a'
+import {mailbox} from './community.js?v=20261228b'
 
 export function events({esc,ext,icon,sectionTitle,saveButton}){
  const curc='https://www.curc.cn/'
